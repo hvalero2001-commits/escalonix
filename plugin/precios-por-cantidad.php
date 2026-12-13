@@ -49,7 +49,7 @@ add_action(
 			);
 			return;
 		}
-		foreach ( array( 'settings', 'rules', 'engine', 'admin', 'frontend', 'store-api' ) as $f ) {
+		foreach ( array( 'settings', 'rules', 'engine', 'admin', 'frontend', 'store-api', 'preview' ) as $f ) {
 			require_once PPC_DIR . 'includes/class-ppc-' . $f . '.php';
 		}
 		PPC_Settings::init();
@@ -57,5 +57,6 @@ add_action(
 		PPC_Admin::init();
 		PPC_Frontend::init();
 		PPC_Store_Api::init();
+		PPC_Preview::init();
 	}
 );

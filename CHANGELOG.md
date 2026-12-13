@@ -3,6 +3,8 @@
 All notable changes to this plugin are recorded here. Format based on [Keep a Changelog](https://keepachangelog.com/); versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Live preview on the settings page: a product with its tiers, quantity selector, struck-through price, shop badge and cart nudge, redrawn with the same storefront code as you edit (nothing is saved until you click Save). Uses the first product with tiers (a simple one if available) or a sample product.
 
 ## [0.2.1] - 2026-12-13
 ### Changed

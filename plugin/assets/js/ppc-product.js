@@ -29,7 +29,8 @@
 
 	function setup( box ) {
 		var d = JSON.parse( box.getAttribute( 'data-ppc' ) ), base = d.base;
-		var form = box.parentNode.querySelector( 'form.cart' ) || document.querySelector( 'form.cart' );
+		/* [data-ppc-cart]: la vista previa de Ajustes, que no puede usar un <form> dentro del formulario. */
+		var form = box.parentNode.querySelector( 'form.cart, [data-ppc-cart]' ) || document.querySelector( 'form.cart' );
 		var input = form ? form.querySelector( 'input.qty' ) : null;
 		var tiers = box.querySelectorAll( '.ppc__tier' ), hint = box.querySelector( '.ppc__hint' );
 
@@ -100,5 +101,14 @@
 		update();
 	}
 
-	$( function () { document.querySelectorAll( '.ppc[data-ppc]' ).forEach( setup ); } );
+	function init( root ) {
+		( root || document ).querySelectorAll( '.ppc[data-ppc]' ).forEach( function ( box ) {
+			if ( box.getAttribute( 'data-ppc-ready' ) ) { return; }
+			box.setAttribute( 'data-ppc-ready', '1' );
+			setup( box );
+		} );
+	}
+	/* Para la vista previa de Ajustes, que vuelve a dibujar el bloque. */
+	window.ppcInit = init;
+	$( function () { init(); } );
 }( jQuery ) );

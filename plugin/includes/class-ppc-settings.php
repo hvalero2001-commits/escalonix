@@ -67,6 +67,7 @@ class PPC_Settings {
 		$p = self::PREFIX;
 		return array(
 			array( 'type' => 'title', 'id' => $p . 'apariencia', 'title' => __( 'Página de producto', 'precios-por-cantidad' ), 'desc' => __( 'Los escalones se cargan en cada producto: Datos del producto → Precios por cantidad.', 'precios-por-cantidad' ) ),
+			array( 'type' => 'ppc_preview', 'id' => $p . 'preview', 'is_option' => false ),
 			array( 'type' => 'checkbox', 'id' => $p . 'show_on_product', 'title' => __( 'Mostrar escalones', 'precios-por-cantidad' ), 'desc' => __( 'Mostrar los escalones en la página del producto', 'precios-por-cantidad' ), 'default' => $d['show_on_product'] ),
 			array(
 				'type'    => 'select',
