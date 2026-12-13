@@ -4,7 +4,7 @@ Tags: woocommerce, quantity discount, tiered pricing, bulk discount, volume disc
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.1
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,8 @@ Reward bigger orders with quantity tiers set on each product: buy 3 and save 10 
 * "Add N more" hints on the product page and nudges in the classic cart and the Cart block.
 * Struck-through original price in the classic cart and a savings summary in the Cart block.
 * Shop badge on products with quantity discounts, and a "Quantity" column in the Products list.
+* Its own "Quantity pricing" menu: see which products have tiers, filter by category, and apply, copy or remove tiers on many products at once.
+* Each order line records the tier applied and the amount saved (order screen, emails, My Account).
 * Main and accent colors, corner radius, unit name and all texts can be changed per store, with a live preview on the settings page.
 * Variations can be counted together or separately.
 * Compatible with HPOS and the Cart and Checkout blocks. No external requests and no tracking.
@@ -57,6 +59,10 @@ Settings are removed; tiers saved on products are kept in case you reinstall. De
 7. "Quantity tiers" column in the Products list.
 
 == Changelog ==
+
+= 0.5.0 =
+* New "Quantity pricing" menu with an overview of products and their tiers, filters by category and tiers, and bulk actions: apply, copy from another product, or remove tiers.
+* Orders show the quantity discount applied on each line, with the amount saved.
 
 = 0.4.1 =
 * Narrower "Quantity tiers" column in the Products list, so it does not squeeze other columns on stores with many plugin columns.

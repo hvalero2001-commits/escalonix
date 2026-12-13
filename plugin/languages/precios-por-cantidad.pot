@@ -1,7 +1,7 @@
 # Precios por Cantidad. GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Precios por Cantidad 0.4.0\n"
+"Project-Id-Version: Precios por Cantidad 0.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
 "POT-Creation-Date: 2026-12-13 12:00+0000\n"
 "MIME-Version: 1.0\n"
@@ -227,3 +227,115 @@ msgid "%1$d tier · up to −%2$s"
 msgid_plural "%1$d tiers · up to −%2$s"
 msgstr[0] ""
 msgstr[1] ""
+
+# 0.5.0 — Resumen y carga masiva
+
+msgid "All categories"
+msgstr ""
+
+msgid "All products in this list (%d)"
+msgstr ""
+
+msgid "Apply tiers"
+msgstr ""
+
+msgid "Apply to several products"
+msgstr ""
+
+msgid "Categories"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "No products match these filters."
+msgstr ""
+
+msgid "Nothing was changed: check the tiers and the selected products."
+msgstr ""
+
+msgid "Or copy the tiers of:"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "Product"
+msgstr ""
+
+msgid "Products"
+msgstr ""
+
+msgid "Remove the tiers from these products? This cannot be undone."
+msgstr ""
+
+msgid "Remove tiers"
+msgstr ""
+
+msgid "Search products"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Select at least one product, or choose «All products in this list»."
+msgstr ""
+
+msgid "Selected products"
+msgstr ""
+
+msgid "Tiers"
+msgstr ""
+
+msgid "Tiers to apply (they replace the tiers these products already have):"
+msgstr ""
+
+msgid "With and without tiers"
+msgstr ""
+
+msgid "With tiers"
+msgstr ""
+
+msgid "Without tiers"
+msgstr ""
+
+msgid "You are not allowed to do this."
+msgstr ""
+
+msgid "variable"
+msgstr ""
+
+msgid "— use the tiers above —"
+msgstr ""
+
+msgid "Tiers removed from %d product."
+msgid_plural "Tiers removed from %d products."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Tiers applied to %d product."
+msgid_plural "Tiers applied to %d products."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d product has quantity tiers."
+msgid_plural "%d products have quantity tiers."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d product in this list."
+msgid_plural "%d products in this list."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Quantity discount"
+msgstr ""
+
+msgid "−%1$s from %2$d units · saved %3$s"
+msgstr ""

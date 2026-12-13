@@ -86,7 +86,7 @@ class PPC_Admin {
 		);
 	}
 
-	private static function row( $i, $tier ) {
+	public static function row( $i, $tier ) {
 		$min   = isset( $tier['min'] ) ? (string) $tier['min'] : '';
 		$type  = isset( $tier['type'] ) ? (string) $tier['type'] : 'percent';
 		$value = isset( $tier['value'] ) ? wc_format_localized_decimal( $tier['value'] ) : '';
@@ -124,6 +124,20 @@ class PPC_Admin {
 		if ( ! current_user_can( 'edit_post', $product->get_id() ) ) {
 			return;
 		}
+		$tiers = self::tiers_from_post();
+		if ( $tiers ) {
+			$product->update_meta_data( PPC_Rules::META, $tiers );
+		} else {
+			$product->delete_meta_data( PPC_Rules::META );
+		}
+	}
+
+	/**
+	 * Escalones enviados en ppc_tiers[] (pestaña del producto o carga masiva), saneados.
+	 * Quien llama ya verificó el nonce y los permisos.
+	 */
+	public static function tiers_from_post() {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verificado por quien llama.
 		$raw  = isset( $_POST['ppc_tiers'] ) ? wp_unslash( $_POST['ppc_tiers'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se sanea campo por campo abajo.
 		$rows = array();
 		if ( is_array( $raw ) ) {
@@ -137,11 +151,7 @@ class PPC_Admin {
 				}
 			}
 		}
-		$tiers = PPC_Calculator::sanitize_tiers( $rows );
-		if ( $tiers ) {
-			$product->update_meta_data( PPC_Rules::META, $tiers );
-		} else {
-			$product->delete_meta_data( PPC_Rules::META );
-		}
+		// phpcs:enable
+		return PPC_Calculator::sanitize_tiers( $rows );
 	}
 }

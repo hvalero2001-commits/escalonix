@@ -1,7 +1,7 @@
 # Precios por Cantidad. GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Precios por Cantidad 0.4.0\n"
+"Project-Id-Version: Precios por Cantidad 0.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
 "POT-Creation-Date: 2026-12-13 12:00+0000\n"
 "MIME-Version: 1.0\n"
@@ -231,3 +231,115 @@ msgid "%1$d tier · up to −%2$s"
 msgid_plural "%1$d tiers · up to −%2$s"
 msgstr[0] "%1$d escalón · hasta −%2$s"
 msgstr[1] "%1$d escalones · hasta −%2$s"
+
+# 0.5.0 — Resumen y carga masiva
+
+msgid "All categories"
+msgstr "Todas las categorías"
+
+msgid "All products in this list (%d)"
+msgstr "Todos los productos de esta lista (%d)"
+
+msgid "Apply tiers"
+msgstr "Aplicar escalones"
+
+msgid "Apply to several products"
+msgstr "Aplicar a varios productos"
+
+msgid "Categories"
+msgstr "Categorías"
+
+msgid "Category"
+msgstr "Categoría"
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "No products match these filters."
+msgstr "Ningún producto coincide con estos filtros."
+
+msgid "Nothing was changed: check the tiers and the selected products."
+msgstr "No se cambió nada: revisá los escalones y los productos elegidos."
+
+msgid "Or copy the tiers of:"
+msgstr "O copiar los escalones de:"
+
+msgid "Overview"
+msgstr "Resumen"
+
+msgid "Price"
+msgstr "Precio"
+
+msgid "Product"
+msgstr "Producto"
+
+msgid "Products"
+msgstr "Productos"
+
+msgid "Remove the tiers from these products? This cannot be undone."
+msgstr "¿Quitar los escalones de estos productos? No se puede deshacer."
+
+msgid "Remove tiers"
+msgstr "Quitar escalones"
+
+msgid "Search products"
+msgstr "Buscar productos"
+
+msgid "Select all"
+msgstr "Seleccionar todo"
+
+msgid "Select at least one product, or choose «All products in this list»."
+msgstr "Elegí al menos un producto, o marcá «Todos los productos de esta lista»."
+
+msgid "Selected products"
+msgstr "Productos elegidos"
+
+msgid "Tiers"
+msgstr "Escalones"
+
+msgid "Tiers to apply (they replace the tiers these products already have):"
+msgstr "Escalones a aplicar (reemplazan los que ya tengan estos productos):"
+
+msgid "With and without tiers"
+msgstr "Con y sin escalones"
+
+msgid "With tiers"
+msgstr "Con escalones"
+
+msgid "Without tiers"
+msgstr "Sin escalones"
+
+msgid "You are not allowed to do this."
+msgstr "No tenés permiso para hacer esto."
+
+msgid "variable"
+msgstr "variable"
+
+msgid "— use the tiers above —"
+msgstr "— usar los escalones de arriba —"
+
+msgid "Tiers removed from %d product."
+msgid_plural "Tiers removed from %d products."
+msgstr[0] "Escalones quitados de %d producto."
+msgstr[1] "Escalones quitados de %d productos."
+
+msgid "Tiers applied to %d product."
+msgid_plural "Tiers applied to %d products."
+msgstr[0] "Escalones aplicados a %d producto."
+msgstr[1] "Escalones aplicados a %d productos."
+
+msgid "%d product has quantity tiers."
+msgid_plural "%d products have quantity tiers."
+msgstr[0] "%d producto tiene escalones por cantidad."
+msgstr[1] "%d productos tienen escalones por cantidad."
+
+msgid "%d product in this list."
+msgid_plural "%d products in this list."
+msgstr[0] "%d producto en esta lista."
+msgstr[1] "%d productos en esta lista."
+
+msgid "Quantity discount"
+msgstr "Descuento por cantidad"
+
+msgid "−%1$s from %2$d units · saved %3$s"
+msgstr "−%1$s desde %2$d unidades · ahorro %3$s"

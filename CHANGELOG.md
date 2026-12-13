@@ -4,6 +4,15 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-13
+### Added
+- Own admin menu "Quantity pricing" (Overview + Settings). The Overview lists simple and variable products with their category, price and tiers, with filters (category incl. subcategories, with/without tiers, search) and pagination.
+- Bulk actions from the Overview: apply tiers, copy the tiers of another product, or remove tiers, on the selected products or on every product in the filtered list. Nonce + `manage_woocommerce` + `edit_post` per product; Post/Redirect/Get with a result notice.
+- Order lines record the tier applied: hidden meta `_ppc_tier` (min, type, value, base, price, saved) plus a visible "Quantity discount" line (e.g. "−10 % from 5 units · saved $714") shown in the order screen, emails, My Account and the thank-you page. Works with the classic and block checkout. Filter `ppc_order_item_text`.
+### Changed
+- `PPC_Admin::row()` is public and the tier form reading moved to `PPC_Admin::tiers_from_post()`, shared by the product tab and the bulk form.
+- New helper `PPC_Calculator::plain_price()` (price as plain text without HTML entities).
+
 ## [0.4.1] - 2026-12-13
 ### Fixed
 - "Quantity tiers" column in the Products list narrowed from 11em to 7em: on stores with many plugin columns the fixed width squeezed the other columns (seen on a live store with ~17 columns).
@@ -42,7 +51,8 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 ### Added
 - First version: tiers per product (percentage, amount off, fixed unit price), cards/options/table layouts, current tier highlight, click a tier to set the quantity, "add N more" hints, cart nudges (classic cart and Cart block), struck-through price in the classic cart, savings summary, shop badge, per-store colors and texts. HPOS and Cart/Checkout blocks compatible.
 
-[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.2.1...v0.3.0

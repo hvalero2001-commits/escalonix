@@ -113,4 +113,9 @@ class PPC_Calculator {
 		}
 		return round( ( $base - self::unit_price( $base, $tier ) ) / $base * 100, 2 );
 	}
+
+	/** Precio como texto plano (sin HTML ni entidades como &#36;), para avisos, metas y listas. */
+	public static function plain_price( $amount ) {
+		return html_entity_decode( wp_strip_all_tags( wc_price( $amount ) ), ENT_QUOTES, 'UTF-8' );
+	}
 }

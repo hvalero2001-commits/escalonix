@@ -43,7 +43,7 @@ class PPC_Store_Api {
 			$saved = PPC_Engine::savings( $cart );
 			if ( $saved > 0 ) {
 				/* translators: %s: monto ahorrado. */
-				$savings = sprintf( __( 'You are saving %s by buying in quantity.', 'precios-por-cantidad' ), html_entity_decode( wp_strip_all_tags( wc_price( $saved ) ), ENT_QUOTES, 'UTF-8' ) );
+				$savings = sprintf( __( 'You are saving %s by buying in quantity.', 'precios-por-cantidad' ), PPC_Calculator::plain_price( $saved ) );
 			}
 		}
 		return array( 'nudges' => $nudges, 'savings' => $savings );

@@ -1,1 +1,19 @@
 .ppc-panel{padding:0 12px 12px}.ppc-panel .ppc-table{margin:8px 0}.ppc-panel .ppc-table input,.ppc-panel .ppc-table select{width:100%;max-width:220px;float:none}.ppc-panel .description{margin:8px 0 0!important}
+
+/* Resumen (menú «Precios por cantidad») */
+.ppc-overview__filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0; }
+.ppc-overview__stats { font-size: 14px; margin: 8px 0 0; }
+.ppc-overview__count { color: #50575e; margin: 0 0 6px; }
+.ppc-overview__table .ppc-col-price { width: 9em; }
+.ppc-overview__table th.column-primary, .ppc-overview__table td.column-primary { width: 32%; }
+.ppc-overview__type { color: #50575e; font-size: 12px; }
+.ppc-overview__tiers { font-variant-numeric: tabular-nums; }
+.ppc-overview__none { color: #8c8f94; }
+.ppc-overview__panel { background: #fff; border: 1px solid #c3c4c7; padding: 12px 16px; margin-top: 16px; max-width: 760px; }
+.ppc-overview__panel h2 { margin-top: 4px; }
+.ppc-overview__scope { margin-bottom: 8px; }
+.ppc-overview__scope label { margin-right: 16px; }
+.ppc-overview__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+@media screen and (max-width: 782px) {
+	.ppc-overview__table th.column-primary, .ppc-overview__table td.column-primary, .ppc-overview__table .ppc-col-price { width: auto; }
+}
