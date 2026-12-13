@@ -2,9 +2,9 @@
 Contributors: hvalero2001
 Tags: woocommerce, quantity discount, tiered pricing, bulk discount, volume discount
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ Reward bigger orders with quantity tiers set on each product: buy 3 and save 10 
 * "Add N more" hints on the product page and nudges in the classic cart and the Cart block.
 * Struck-through original price in the classic cart and a savings summary in the Cart block.
 * Shop badge on products with quantity discounts, and a "Quantity" column in the Products list.
-* Main and accent colors, corner radius, unit name and all texts can be changed per store.
+* Main and accent colors, corner radius, unit name and all texts can be changed per store, with a live preview on the settings page.
 * Variations can be counted together or separately.
 * Compatible with HPOS and the Cart and Checkout blocks. No external requests and no tracking.
 
@@ -48,6 +48,10 @@ Settings are removed; tiers saved on products are kept in case you reinstall. De
 
 == Changelog ==
 
+= 0.3.0 =
+* Live preview on the settings page while you edit.
+* Tested up to WordPress 7.2.
+
 = 0.2.1 =
 * Live prices follow the store's "trim zeros" setting.
 
@@ -56,4 +60,4 @@ Settings are removed; tiers saved on products are kept in case you reinstall. De
 
 == Credits ==
 
-Includes adapted GPL code from TierCart Quantity Discounts for WooCommerce (MD5TO) and layout ideas from Tiered Pricing Table for WooCommerce (U2Code).
+Includes adapted GPL code from TierCart Quantity Discounts for WooCommerce 1.0.0 (MD5TO, GPLv2 or later): tier math, cart pricing, nudges and Cart block data. Layout ideas from Tiered Pricing Table for WooCommerce 8.5.1 (U2Code, GPLv2 or later). No Freemius, licensing code, commercial notices or trademarks from those products are included.

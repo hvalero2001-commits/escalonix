@@ -33,7 +33,7 @@ The user interface is in Spanish.
 
 ## Credits
 
-Based on GPL code from **TierCart Quantity Discounts for WooCommerce** (MD5TO) and on layout ideas from **Tiered Pricing Table for WooCommerce** (U2Code). See `plugin/CREDITS.md`.
+Based on GPL code from **TierCart Quantity Discounts for WooCommerce** (MD5TO) and on layout ideas from **Tiered Pricing Table for WooCommerce** (U2Code). See `CREDITS.md`.
 
 ## License
 
