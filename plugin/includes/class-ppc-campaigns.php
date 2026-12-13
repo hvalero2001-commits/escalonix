@@ -20,6 +20,37 @@ class PPC_Campaigns {
 	/** Campañas compiladas (por pedido de página). */
 	private static $compiled = null;
 
+	/** Roles del visitante actual (por pedido de página); «guest» si no inició sesión. */
+	private static $viewer = null;
+
+	/** Roles del visitante: los de su usuario, o «guest» si no inició sesión. */
+	public static function viewer_roles() {
+		$user = function_exists( 'wp_get_current_user' ) ? wp_get_current_user() : null;
+		$id   = $user ? (int) $user->ID : 0;
+		// Se guarda por usuario: en la Store API el usuario se define después del primer cálculo.
+		if ( ! is_array( self::$viewer ) || self::$viewer['id'] !== $id ) {
+			self::$viewer = array(
+				'id'    => $id,
+				'roles' => $id ? array_values( (array) $user->roles ) : array( 'guest' ),
+			);
+		}
+		return self::$viewer['roles'];
+	}
+
+	/** Para pruebas o integraciones: olvidar los roles calculados (por ejemplo, tras iniciar sesión). */
+	public static function reset_viewer() {
+		self::$viewer = null;
+	}
+
+	/** Roles elegibles: los de WordPress más «Invitados (sin sesión)». */
+	public static function role_names() {
+		$names = array( 'guest' => __( 'Guests (not logged in)', 'precios-por-cantidad' ) );
+		foreach ( wp_roles()->get_names() as $slug => $name ) {
+			$names[ $slug ] = translate_user_role( $name );
+		}
+		return $names;
+	}
+
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register' ) );
 		add_action( 'add_meta_boxes_' . self::CPT, array( __CLASS__, 'meta_boxes' ) );
@@ -127,6 +158,8 @@ class PPC_Campaigns {
 			'tiers'      => array(),
 			'bogo'       => array( 'buy' => 3, 'pay' => 2 ),
 			'count'      => 'product',
+			'who'        => 'all',
+			'roles'      => array(),
 			'start'      => '',
 			'end'        => '',
 		);
@@ -236,6 +269,8 @@ class PPC_Campaigns {
 				'tiers'       => $tiers,
 				'bogo'        => $bogo,
 				'mix'         => 'campaign' === $c['count'],
+				'who'         => in_array( $c['who'], array( 'all', 'logged', 'roles' ), true ) ? $c['who'] : 'all',
+				'roles'       => array_values( array_map( 'sanitize_key', (array) $c['roles'] ) ),
 				'start'       => self::to_ts( $c['start'] ),
 				'end'         => self::to_ts( $c['end'] ),
 			);
@@ -280,8 +315,16 @@ class PPC_Campaigns {
 		$cats  = null;
 		$now   = time();
 		$found = array();
+		$roles = self::viewer_roles();
 		foreach ( $list as $c ) {
 			if ( ( $c['start'] && $c['start'] > $now ) || ( $c['end'] && $c['end'] < $now ) ) {
+				continue;
+			}
+			$who = isset( $c['who'] ) ? $c['who'] : 'all';
+			if ( 'logged' === $who && in_array( 'guest', $roles, true ) ) {
+				continue;
+			}
+			if ( 'roles' === $who && ! array_intersect( $roles, (array) $c['roles'] ) ) {
 				continue;
 			}
 			if ( in_array( $pid, $c['ex_products'], true ) || in_array( $vid, $c['ex_products'], true ) ) {
@@ -389,6 +432,17 @@ class PPC_Campaigns {
 		echo '<p><label for="ppc_c_ex_products">' . esc_html__( 'Except these products', 'precios-por-cantidad' ) . '</label><br><select id="ppc_c_ex_products" class="wc-product-search" multiple name="ppc_c[ex_products][]" data-placeholder="' . $search . '" data-action="woocommerce_json_search_products" style="width:100%">' . self::product_options( $c['ex_products'] ) . '</select></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado.
 		echo '<p><label for="ppc_c_ex_cats">' . esc_html__( 'Except these categories (and their subcategories)', 'precios-por-cantidad' ) . '</label><br><select id="ppc_c_ex_cats" class="wc-enhanced-select" multiple name="ppc_c[ex_cats][]" data-placeholder="' . $cats . '" style="width:100%">' . self::cat_options( array_map( 'absint', (array) $c['ex_cats'] ) ) . '</select></p></details></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado.
 
+		// 2b. Para quién.
+		echo '<div class="ppc-c__section"><h3>' . esc_html__( 'Who gets it', 'precios-por-cantidad' ) . '</h3><fieldset class="ppc-c__choices" data-ppc-toggle="who">';
+		echo self::radio( 'ppc_c[who]', 'all', $c['who'], __( 'Everyone', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'ppc_c[who]', 'logged', $c['who'], __( 'Logged-in customers', 'precios-por-cantidad' ), __( 'Any customer with an account who is logged in.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'ppc_c[who]', 'roles', $c['who'], __( 'Some user roles', 'precios-por-cantidad' ), __( 'For example, wholesale customers.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo '</fieldset><div class="ppc-c__when" data-when-who="roles"><p><label for="ppc_c_roles">' . esc_html__( 'Roles', 'precios-por-cantidad' ) . '</label><br><select id="ppc_c_roles" class="wc-enhanced-select" multiple name="ppc_c[roles][]" data-placeholder="' . esc_attr__( 'Choose roles…', 'precios-por-cantidad' ) . '" style="width:100%">';
+		foreach ( self::role_names() as $slug => $name ) {
+			echo '<option value="' . esc_attr( $slug ) . '"' . ( in_array( $slug, (array) $c['roles'], true ) ? ' selected' : '' ) . '>' . esc_html( $name ) . '</option>';
+		}
+		echo '</select></p></div><p class="description">' . esc_html__( 'Customers see these prices when they are logged in. If the store uses a page cache, it must not cache pages for logged-in users (most caches already skip them).', 'precios-por-cantidad' ) . '</p></div>';
+
 		// 3. Descuento.
 		echo '<div class="ppc-c__section"><h3>' . esc_html__( 'Discount', 'precios-por-cantidad' ) . '</h3><fieldset class="ppc-c__choices" data-ppc-toggle="mode">';
 		echo self::radio( 'ppc_c[mode]', 'fixed', $c['mode'], __( 'Same discount from the first unit', 'precios-por-cantidad' ), __( 'For example, the whole store at −50 %.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
@@ -467,6 +521,8 @@ class PPC_Campaigns {
 			),
 			'tiers'       => PPC_Admin::tiers_from_post( 1 ),
 			'count'       => in_array( $count, array( 'product', 'campaign' ), true ) ? $count : 'product',
+			'who'         => isset( $in['who'] ) && in_array( sanitize_key( $in['who'] ), array( 'all', 'logged', 'roles' ), true ) ? sanitize_key( $in['who'] ) : 'all',
+			'roles'       => array_values( array_intersect( array_map( 'sanitize_key', isset( $in['roles'] ) && is_array( $in['roles'] ) ? $in['roles'] : array() ), array_keys( self::role_names() ) ) ),
 			'start'       => self::clean_dt( isset( $in['start'] ) ? $in['start'] : '' ),
 			'end'         => self::clean_dt( isset( $in['end'] ) ? $in['end'] : '' ),
 		);
@@ -524,6 +580,13 @@ class PPC_Campaigns {
 			$t = __( 'Products:', 'precios-por-cantidad' ) . ' ' . self::names( $c['products'], 'product' );
 		} else {
 			$t = __( 'The whole store', 'precios-por-cantidad' );
+		}
+		if ( 'logged' === $c['who'] ) {
+			$t .= ' · ' . __( 'logged-in customers', 'precios-por-cantidad' );
+		} elseif ( 'roles' === $c['who'] ) {
+			$names = array_intersect_key( self::role_names(), array_flip( (array) $c['roles'] ) );
+			/* translators: %s: user roles. */
+			$t .= ' · ' . sprintf( __( 'only %s', 'precios-por-cantidad' ), $names ? implode( ', ', $names ) : '–' );
 		}
 		$ex = array_filter( array( self::names( $c['ex_cats'], 'cat' ), self::names( $c['ex_products'], 'product' ) ) );
 		if ( $ex ) {

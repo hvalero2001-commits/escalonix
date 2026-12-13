@@ -1,7 +1,7 @@
 # Precios por Cantidad. GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Precios por Cantidad 0.5.2\n"
+"Project-Id-Version: Precios por Cantidad 0.5.3\n"
 "Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
 "POT-Creation-Date: 2026-12-13 12:00+0000\n"
 "MIME-Version: 1.0\n"
@@ -522,3 +522,40 @@ msgid "%d free unit"
 msgid_plural "%d free units"
 msgstr[0] ""
 msgstr[1] ""
+
+# 0.5.3 — Para quién
+msgid "Guests (not logged in)"
+msgstr ""
+
+msgid "Who gets it"
+msgstr ""
+
+msgid "Everyone"
+msgstr ""
+
+msgid "Logged-in customers"
+msgstr ""
+
+msgid "Any customer with an account who is logged in."
+msgstr ""
+
+msgid "Some user roles"
+msgstr ""
+
+msgid "For example, wholesale customers."
+msgstr ""
+
+msgid "Roles"
+msgstr ""
+
+msgid "Choose roles…"
+msgstr ""
+
+msgid "Customers see these prices when they are logged in. If the store uses a page cache, it must not cache pages for logged-in users (most caches already skip them)."
+msgstr ""
+
+msgid "logged-in customers"
+msgstr ""
+
+msgid "only %s"
+msgstr ""

@@ -4,7 +4,7 @@ Tags: woocommerce, quantity discount, tiered pricing, bulk discount, volume disc
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.2
+Stable tag: 0.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,7 @@ Reward bigger orders with quantity tiers set on each product: buy 3 and save 10 
 * Shop badge on products with quantity discounts, and a "Quantity" column in the Products list.
 * Campaigns: named discounts for the whole store, some categories (with subcategories) or some products, with exceptions. The same discount from the first unit (for example the whole store at −50 %) or quantity tiers, counted per product or mixing products of the campaign. Start and end dates, pause, duplicate.
 * "Buy N, pay M" offers (3 for 2, 2 for 1…): they repeat, the cheapest units are free, and they can mix different products of the campaign.
+* Who gets each campaign: everyone, logged-in customers or some user roles (wholesale prices, guests only…).
 * When a product has several discounts, the customer always pays the lowest price; discounts are never added up.
 * Its own "Quantity pricing" menu with Campaigns, Products with tiers and Settings.
 * Each order line records the tier applied and the amount saved (order screen, emails, My Account).
@@ -62,6 +63,9 @@ Settings are removed; tiers saved on products are kept in case you reinstall. De
 7. "Quantity tiers" column in the Products list.
 
 == Changelog ==
+
+= 0.5.3 =
+* Campaigns can target everyone, logged-in customers or chosen user roles (including guests), for wholesale or members-only prices.
 
 = 0.5.2 =
 * New campaign type "Buy N, pay M" (3 for 2, 2 for 1…): repeats for every N units, the cheapest units are free, per product or mixing products. Shown on the product page, as a shop badge, with a cart hint and on the order line.

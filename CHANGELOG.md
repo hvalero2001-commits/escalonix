@@ -4,6 +4,12 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-13
+### Added
+- Campaign "Who gets it": everyone, logged-in customers, or chosen user roles (WordPress roles plus "Guests (not logged in)"). Stored as `who` (`all` / `logged` / `roles`) and `roles`; compiled into the cache and checked per visitor on the product page, shop, cart (classic and Store API) and order. The campaigns list shows the audience in "Applies to".
+- `PPC_Campaigns::viewer_roles()` (memoized per user ID, because the Store API sets the user after the first calculation), `PPC_Campaigns::role_names()`, `PPC_Campaigns::reset_viewer()`.
+- Note in the form: pages for logged-in users must not be page-cached (most caches already skip them).
+
 ## [0.5.2] - 2026-12-13
 ### Added
 - Campaign discount type "Buy N, pay M" (`mode = bogo`, `bogo = { buy, pay }`, N > M ≥ 1, N ≤ 100). For every N units counted in the group, N−M units are free; the cheapest units of the group go free first (mixing products) and each line gets an averaged unit price. Repeats (6 units in a 3 for 2 → pay 4). Competes with other discounts per line under "best price wins".
@@ -77,7 +83,8 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 ### Added
 - First version: tiers per product (percentage, amount off, fixed unit price), cards/options/table layouts, current tier highlight, click a tier to set the quantity, "add N more" hints, cart nudges (classic cart and Cart block), struck-through price in the classic cart, savings summary, shop badge, per-store colors and texts. HPOS and Cart/Checkout blocks compatible.
 
-[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.1...v0.5.0
