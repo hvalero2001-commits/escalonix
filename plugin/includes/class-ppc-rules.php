@@ -35,6 +35,7 @@ class PPC_Rules {
 			$list[] = array(
 				'key'    => 'product',
 				'tiers'  => $own,
+				'bogo'   => null,
 				'label'  => '',
 				'mix'    => false,
 				'source' => 'product',
@@ -59,6 +60,17 @@ class PPC_Rules {
 		$base   = self::raw_base( $product );
 		$labels = array();
 		$mix    = false;
+		$offers = array();
+		foreach ( $cands as $c ) {
+			if ( ! empty( $c['bogo'] ) ) {
+				$offers[] = array(
+					'buy'   => (int) $c['bogo']['buy'],
+					'pay'   => (int) $c['bogo']['pay'],
+					'label' => (string) $c['label'],
+					'mix'   => ! empty( $c['mix'] ),
+				);
+			}
+		}
 		$points = array( 1 );
 		foreach ( $cands as $c ) {
 			foreach ( $c['tiers'] as $t ) {
@@ -104,9 +116,11 @@ class PPC_Rules {
 			'group'  => null,
 			'label'  => $labels ? implode( ' · ', array_keys( $labels ) ) : null,
 			'mix'    => $mix,
+			'offers' => $offers,
 		);
 		$result          = apply_filters( 'ppc_resolve_tiers', $result, $product );
-		$result['tiers'] = PPC_Calculator::sanitize_tiers( isset( $result['tiers'] ) ? $result['tiers'] : array(), 1 );
+		$result['tiers']  = PPC_Calculator::sanitize_tiers( isset( $result['tiers'] ) ? $result['tiers'] : array(), 1 );
+		$result['offers'] = isset( $result['offers'] ) && is_array( $result['offers'] ) ? $result['offers'] : array();
 		return $result;
 	}
 }

@@ -1,7 +1,7 @@
 # Precios por Cantidad. GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Precios por Cantidad 0.5.1\n"
+"Project-Id-Version: Precios por Cantidad 0.5.2\n"
 "Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
 "POT-Creation-Date: 2026-12-13 12:00+0000\n"
 "MIME-Version: 1.0\n"
@@ -477,3 +477,48 @@ msgstr ""
 
 msgid "saved %s"
 msgstr ""
+
+# 0.5.2 — Llevá N, pagá M
+
+msgid "%1$d for %2$d"
+msgstr ""
+
+msgid "Buy N, pay M"
+msgstr ""
+
+msgid "For example, 3 for 2 or 2 for 1. The cheapest units are free."
+msgstr ""
+
+msgid "Buy"
+msgstr ""
+
+msgid "pay"
+msgstr ""
+
+msgid "It repeats: with 6 units in a 3 for 2, the customer pays 4."
+msgstr ""
+
+msgid "Buy %1$d, pay %2$d."
+msgstr ""
+
+msgid "Buy %1$d, pay %2$d"
+msgstr ""
+
+msgid "The cheapest unit is free."
+msgstr ""
+
+msgid "The %d cheapest units are free."
+msgstr ""
+
+msgid "Offer"
+msgstr ""
+
+msgid "Add %1$d more of %2$s and get %3$d free."
+msgid_plural "Add %1$d more of %2$s and get %3$d free."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d free unit"
+msgid_plural "%d free units"
+msgstr[0] ""
+msgstr[1] ""

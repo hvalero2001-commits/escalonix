@@ -101,15 +101,38 @@ class PPC_Frontend {
 		return 1 === (int) $n ? __( 'unit', 'precios-por-cantidad' ) : PPC_Settings::get( 'unit_label' );
 	}
 
+	/** Ofertas «Llevá N, pagá M» como párrafos para la ficha. */
+	private static function offers_html( $offers ) {
+		$h = '';
+		foreach ( $offers as $o ) {
+			$gift = $o['buy'] - $o['pay'];
+			/* translators: 1: units taken, 2: units paid. */
+			$line = sprintf( __( 'Buy %1$d, pay %2$d.', 'precios-por-cantidad' ), $o['buy'], $o['pay'] ) . ' ' . ( 1 === $gift ? __( 'The cheapest unit is free.', 'precios-por-cantidad' ) : sprintf( /* translators: %d: free units. */ __( 'The %d cheapest units are free.', 'precios-por-cantidad' ), $gift ) );
+			if ( $o['mix'] ) {
+				$line .= ' ' . __( 'Different products of this promotion add up to reach the quantity.', 'precios-por-cantidad' );
+			}
+			$h .= ( '' !== $o['label'] ? '<p class="ppc__campaign">' . esc_html( $o['label'] ) . '</p>' : '' ) . '<p class="ppc__offer"><strong>' . esc_html( PPC_Campaigns::bogo_short( $o['buy'], $o['pay'] ) ) . '</strong> ' . esc_html( $line ) . '</p>';
+		}
+		return $h;
+	}
+
 	public static function block_html( $product ) {
 		if ( ! $product instanceof WC_Product ) {
 			return '';
 		}
 		$resolved = PPC_Rules::resolve( $product );
 		$tiers    = $resolved['tiers'];
+		$offers   = $resolved['offers'];
 		$base     = self::display_base( $product );
-		if ( empty( $tiers ) || $base <= 0 ) {
+		if ( $base <= 0 || ( empty( $tiers ) && empty( $offers ) ) ) {
 			return '';
+		}
+		if ( empty( $tiers ) || ( 1 === count( $tiers ) && 1 === (int) $tiers[0]['min'] ) ) {
+			if ( empty( $offers ) ) {
+				return ''; // Mismo descuento para cualquier cantidad: alcanza con el precio tachado.
+			}
+			wp_enqueue_style( 'ppc' );
+			return apply_filters( 'ppc_block_html', '<div class="ppc ppc--offers" style="' . esc_attr( self::style_vars() ) . '">' . self::offers_html( $offers ) . '</div>', $product, $tiers );
 		}
 		wp_enqueue_style( 'ppc' );
 		wp_enqueue_script( 'ppc-product' );
@@ -188,6 +211,7 @@ class PPC_Frontend {
 			}
 		}
 		$h .= 'tabla' === $layout ? '</tbody></table>' : '</ul>';
+		$h .= self::offers_html( $offers );
 		if ( ! empty( $resolved['mix'] ) ) {
 			$h .= '<p class="ppc__mix">' . esc_html__( 'Different products of this promotion add up to reach the quantity.', 'precios-por-cantidad' ) . '</p>';
 		}
@@ -217,7 +241,16 @@ class PPC_Frontend {
 		$resolved = PPC_Rules::resolve( $product );
 		$tiers    = $resolved['tiers'];
 		$base     = self::display_base( $product );
-		if ( empty( $tiers ) || $base <= 0 ) {
+		if ( $base <= 0 ) {
+			return;
+		}
+		if ( ! empty( $resolved['offers'] ) ) {
+			// Oferta «Llevá N, pagá M»: su propia marca (además de la de escalones, si hay).
+			$o = $resolved['offers'][0];
+			wp_enqueue_style( 'ppc' );
+			echo '<span class="ppc-badge ppc-badge--offer" style="' . esc_attr( self::style_vars() ) . '">' . esc_html( ( '' !== $o['label'] ? $o['label'] . ' · ' : '' ) . PPC_Campaigns::bogo_short( $o['buy'], $o['pay'] ) ) . '</span>';
+		}
+		if ( empty( $tiers ) ) {
 			return;
 		}
 		$last = end( $tiers );

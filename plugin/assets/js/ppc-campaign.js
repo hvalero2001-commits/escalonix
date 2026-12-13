@@ -5,7 +5,7 @@
 		[ 'scope', 'mode' ].forEach( function ( k ) {
 			var on = document.querySelector( '[name="ppc_c[' + k + ']"]:checked' );
 			document.querySelectorAll( '[data-when-' + k + ']' ).forEach( function ( el ) {
-				el.hidden = ! on || el.getAttribute( 'data-when-' + k ) !== on.value;
+				el.hidden = ! on || el.getAttribute( 'data-when-' + k ).split( ' ' ).indexOf( on.value ) === -1;
 			} );
 		} );
 	}

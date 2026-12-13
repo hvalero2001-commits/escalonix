@@ -63,3 +63,6 @@
 /* Campañas */
 .ppc__campaign { display: inline-block; margin: 0 0 6px; padding: 2px 10px; border-radius: 999px; background: var(--ppc-accent, #00C3ED); color: var(--ppc-main, #002E5A); font-size: .8em; font-weight: 700; letter-spacing: .02em; }
 .ppc__mix { margin: 6px 0 0; font-size: .85em; opacity: .8; }
+.ppc__offer { margin: 4px 0 8px; }
+.ppc__offer strong { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 6px; background: var(--ppc-main, #002E5A); color: #fff; }
+.ppc-badge--offer { margin-right: 4px; }

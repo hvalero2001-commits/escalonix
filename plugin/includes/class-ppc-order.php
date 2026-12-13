@@ -40,18 +40,32 @@ class PPC_Order {
 			'price' => (float) $row['price'],
 			'saved' => round( ( $row['base'] - $row['price'] ) * $qty, wc_get_price_decimals() ),
 			'label' => isset( $row['label'] ) ? (string) $row['label'] : '',
+			'buy'   => isset( $tier['buy'] ) ? (int) $tier['buy'] : 0,
+			'pay'   => isset( $tier['pay'] ) ? (int) $tier['pay'] : 0,
+			'free'  => isset( $tier['free'] ) ? (int) $tier['free'] : 0,
 			'source' => isset( $row['source'] ) ? $row['source'] : 'product',
 		);
 		$item->add_meta_data( self::META, $data, true );
-		$key = (int) $data['min'] > 1 ? __( 'Quantity discount', 'precios-por-cantidad' ) : __( 'Discount', 'precios-por-cantidad' );
+		if ( 'bogo' === $data['type'] ) {
+			$key = __( 'Offer', 'precios-por-cantidad' );
+		} else {
+			$key = (int) $data['min'] > 1 ? __( 'Quantity discount', 'precios-por-cantidad' ) : __( 'Discount', 'precios-por-cantidad' );
+		}
 		$item->add_meta_data( $key, self::text( $data ), true );
 	}
 
 	/** Texto para mostrar: «−10 % desde 5 unidades · Semana de remeras · ahorro $ 238». */
 	public static function text( $data ) {
-		$pct   = PPC_Calculator::savings_percent( $data['base'], $data );
-		$parts = array( '−' . PPC_Calculator::percent_text( $pct ) );
-		if ( (int) $data['min'] > 1 ) {
+		if ( 'bogo' === $data['type'] ) {
+			/* translators: 1: units taken, 2: units paid. */
+			$parts = array( sprintf( __( 'Buy %1$d, pay %2$d', 'precios-por-cantidad' ), (int) $data['buy'], (int) $data['pay'] ) );
+			/* translators: %d: free units. */
+			$parts[] = sprintf( _n( '%d free unit', '%d free units', (int) $data['free'], 'precios-por-cantidad' ), (int) $data['free'] );
+		} else {
+			$pct   = PPC_Calculator::savings_percent( $data['base'], $data );
+			$parts = array( '−' . PPC_Calculator::percent_text( $pct ) );
+		}
+		if ( 'bogo' !== $data['type'] && (int) $data['min'] > 1 ) {
 			/* translators: %d: minimum quantity. */
 			$parts[] = sprintf( __( 'from %d units', 'precios-por-cantidad' ), (int) $data['min'] );
 		}

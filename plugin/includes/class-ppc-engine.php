@@ -64,6 +64,9 @@ class PPC_Engine {
 					}
 					$groups[ $g ] = array(
 						'qty'   => 0,
+						'bogo'  => empty( $c['bogo'] ) ? null : $c['bogo'],
+						'lines' => array(),
+						'free'  => array(),
 						'tiers' => $c['tiers'],
 						'label' => $label,
 						'base'  => $base,
@@ -71,28 +74,57 @@ class PPC_Engine {
 						'used'  => false,
 					);
 				}
-				$groups[ $g ]['qty'] += (int) $item['quantity'];
-				$gkeys[]              = $g;
+				$groups[ $g ]['qty']          += (int) $item['quantity'];
+				$groups[ $g ]['lines'][ $key ] = $base;
+				$gkeys[]                       = $g;
 			}
 			$lines[ $key ] = array(
 				'base'  => $base,
+				'qty'   => (int) $item['quantity'],
 				'gkeys' => $gkeys,
 			);
 		}
 		foreach ( $groups as $g => $group ) {
 			$groups[ $g ]['tier'] = PPC_Calculator::find_tier( $group['tiers'], $group['qty'] );
 			$groups[ $g ]['next'] = PPC_Calculator::next_tier( $group['tiers'], $group['qty'] );
+			if ( $group['bogo'] ) {
+				// «Llevá N, pagá M»: cada N unidades, N−M gratis; salen gratis las más baratas del grupo.
+				$free  = intdiv( $group['qty'], $group['bogo']['buy'] ) * ( $group['bogo']['buy'] - $group['bogo']['pay'] );
+				$bases = $group['lines'];
+				asort( $bases, SORT_NUMERIC );
+				foreach ( $bases as $k => $b ) {
+					$f                          = min( $free, $lines[ $k ]['qty'] );
+					$groups[ $g ]['free'][ $k ] = $f;
+					$free                      -= $f;
+				}
+			}
 		}
 		foreach ( $lines as $key => $line ) {
 			$chosen = $line['gkeys'][0];
 			$tier   = null;
 			$price  = $line['base'];
 			foreach ( $line['gkeys'] as $g ) {
-				$t = $groups[ $g ]['tier'];
-				if ( ! $t ) {
-					continue;
+				if ( $groups[ $g ]['bogo'] ) {
+					$f = isset( $groups[ $g ]['free'][ $key ] ) ? (int) $groups[ $g ]['free'][ $key ] : 0;
+					if ( $f <= 0 || $line['qty'] <= 0 ) {
+						continue;
+					}
+					$t = array(
+						'min'   => (int) $groups[ $g ]['bogo']['buy'],
+						'type'  => 'bogo',
+						'value' => 0,
+						'buy'   => (int) $groups[ $g ]['bogo']['buy'],
+						'pay'   => (int) $groups[ $g ]['bogo']['pay'],
+						'free'  => $f,
+					);
+					$p = round( $line['base'] * ( $line['qty'] - $f ) / $line['qty'], 6 );
+				} else {
+					$t = $groups[ $g ]['tier'];
+					if ( ! $t ) {
+						continue;
+					}
+					$p = PPC_Calculator::unit_price( $line['base'], $t );
 				}
-				$p = PPC_Calculator::unit_price( $line['base'], $t );
 				if ( null === $tier || $p < $price - 0.000001 ) {
 					$tier   = $t;
 					$price  = $p;
@@ -142,6 +174,19 @@ class PPC_Engine {
 		$analysis = self::analyze( $cart );
 		$template = PPC_Settings::get( 'nudge_text' );
 		foreach ( $analysis['groups'] as $group ) {
+			if ( ! empty( $group['bogo'] ) && ! empty( $group['used'] ) ) {
+				$rest = $group['qty'] % $group['bogo']['buy'];
+				if ( $rest > 0 ) {
+					$missing  = $group['bogo']['buy'] - $rest;
+					$gift     = $group['bogo']['buy'] - $group['bogo']['pay'];
+					$nudges[] = array(
+						/* translators: 1: units missing, 2: product or promotion name, 3: free units. */
+						'message' => sprintf( _n( 'Add %1$d more of %2$s and get %3$d free.', 'Add %1$d more of %2$s and get %3$d free.', $missing, 'precios-por-cantidad' ), $missing, wp_strip_all_tags( $group['label'] ), $gift ),
+						'missing' => $missing,
+					);
+				}
+				continue;
+			}
 			if ( empty( $group['next'] ) || empty( $group['used'] ) ) {
 				continue;
 			}

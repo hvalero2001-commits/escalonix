@@ -4,6 +4,16 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-13
+### Added
+- Campaign discount type "Buy N, pay M" (`mode = bogo`, `bogo = { buy, pay }`, N > M ≥ 1, N ≤ 100). For every N units counted in the group, N−M units are free; the cheapest units of the group go free first (mixing products) and each line gets an averaged unit price. Repeats (6 units in a 3 for 2 → pay 4). Competes with other discounts per line under "best price wins".
+- Product page: offer line ("3 for 2 · Buy 3, pay 2. The cheapest unit is free.") with the campaign label, alone or under the tiers. Shop badge "Label · 3 for 2" (next to the tiers badge if both apply).
+- Cart nudge "Add X more of … and get Y free." (classic and block cart).
+- Order line "Offer: Buy 3, pay 2 · 2 free units · Label · saved $X"; hidden meta adds `buy`, `pay`, `free`.
+- Campaign form: third discount option with Buy / pay fields; "How quantities are counted" now applies to tiers and Buy N, pay M.
+### Changed
+- `PPC_Rules::resolve()` also returns `offers`. Candidates carry `bogo`. `PPC_Campaigns::bogo_of()`, `PPC_Campaigns::bogo_short()`.
+
 ## [0.5.1] - 2026-12-13
 ### Added
 - Campaigns (private post type `ppc_campaign`, menu "Quantity pricing → Campaigns"): name, public label, on/paused, applies to the whole store / categories (optionally with subcategories) / products, excluded products and categories, discount from the first unit (% / amount / fixed price) or quantity tiers, counted per product or mixing products of the campaign, start and end date/time in the store time zone. List with status (Active, Scheduled, Ended, Paused, Draft), applies to, discount and dates; row actions Pause/Turn on and Duplicate (the copy starts paused). Ideas from ThemeHigh "Dynamic Pricing and Discount Rules" and Tiered Pricing Table global rules (both GPLv2+); own code.
@@ -67,7 +77,8 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 ### Added
 - First version: tiers per product (percentage, amount off, fixed unit price), cards/options/table layouts, current tier highlight, click a tier to set the quantity, "add N more" hints, cart nudges (classic cart and Cart block), struck-through price in the classic cart, savings summary, shop badge, per-store colors and texts. HPOS and Cart/Checkout blocks compatible.
 
-[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.0...v0.4.1

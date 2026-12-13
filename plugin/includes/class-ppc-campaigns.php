@@ -125,6 +125,7 @@ class PPC_Campaigns {
 			'mode'       => 'tiers',
 			'fixed'      => array( 'type' => 'percent', 'value' => '' ),
 			'tiers'      => array(),
+			'bogo'       => array( 'buy' => 3, 'pay' => 2 ),
 			'count'      => 'product',
 			'start'      => '',
 			'end'        => '',
@@ -138,10 +139,23 @@ class PPC_Campaigns {
 
 	/** Escalones efectivos de una campaña (el descuento fijo es un escalón desde 1 unidad). */
 	public static function tiers_of( $c ) {
+		if ( 'bogo' === $c['mode'] ) {
+			return array();
+		}
 		if ( 'fixed' === $c['mode'] ) {
 			return PPC_Calculator::sanitize_tiers( array( array( 'min' => 1, 'type' => $c['fixed']['type'], 'value' => $c['fixed']['value'] ) ), 1 );
 		}
 		return PPC_Calculator::sanitize_tiers( $c['tiers'], 1 );
+	}
+
+	/** Oferta «Llevá N, pagá M» válida (N > M ≥ 1) o null. */
+	public static function bogo_of( $c ) {
+		if ( 'bogo' !== $c['mode'] || empty( $c['bogo'] ) ) {
+			return null;
+		}
+		$buy = (int) $c['bogo']['buy'];
+		$pay = (int) $c['bogo']['pay'];
+		return ( $pay >= 1 && $buy > $pay && $buy <= 100 ) ? array( 'buy' => $buy, 'pay' => $pay ) : null;
 	}
 
 	/** «Y-m-d\TH:i» (hora de la tienda) → marca de tiempo UTC; 0 si está vacío o mal escrito. */
@@ -207,7 +221,8 @@ class PPC_Campaigns {
 				continue;
 			}
 			$tiers = self::tiers_of( $c );
-			if ( ! $tiers ) {
+			$bogo  = self::bogo_of( $c );
+			if ( ! $tiers && ! $bogo ) {
 				continue;
 			}
 			$list[] = array(
@@ -219,6 +234,7 @@ class PPC_Campaigns {
 				'ex_cats'     => self::expand_cats( $c['ex_cats'], true ),
 				'ex_products' => array_map( 'absint', (array) $c['ex_products'] ),
 				'tiers'       => $tiers,
+				'bogo'        => $bogo,
 				'mix'         => 'campaign' === $c['count'],
 				'start'       => self::to_ts( $c['start'] ),
 				'end'         => self::to_ts( $c['end'] ),
@@ -288,6 +304,7 @@ class PPC_Campaigns {
 			$found[] = array(
 				'key'    => 'c' . $c['id'],
 				'tiers'  => $c['tiers'],
+				'bogo'   => isset( $c['bogo'] ) ? $c['bogo'] : null,
 				'label'  => $c['label'],
 				'mix'    => $c['mix'],
 				'source' => $c['id'],
@@ -376,7 +393,9 @@ class PPC_Campaigns {
 		echo '<div class="ppc-c__section"><h3>' . esc_html__( 'Discount', 'precios-por-cantidad' ) . '</h3><fieldset class="ppc-c__choices" data-ppc-toggle="mode">';
 		echo self::radio( 'ppc_c[mode]', 'fixed', $c['mode'], __( 'Same discount from the first unit', 'precios-por-cantidad' ), __( 'For example, the whole store at −50 %.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
 		echo self::radio( 'ppc_c[mode]', 'tiers', $c['mode'], __( 'By quantity (tiers)', 'precios-por-cantidad' ), __( 'For example, 3+ units −10 %, 10+ units −15 %.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'ppc_c[mode]', 'bogo', $c['mode'], __( 'Buy N, pay M', 'precios-por-cantidad' ), __( 'For example, 3 for 2 or 2 for 1. The cheapest units are free.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
 		echo '</fieldset>';
+		echo '<div class="ppc-c__when ppc-c__fixed" data-when-mode="bogo"><label for="ppc_c_buy">' . esc_html__( 'Buy', 'precios-por-cantidad' ) . '</label> <input type="number" min="2" max="100" step="1" class="small-text" id="ppc_c_buy" name="ppc_c[bogo][buy]" value="' . esc_attr( (int) $c['bogo']['buy'] ) . '"> <label for="ppc_c_pay">' . esc_html__( 'pay', 'precios-por-cantidad' ) . '</label> <input type="number" min="1" max="99" step="1" class="small-text" id="ppc_c_pay" name="ppc_c[bogo][pay]" value="' . esc_attr( (int) $c['bogo']['pay'] ) . '"> <span class="description">' . esc_html__( 'It repeats: with 6 units in a 3 for 2, the customer pays 4.', 'precios-por-cantidad' ) . '</span></div>';
 		echo '<div class="ppc-c__when ppc-c__fixed" data-when-mode="fixed"><label for="ppc_c_fixed_type" class="screen-reader-text">' . esc_html__( 'Type', 'precios-por-cantidad' ) . '</label><select id="ppc_c_fixed_type" name="ppc_c[fixed][type]">';
 		foreach ( PPC_Admin::type_labels() as $k => $label ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $c['fixed']['type'], $k, false ) . '>' . esc_html( $label ) . '</option>';
@@ -392,11 +411,11 @@ class PPC_Campaigns {
 			PPC_Admin::row( 0, array(), 1 );
 		}
 		echo '</tbody></table><p><button type="button" class="button ppc-add">' . esc_html__( 'Add tier', 'precios-por-cantidad' ) . '</button></p>';
-		echo '<p class="description">' . esc_html__( '% off: 10 = 10% less (recalculated automatically if the price changes). Amount off: subtracted from each unit. Fixed price: what each unit costs from that quantity on.', 'precios-por-cantidad' ) . '</p>';
-		echo '<fieldset class="ppc-c__choices"><legend><strong>' . esc_html__( 'How quantities are counted', 'precios-por-cantidad' ) . '</strong></legend>';
+		echo '<p class="description">' . esc_html__( '% off: 10 = 10% less (recalculated automatically if the price changes). Amount off: subtracted from each unit. Fixed price: what each unit costs from that quantity on.', 'precios-por-cantidad' ) . '</p></div>';
+		echo '<fieldset class="ppc-c__choices ppc-c__when" data-when-mode="tiers bogo"><legend><strong>' . esc_html__( 'How quantities are counted', 'precios-por-cantidad' ) . '</strong></legend>';
 		echo self::radio( 'ppc_c[count]', 'product', $c['count'], __( 'Per product', 'precios-por-cantidad' ), __( 'Each product reaches its tier on its own.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
 		echo self::radio( 'ppc_c[count]', 'campaign', $c['count'], __( 'Mixing products of this campaign', 'precios-por-cantidad' ), __( 'Different products of the campaign add up: 2 T-shirts + 1 shirt = 3 units.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
-		echo '</fieldset></div></div>';
+		echo '</fieldset></div>';
 
 		// 4. Fechas.
 		/* translators: %s: store time zone, e.g. America/Montevideo. */
@@ -437,7 +456,11 @@ class PPC_Campaigns {
 			'products'    => self::ids_from( isset( $in['products'] ) ? $in['products'] : array() ),
 			'ex_cats'     => self::ids_from( isset( $in['ex_cats'] ) ? $in['ex_cats'] : array() ),
 			'ex_products' => self::ids_from( isset( $in['ex_products'] ) ? $in['ex_products'] : array() ),
-			'mode'        => in_array( $mode, array( 'fixed', 'tiers' ), true ) ? $mode : 'tiers',
+			'mode'        => in_array( $mode, array( 'fixed', 'tiers', 'bogo' ), true ) ? $mode : 'tiers',
+			'bogo'        => array(
+				'buy' => isset( $in['bogo']['buy'] ) ? max( 2, min( 100, absint( $in['bogo']['buy'] ) ) ) : 3,
+				'pay' => isset( $in['bogo']['pay'] ) ? max( 1, min( 99, absint( $in['bogo']['pay'] ) ) ) : 2,
+			),
 			'fixed'       => array(
 				'type'  => in_array( $ftype, PPC_Calculator::TYPES, true ) ? $ftype : 'percent',
 				'value' => isset( $in['fixed']['value'] ) ? wc_format_decimal( sanitize_text_field( $in['fixed']['value'] ) ) : '',
@@ -510,7 +533,17 @@ class PPC_Campaigns {
 		return $t;
 	}
 
+	/** «3×2» (o «Buy 3, pay 2» en inglés). */
+	public static function bogo_short( $buy, $pay ) {
+		/* translators: 1: units taken, 2: units paid. Short form, e.g. 3×2 or 3 for 2. */
+		return sprintf( __( '%1$d for %2$d', 'precios-por-cantidad' ), (int) $buy, (int) $pay );
+	}
+
 	public static function discount_text( $c ) {
+		$bogo = self::bogo_of( $c );
+		if ( $bogo ) {
+			return self::bogo_short( $bogo['buy'], $bogo['pay'] ) . ( 'campaign' === $c['count'] ? ' · ' . __( 'mixing products', 'precios-por-cantidad' ) : '' );
+		}
 		$tiers = self::tiers_of( $c );
 		if ( ! $tiers ) {
 			return '–';
@@ -521,7 +554,7 @@ class PPC_Campaigns {
 			$parts[] = ( 1 === (int) $t['min'] ? '' : $t['min'] . '+ ' ) . $off;
 		}
 		$txt = implode( ' · ', $parts );
-		if ( 'tiers' === $c['mode'] && 'campaign' === $c['count'] ) {
+		if ( 'tiers' === $c['mode'] && 'campaign' === $c['count'] ) { // Mezcla en escalones.
 			$txt .= ' · ' . __( 'mixing products', 'precios-por-cantidad' );
 		}
 		return $txt;
