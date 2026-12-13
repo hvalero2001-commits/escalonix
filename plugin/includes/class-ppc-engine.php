@@ -87,8 +87,7 @@ class PPC_Engine {
 	/** Ahorro de un escalón siempre expresado en % del precio base. */
 	public static function discount_label( $base, $tier ) {
 		$pct      = PPC_Calculator::savings_percent( $base, $tier );
-		$decimals = ( floor( $pct ) === $pct ) ? 0 : 1;
-		return number_format_i18n( $pct, $decimals ) . "\u{00A0}%";
+		return PPC_Calculator::percent_text( $pct );
 	}
 
 	public static function nudges( $cart = null ) {

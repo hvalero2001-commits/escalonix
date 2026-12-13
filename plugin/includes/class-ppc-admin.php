@@ -24,11 +24,11 @@ class PPC_Admin {
 		foreach ( $cols as $k => $v ) {
 			$out[ $k ] = $v;
 			if ( 'price' === $k ) {
-				$out['ppc'] = __( 'Por cantidad', 'precios-por-cantidad' );
+				$out['ppc'] = __( 'Quantity tiers', 'precios-por-cantidad' );
 			}
 		}
 		if ( ! isset( $out['ppc'] ) ) {
-			$out['ppc'] = __( 'Por cantidad', 'precios-por-cantidad' );
+			$out['ppc'] = __( 'Quantity tiers', 'precios-por-cantidad' );
 		}
 		return $out;
 	}
@@ -40,18 +40,28 @@ class PPC_Admin {
 		$tiers = PPC_Rules::product_tiers( $post_id );
 		$p     = wc_get_product( $post_id );
 		if ( ! $tiers || ! $p ) {
-			echo '<span aria-hidden="true">&ndash;</span><span class="screen-reader-text">' . esc_html__( 'Sin escalones', 'precios-por-cantidad' ) . '</span>';
+			echo '<span aria-hidden="true">&ndash;</span><span class="screen-reader-text">' . esc_html__( 'No tiers', 'precios-por-cantidad' ) . '</span>';
 			return;
 		}
 		$base = $p->is_type( 'variable' ) ? (float) $p->get_variation_price( 'min', false ) : (float) $p->get_price();
 		$pct  = PPC_Calculator::savings_percent( $base, end( $tiers ) );
 		/* translators: 1: cantidad de escalones, 2: mayor descuento. */
-		echo esc_html( sprintf( _n( '%1$d escalón · hasta −%2$s', '%1$d escalones · hasta −%2$s', count( $tiers ), 'precios-por-cantidad' ), count( $tiers ), number_format_i18n( $pct, floor( $pct ) === $pct ? 0 : 1 ) . "\u{00A0}%" ) );
+		echo esc_html( sprintf( _n( '%1$d tier · up to −%2$s', '%1$d tiers · up to −%2$s', count( $tiers ), 'precios-por-cantidad' ), count( $tiers ), PPC_Calculator::percent_text( $pct ) ) );
 	}
 
 	public static function assets( $hook ) {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || 'product' !== $screen->post_type || ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		if ( ! $screen || 'product' !== $screen->post_type ) {
+			return;
+		}
+		if ( 'edit.php' === $hook ) {
+			// Listado de productos: ancho de la columna «Por cantidad» (sin esto el tema de admin la deja en 0 y el texto se apila).
+			wp_register_style( 'ppc-admin-list', false, array(), PPC_VERSION );
+			wp_enqueue_style( 'ppc-admin-list' );
+			wp_add_inline_style( 'ppc-admin-list', '.wp-list-table .column-ppc{width:11em}@media screen and (max-width:782px){.wp-list-table .column-ppc{width:auto}}' );
+			return;
+		}
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
 			return;
 		}
 		wp_enqueue_style( 'ppc-admin', PPC_URL . 'assets/css/ppc-admin.css', array(), PPC_VERSION );
@@ -60,7 +70,7 @@ class PPC_Admin {
 
 	public static function tab( $tabs ) {
 		$tabs['ppc'] = array(
-			'label'    => __( 'Precios por cantidad', 'precios-por-cantidad' ),
+			'label'    => __( 'Quantity pricing', 'precios-por-cantidad' ),
 			'target'   => 'ppc_product_data',
 			'class'    => array( 'show_if_simple', 'show_if_variable' ),
 			'priority' => 65,
@@ -70,9 +80,9 @@ class PPC_Admin {
 
 	public static function type_labels() {
 		return array(
-			'percent'     => __( '% de descuento', 'precios-por-cantidad' ),
-			'amount_off'  => __( 'Monto menos por unidad', 'precios-por-cantidad' ),
-			'fixed_price' => __( 'Precio fijo por unidad', 'precios-por-cantidad' ),
+			'percent'     => __( '% off', 'precios-por-cantidad' ),
+			'amount_off'  => __( 'Amount off per unit', 'precios-por-cantidad' ),
+			'fixed_price' => __( 'Fixed price per unit', 'precios-por-cantidad' ),
 		);
 	}
 
@@ -81,11 +91,11 @@ class PPC_Admin {
 		$type  = isset( $tier['type'] ) ? (string) $tier['type'] : 'percent';
 		$value = isset( $tier['value'] ) ? wc_format_localized_decimal( $tier['value'] ) : '';
 		$base  = 'ppc_tiers[' . $i . ']';
-		echo '<tr class="ppc-row"><td><input type="number" min="2" step="1" name="' . esc_attr( $base . '[min]' ) . '" value="' . esc_attr( $min ) . '" aria-label="' . esc_attr__( 'Desde (unidades)', 'precios-por-cantidad' ) . '"></td><td><select name="' . esc_attr( $base . '[type]' ) . '" aria-label="' . esc_attr__( 'Tipo', 'precios-por-cantidad' ) . '">';
+		echo '<tr class="ppc-row"><td><input type="number" min="2" step="1" name="' . esc_attr( $base . '[min]' ) . '" value="' . esc_attr( $min ) . '" aria-label="' . esc_attr__( 'From (units)', 'precios-por-cantidad' ) . '"></td><td><select name="' . esc_attr( $base . '[type]' ) . '" aria-label="' . esc_attr__( 'Type', 'precios-por-cantidad' ) . '">';
 		foreach ( self::type_labels() as $k => $label ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $type, $k, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select></td><td><input type="text" class="wc_input_decimal" name="' . esc_attr( $base . '[value]' ) . '" value="' . esc_attr( $value ) . '" aria-label="' . esc_attr__( 'Valor', 'precios-por-cantidad' ) . '"></td><td><button type="button" class="button-link ppc-remove">' . esc_html__( 'Quitar', 'precios-por-cantidad' ) . '</button></td></tr>';
+		echo '</select></td><td><input type="text" class="wc_input_decimal" name="' . esc_attr( $base . '[value]' ) . '" value="' . esc_attr( $value ) . '" aria-label="' . esc_attr__( 'Value', 'precios-por-cantidad' ) . '"></td><td><button type="button" class="button-link ppc-remove">' . esc_html__( 'Remove', 'precios-por-cantidad' ) . '</button></td></tr>';
 	}
 
 	public static function panel() {
@@ -93,8 +103,8 @@ class PPC_Admin {
 		$tiers = $post ? PPC_Rules::product_tiers( $post->ID ) : array();
 		echo '<div id="ppc_product_data" class="panel woocommerce_options_panel hidden"><div class="options_group ppc-panel">';
 		wp_nonce_field( 'ppc_save_tiers', 'ppc_tiers_nonce' );
-		echo '<p>' . esc_html__( 'Indicá desde qué cantidad empieza cada descuento. Se aplica a todas las unidades de este producto en el carrito.', 'precios-por-cantidad' ) . '</p>';
-		echo '<table class="widefat striped ppc-table"><thead><tr><th>' . esc_html__( 'Desde (unidades)', 'precios-por-cantidad' ) . '</th><th>' . esc_html__( 'Tipo', 'precios-por-cantidad' ) . '</th><th>' . esc_html__( 'Valor', 'precios-por-cantidad' ) . '</th><th><span class="screen-reader-text">' . esc_html__( 'Acciones', 'precios-por-cantidad' ) . '</span></th></tr></thead><tbody>';
+		echo '<p>' . esc_html__( 'Set the quantity at which each discount starts. It applies to every unit of this product in the cart.', 'precios-por-cantidad' ) . '</p>';
+		echo '<table class="widefat striped ppc-table"><thead><tr><th>' . esc_html__( 'From (units)', 'precios-por-cantidad' ) . '</th><th>' . esc_html__( 'Type', 'precios-por-cantidad' ) . '</th><th>' . esc_html__( 'Value', 'precios-por-cantidad' ) . '</th><th><span class="screen-reader-text">' . esc_html__( 'Actions', 'precios-por-cantidad' ) . '</span></th></tr></thead><tbody>';
 		if ( $tiers ) {
 			foreach ( $tiers as $i => $tier ) {
 				self::row( $i, $tier );
@@ -102,8 +112,8 @@ class PPC_Admin {
 		} else {
 			self::row( 0, array() );
 		}
-		echo '</tbody></table><p><button type="button" class="button ppc-add">' . esc_html__( 'Agregar escalón', 'precios-por-cantidad' ) . '</button></p>';
-		echo '<p class="description">' . esc_html__( '% de descuento: 10 = 10 % menos (se recalcula solo si cambia el precio). Monto menos: se descuenta de cada unidad. Precio fijo: lo que se paga por unidad desde esa cantidad.', 'precios-por-cantidad' ) . '</p>';
+		echo '</tbody></table><p><button type="button" class="button ppc-add">' . esc_html__( 'Add tier', 'precios-por-cantidad' ) . '</button></p>';
+		echo '<p class="description">' . esc_html__( '% off: 10 = 10% less (recalculated automatically if the price changes). Amount off: subtracted from each unit. Fixed price: what each unit costs from that quantity on.', 'precios-por-cantidad' ) . '</p>';
 		echo '</div></div>';
 	}
 

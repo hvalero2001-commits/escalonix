@@ -1,10 +1,10 @@
 === Precios por Cantidad – Quantity Discounts for WooCommerce ===
 Contributors: hvalero2001
 Tags: woocommerce, quantity discount, tiered pricing, bulk discount, volume discount
-Requires at least: 6.4
+Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Reward bigger orders with quantity tiers set on each product: buy 3 and save 10 
 * Variations can be counted together or separately.
 * Compatible with HPOS and the Cart and Checkout blocks. No external requests and no tracking.
 
-The user interface is currently in Spanish.
+Translation ready. Includes Spanish translations (Argentina, Uruguay and Spain).
 
 == Installation ==
 
@@ -46,7 +46,22 @@ Yes. Prices are set before totals are calculated, which the Store API also uses.
 
 Settings are removed; tiers saved on products are kept in case you reinstall. Define PPC_REMOVE_ALL_DATA as true in wp-config.php to remove them too.
 
+== Screenshots ==
+
+1. Tier cards on the product page: the current tier is highlighted and the product price is struck through.
+2. Options layout on a phone.
+3. Table layout.
+4. Cart nudge and struck-through price in the cart.
+5. Settings with the live preview.
+6. Tiers on a product: percentage, amount off or fixed price per unit.
+7. "Quantity tiers" column in the Products list.
+
 == Changelog ==
+
+= 0.4.0 =
+* Interface text is now in English and translation ready, with Spanish translations included (es_AR, es_UY, es_ES).
+* Percentages follow the store language (10% in English, 10 % in Spanish).
+* Fix: "Quantity tiers" column width in the Products list.
 
 = 0.3.0 =
 * Live preview on the settings page while you edit.

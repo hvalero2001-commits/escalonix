@@ -2,12 +2,13 @@
 /**
  * Plugin Name: Precios por Cantidad – Quantity Discounts for WooCommerce
  * Description: Visual tiered quantity discounts for WooCommerce: percentage, amount or fixed price per unit, set on each product, shown as cards, options or a table, with live struck-through pricing and cart nudges.
- * Version: 0.3.0
+ * Version: 0.4.0
  * Author: Hernán Oliva-Valero
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: precios-por-cantidad
- * Requires at least: 6.4
+ * Domain Path: /languages
+ * Requires at least: 6.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * WC requires at least: 8.9
@@ -20,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PPC_VERSION', '0.3.0' );
+define( 'PPC_VERSION', '0.4.0' );
 define( 'PPC_FILE', __FILE__ );
 define( 'PPC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PPC_URL', plugin_dir_url( __FILE__ ) );
@@ -37,6 +38,23 @@ add_action(
 	}
 );
 
+/*
+ * Traducciones incluidas (es_AR, es_UY, es_ES): WordPress las usa si no hay un paquete de idioma de
+ * translate.wordpress.org para ese idioma (ese tiene prioridad). Carga a demanda, sin load_plugin_textdomain().
+ */
+add_filter(
+	'lang_dir_for_domain',
+	function ( $path, $domain, $locale ) {
+		if ( 'precios-por-cantidad' !== $domain || $path ) {
+			return $path;
+		}
+		$dir = PPC_DIR . 'languages/';
+		return is_readable( $dir . $domain . '-' . $locale . '.mo' ) ? $dir : $path;
+	},
+	10,
+	3
+);
+
 add_action(
 	'plugins_loaded',
 	function () {
@@ -44,7 +62,7 @@ add_action(
 			add_action(
 				'admin_notices',
 				function () {
-					echo '<div class="notice notice-error"><p>' . esc_html__( 'Precios por Cantidad necesita WooCommerce activo.', 'precios-por-cantidad' ) . '</p></div>';
+					echo '<div class="notice notice-error"><p>' . esc_html__( 'Precios por Cantidad requires WooCommerce to be active.', 'precios-por-cantidad' ) . '</p></div>';
 				}
 			);
 			return;

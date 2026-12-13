@@ -1,0 +1,43 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "woocommerce_currency": "USD",
+        "woocommerce_onboarding_profile": {
+          "skipped": true
+        },
+        "woocommerce_coming_soon": "no"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; foreach ([['Wireless Earbuds',59],['USB-C Cable',9]] as $x){ $p=new WC_Product_Simple(); $p->set_name($x[0]); $p->set_regular_price($x[1]); $p->set_status('publish'); $p->save(); } $v=new WC_Product_Variable(); $v->set_name('Cotton T-shirt'); $v->set_status('publish'); $a=new WC_Product_Attribute(); $a->set_name('Size'); $a->set_options(['S','M','L']); $a->set_visible(true); $a->set_variation(true); $v->set_attributes([$a]); $id=$v->save(); foreach(['S','M','L'] as $t){ $var=new WC_Product_Variation(); $var->set_parent_id($id); $var->set_attributes(['size'=>$t]); $var->set_regular_price(24); $var->set_status('publish'); $var->save(); }"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "precios-por-cantidad/precios-por-cantidad.php"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $t=[['min'=>5,'type'=>'percent','value'=>10],['min'=>10,'type'=>'percent','value'=>15],['min'=>20,'type'=>'percent','value'=>20]]; foreach(wc_get_products(['limit'=>-1,'type'=>['simple','variable']]) as $p){ if(false!==stripos($p->get_name(),'Earbuds')||false!==stripos($p->get_name(),'T-shirt')){ $p->update_meta_data('_ppc_tiers',$t); $p->save(); } }"
+    }
+  ]
+}

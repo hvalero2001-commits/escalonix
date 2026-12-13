@@ -25,7 +25,7 @@
 		return Math.max( 0, p );
 	}
 	function pct( base, t ) { return base > 0 ? ( base - unit( base, t ) ) / base * 100 : 0; }
-	function pctText( x ) { return ( Math.round( x * 10 ) / 10 ).toString().replace( '.', ',' ) + '\u00a0%'; }
+	function pctText( x, f ) { f = f || { dec: ',', pctSep: '\u00a0' }; return ( Math.round( x * 10 ) / 10 ).toString().replace( '.', f.dec ) + ( 'string' === typeof f.pctSep ? f.pctSep : '\u00a0' ) + '%'; }
 
 	function setup( box ) {
 		var d = JSON.parse( box.getAttribute( 'data-ppc' ) ), base = d.base;
@@ -41,7 +41,7 @@
 			tiers.forEach( function ( el, i ) {
 				var t = i > 0 ? d.tiers[ i - 1 ] : null, pr = el.querySelector( '.ppc__price' ), sv = el.querySelector( '.ppc__save' );
 				if ( pr ) { pr.innerHTML = '<span class="woocommerce-Price-amount amount">' + fmt( unit( base, t ), d.format ) + '</span>' + ( el.tagName === 'TR' ? '' : ' <small>' + d.eachText + '</small>' ); }
-				if ( sv && t ) { sv.textContent = '−' + pctText( pct( base, t ) ); }
+				if ( sv && t ) { sv.textContent = '−' + pctText( pct( base, t ), d.format ); }
 			} );
 		}
 		/* Precio principal del producto: original tachado + precio de la oferta según la cantidad. */
@@ -60,7 +60,7 @@
 			priceEls().forEach( function ( el ) {
 				if ( ! saved.has( el ) ) { saved.set( el, el.innerHTML ); }
 				if ( ! t ) { el.innerHTML = saved.get( el ); el.classList.remove( 'ppc-price--tier' ); return; }
-				el.innerHTML = '<del aria-hidden="true"><span class="woocommerce-Price-amount amount">' + fmt( base, d.format ) + '</span></del> <ins><span class="woocommerce-Price-amount amount">' + fmt( unit( base, t ), d.format ) + '</span></ins> <span class="ppc-price-off">\u2212' + pctText( pct( base, t ) ) + '</span><span class="screen-reader-text"> ' + d.eachText + '</span>';
+				el.innerHTML = '<del aria-hidden="true"><span class="woocommerce-Price-amount amount">' + fmt( base, d.format ) + '</span></del> <ins><span class="woocommerce-Price-amount amount">' + fmt( unit( base, t ), d.format ) + '</span></ins> <span class="ppc-price-off">\u2212' + pctText( pct( base, t ), d.format ) + '</span><span class="screen-reader-text"> ' + d.eachText + '</span>';
 				el.classList.add( 'ppc-price--tier' );
 				[ '--ppc-main', '--ppc-accent' ].forEach( function ( v ) { el.style.setProperty( v, getComputedStyle( box ).getPropertyValue( v ) ); } );
 			} );
@@ -76,7 +76,7 @@
 			if ( ! hint ) { return; }
 			var n = next( q ), cur = tierFor( q );
 			if ( n ) {
-				hint.textContent = d.hintNext.replace( '{qty}', n.min - q ).replace( '{price}', fmt( unit( base, n ), d.format ) ).replace( '{discount}', pctText( pct( base, n ) ) );
+				hint.textContent = d.hintNext.replace( '{qty}', n.min - q ).replace( '{price}', fmt( unit( base, n ), d.format ) ).replace( '{discount}', pctText( pct( base, n ), d.format ) );
 			} else if ( cur ) {
 				hint.textContent = d.hintBest.replace( '{price}', fmt( unit( base, cur ), d.format ) );
 			} else { hint.textContent = ''; }

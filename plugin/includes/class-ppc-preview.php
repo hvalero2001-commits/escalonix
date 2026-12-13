@@ -46,8 +46,8 @@ class PPC_Preview {
 
 	/** Campo «ppc_preview» de la página de Ajustes. */
 	public static function field() {
-		echo '<tr class="ppc-preview-row"><td colspan="2"><aside id="ppc-preview" class="ppc-preview" aria-label="' . esc_attr__( 'Vista previa', 'precios-por-cantidad' ) . '">';
-		echo '<p class="ppc-preview__head"><strong>' . esc_html__( 'Vista previa', 'precios-por-cantidad' ) . '</strong> <span>' . esc_html__( 'Cambiá la cantidad para probar. Se actualiza al editar; los cambios se aplican al guardar.', 'precios-por-cantidad' ) . '</span></p>';
+		echo '<tr class="ppc-preview-row"><td colspan="2"><aside id="ppc-preview" class="ppc-preview" aria-label="' . esc_attr__( 'Preview', 'precios-por-cantidad' ) . '">';
+		echo '<p class="ppc-preview__head"><strong>' . esc_html__( 'Preview', 'precios-por-cantidad' ) . '</strong> <span>' . esc_html__( 'Change the quantity to try it. It updates as you edit; changes apply when you save.', 'precios-por-cantidad' ) . '</span></p>';
 		echo '<div class="ppc-preview__body">' . self::render() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- armado con partes escapadas.
 		echo '</aside></td></tr>';
 	}
@@ -79,7 +79,7 @@ class PPC_Preview {
 			return array( $found, false );
 		}
 		$product = new WC_Product_Simple();
-		$product->set_name( __( 'Producto de ejemplo', 'precios-por-cantidad' ) );
+		$product->set_name( __( 'Sample product', 'precios-por-cantidad' ) );
 		$product->set_regular_price( '1000' );
 		$product->set_price( '1000' );
 		return array( $product, true );
@@ -107,8 +107,8 @@ class PPC_Preview {
 		$h  = '<div class="ppc-preview__product product"><div class="ppc-preview__media">' . $img . '</div><div class="summary">';
 		$h .= '<p class="ppc-preview__name">' . esc_html( $product->get_name() ) . '</p>';
 		$h .= '<p class="price">' . wp_kses_post( $product->get_price_html() ) . '</p>';
-		$h .= PPC_Settings::enabled( 'show_on_product' ) ? $block : '<p class="ppc-preview__off">' . esc_html__( 'Los escalones están ocultos en la página del producto.', 'precios-por-cantidad' ) . '</p>';
-		$h .= '<div class="cart" data-ppc-cart><label>' . esc_html__( 'Cantidad', 'precios-por-cantidad' ) . ' <input type="number" class="qty input-text" min="1" step="1" value="1"></label></div>';
+		$h .= PPC_Settings::enabled( 'show_on_product' ) ? $block : '<p class="ppc-preview__off">' . esc_html__( 'Tiers are hidden on the product page.', 'precios-por-cantidad' ) . '</p>';
+		$h .= '<div class="cart" data-ppc-cart><label>' . esc_html__( 'Quantity', 'precios-por-cantidad' ) . ' <input type="number" class="qty input-text" min="1" step="1" value="1"></label></div>';
 		$h .= '</div></div>';
 
 		// Marca en la tienda y aviso del carrito, con el texto y los colores actuales.
@@ -118,10 +118,10 @@ class PPC_Preview {
 			$base = (float) wc_get_price_to_display( $product );
 			$pct  = PPC_Calculator::savings_percent( $base, $last );
 			$fmt  = function ( $x ) {
-				return number_format_i18n( $x, floor( $x ) === $x ? 0 : 1 ) . "\u{00A0}%";
+				return PPC_Calculator::percent_text( $x );
 			};
 			if ( PPC_Settings::enabled( 'show_badge' ) && $pct > 0 ) {
-				$extras .= '<div class="ppc-preview__extra"><span class="ppc-preview__label">' . esc_html__( 'En la tienda', 'precios-por-cantidad' ) . '</span><span class="ppc-badge" style="' . esc_attr( PPC_Frontend::style_vars() ) . '">' . esc_html( strtr( PPC_Settings::get( 'badge_text' ), array( '{discount}' => $fmt( $pct ) ) ) ) . '</span></div>';
+				$extras .= '<div class="ppc-preview__extra"><span class="ppc-preview__label">' . esc_html__( 'In the shop', 'precios-por-cantidad' ) . '</span><span class="ppc-badge" style="' . esc_attr( PPC_Frontend::style_vars() ) . '">' . esc_html( strtr( PPC_Settings::get( 'badge_text' ), array( '{discount}' => $fmt( $pct ) ) ) ) . '</span></div>';
 			}
 			if ( PPC_Settings::enabled( 'show_nudge' ) ) {
 				$first   = reset( $tiers );
@@ -135,12 +135,12 @@ class PPC_Preview {
 					)
 				);
 				/* translators: %d: unidades en el carrito. */
-				$extras .= '<div class="ppc-preview__extra"><span class="ppc-preview__label">' . esc_html( sprintf( __( 'En el carrito (con %d)', 'precios-por-cantidad' ), $missing ) ) . '</span><div class="woocommerce-info ppc-nudge" style="' . esc_attr( PPC_Frontend::style_vars() ) . '">' . esc_html( $msg ) . '</div></div>';
+				$extras .= '<div class="ppc-preview__extra"><span class="ppc-preview__label">' . esc_html( sprintf( __( 'In the cart (with %d)', 'precios-por-cantidad' ), $missing ) ) . '</span><div class="woocommerce-info ppc-nudge" style="' . esc_attr( PPC_Frontend::style_vars() ) . '">' . esc_html( $msg ) . '</div></div>';
 			}
 		}
 		if ( $is_sample ) {
 			remove_filter( 'ppc_resolve_tiers', array( __CLASS__, 'sample_tiers' ) );
-			$extras .= '<p class="ppc-preview__note">' . esc_html__( 'Producto de ejemplo: todavía no hay productos con escalones.', 'precios-por-cantidad' ) . '</p>';
+			$extras .= '<p class="ppc-preview__note">' . esc_html__( 'Sample product: no products have tiers yet.', 'precios-por-cantidad' ) . '</p>';
 		}
 		return $h . $extras;
 	}

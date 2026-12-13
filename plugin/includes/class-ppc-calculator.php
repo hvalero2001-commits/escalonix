@@ -91,6 +91,21 @@ class PPC_Calculator {
 	}
 
 	/** Ahorro en % (0–100) de un escalón respecto del precio base. */
+	/**
+	 * Porcentaje como texto según el idioma: «10%» en inglés, «10 %» (espacio duro) en español y la mayoría de idiomas.
+	 * Filtro «ppc_percent_separator» para cambiar el separador.
+	 */
+	public static function percent_sep() {
+		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+		$sep    = ( 0 === strpos( $locale, 'en' ) || 0 === strpos( $locale, 'ja' ) || 0 === strpos( $locale, 'zh' ) || 0 === strpos( $locale, 'ko' ) ) ? '' : "\u{00A0}";
+		return (string) apply_filters( 'ppc_percent_separator', $sep, $locale );
+	}
+
+	public static function percent_text( $pct ) {
+		$pct = (float) $pct;
+		return number_format_i18n( $pct, floor( $pct ) === $pct ? 0 : 1 ) . self::percent_sep() . '%';
+	}
+
 	public static function savings_percent( $base, $tier ) {
 		$base = (float) $base;
 		if ( $base <= 0 || empty( $tier ) ) {

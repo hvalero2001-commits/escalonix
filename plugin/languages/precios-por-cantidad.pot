@@ -1,0 +1,229 @@
+# Precios por Cantidad. GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Precios por Cantidad 0.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
+"POT-Creation-Date: 2026-12-13 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: precios-por-cantidad\n"
+
+msgid "Quantity tiers"
+msgstr ""
+
+msgid "No tiers"
+msgstr ""
+
+msgid "Quantity pricing"
+msgstr ""
+
+msgid "% off"
+msgstr ""
+
+msgid "Amount off per unit"
+msgstr ""
+
+msgid "Fixed price per unit"
+msgstr ""
+
+msgid "From (units)"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Set the quantity at which each discount starts. It applies to every unit of this product in the cart."
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Add tier"
+msgstr ""
+
+msgid "% off: 10 = 10% less (recalculated automatically if the price changes). Amount off: subtracted from each unit. Fixed price: what each unit costs from that quantity on."
+msgstr ""
+
+msgid "unit"
+msgstr ""
+
+msgid "each"
+msgstr ""
+
+msgid "Add {qty} more and pay {price} each ({discount} off)."
+msgstr ""
+
+msgid "You are getting the best price: {price} each."
+msgstr ""
+
+msgid "(starting prices, depending on the selected option)"
+msgstr ""
+
+msgid "Quantity"
+msgstr ""
+
+msgid "Price each"
+msgstr ""
+
+msgid "You save"
+msgstr ""
+
+msgid "Regular price"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Change the quantity to try it. It updates as you edit; changes apply when you save."
+msgstr ""
+
+msgid "Sample product"
+msgstr ""
+
+msgid "Tiers are hidden on the product page."
+msgstr ""
+
+msgid "In the shop"
+msgstr ""
+
+msgid "In the cart (with %d)"
+msgstr ""
+
+msgid "Sample product: no products have tiers yet."
+msgstr ""
+
+msgid "Buy more, pay less"
+msgstr ""
+
+msgid "units"
+msgstr ""
+
+msgid "Best price"
+msgstr ""
+
+msgid "Add {qty} more {product} and save {discount}."
+msgstr ""
+
+msgid "Up to {discount} off by quantity"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Product page"
+msgstr ""
+
+msgid "Tiers are set on each product: Product data → Quantity pricing."
+msgstr ""
+
+msgid "Show tiers"
+msgstr ""
+
+msgid "Show the tiers on the product page"
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid "Cards"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Table"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Unit name"
+msgstr ""
+
+msgid "For example: units, items, pairs."
+msgstr ""
+
+msgid "Best tier label"
+msgstr ""
+
+msgid "Leave empty to hide it."
+msgstr ""
+
+msgid "Pick quantity by tapping"
+msgstr ""
+
+msgid "Tapping a tier sets that quantity"
+msgstr ""
+
+msgid "Product price"
+msgstr ""
+
+msgid "Strike through the regular price and show the tier price for the chosen quantity"
+msgstr ""
+
+msgid "Main color"
+msgstr ""
+
+msgid "Accent color"
+msgstr ""
+
+msgid "Corner radius (px)"
+msgstr ""
+
+msgid "Cart and shop"
+msgstr ""
+
+msgid "Variations"
+msgstr ""
+
+msgid "Count variations of the same product together (2 S + 1 M = 3)"
+msgstr ""
+
+msgid "Cart nudge"
+msgstr ""
+
+msgid "Tell how many more units are needed for the next tier"
+msgstr ""
+
+msgid "Nudge text"
+msgstr ""
+
+msgid "Variables: {qty}, {product}, {discount}."
+msgstr ""
+
+msgid "Struck-through price"
+msgstr ""
+
+msgid "Show the original price struck through in the cart"
+msgstr ""
+
+msgid "Shop badge"
+msgstr ""
+
+msgid "Show a badge on products with quantity discounts"
+msgstr ""
+
+msgid "Badge text"
+msgstr ""
+
+msgid "Variable: {discount} (the biggest discount)."
+msgstr ""
+
+msgid "You are saving %s by buying in quantity."
+msgstr ""
+
+msgid "Precios por Cantidad requires WooCommerce to be active."
+msgstr ""
+
+msgid "%1$d tier · up to −%2$s"
+msgid_plural "%1$d tiers · up to −%2$s"
+msgstr[0] ""
+msgstr[1] ""

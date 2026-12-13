@@ -21,6 +21,8 @@ Visual tiered quantity discounts for WooCommerce. Set tiers per product — **pe
 
 - `plugin/` — the plugin itself (what goes into the release zip).
 - `CHANGELOG.md` — every change, by version.
+- `.wordpress-org/` — WordPress.org listing assets (banner, icon, screenshots). Sources in `diseno/`.
+- `.github/workflows/` — deploys each published GitHub release to WordPress.org.
 - `banco/` — local test site with [WordPress Playground](https://wordpress.github.io/wordpress-playground/) + WooCommerce and sample products. See `banco/LEEME.md`.
 
 ## Install
@@ -29,7 +31,7 @@ Download the zip from [Releases](https://github.com/hvalero2001-commits/precios-
 
 Settings: **WooCommerce → Settings → Products → Precios por cantidad**. Tiers: **Product data → Precios por cantidad** on each product.
 
-The user interface is in Spanish.
+Translation ready; Spanish translations included (es_AR, es_UY, es_ES). To update them, edit `plugin/languages/*.po` and run `python3 tools/po2mo.py`.
 
 ## Credits
 

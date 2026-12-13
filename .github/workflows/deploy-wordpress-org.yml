@@ -1,0 +1,40 @@
+# Publica en WordPress.org cada vez que se publica un Release en GitHub.
+# Requiere los secretos SVN_USERNAME y SVN_PASSWORD (Settings → Secrets and variables → Actions).
+# Mientras el plugin no esté aprobado en WordPress.org, el paso de publicación se omite (DEPLOY_ENABLED).
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy release to WordPress.org
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check version matches the tag
+        id: version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' plugin/precios-por-cantidad.php | sed -E 's/.*Version:\s*//')
+          STABLE=$(grep -m1 -E '^Stable tag:' plugin/readme.txt | sed -E 's/Stable tag:\s*//')
+          echo "tag=$TAG header=$HEADER stable=$STABLE"
+          test "$TAG" = "$HEADER" && test "$TAG" = "$STABLE"
+          echo "version=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to WordPress.org SVN
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: precios-por-cantidad
+          BUILD_DIR: plugin
+          ASSETS_DIR: .wordpress-org
+          VERSION: ${{ steps.version.outputs.version }}

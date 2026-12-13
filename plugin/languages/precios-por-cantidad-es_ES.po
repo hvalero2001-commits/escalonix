@@ -1,0 +1,233 @@
+# Precios por Cantidad. GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Precios por Cantidad 0.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
+"POT-Creation-Date: 2026-12-13 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: precios-por-cantidad\n"
+"PO-Revision-Date: 2026-12-13 12:00+0000\n"
+"Language: es_ES\n"
+"Last-Translator: Hernán Oliva-Valero\n"
+"Language-Team: Spanish (Spain)\n"
+
+msgid "Quantity tiers"
+msgstr "Por cantidad"
+
+msgid "No tiers"
+msgstr "Sin escalones"
+
+msgid "Quantity pricing"
+msgstr "Precios por cantidad"
+
+msgid "% off"
+msgstr "% de descuento"
+
+msgid "Amount off per unit"
+msgstr "Monto menos por unidad"
+
+msgid "Fixed price per unit"
+msgstr "Precio fijo por unidad"
+
+msgid "From (units)"
+msgstr "Desde (unidades)"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Set the quantity at which each discount starts. It applies to every unit of this product in the cart."
+msgstr "Indica desde qué cantidad empieza cada descuento. Se aplica a todas las unidades de este producto en el carrito."
+
+msgid "Actions"
+msgstr "Acciones"
+
+msgid "Add tier"
+msgstr "Agregar escalón"
+
+msgid "% off: 10 = 10% less (recalculated automatically if the price changes). Amount off: subtracted from each unit. Fixed price: what each unit costs from that quantity on."
+msgstr "% de descuento: 10 = 10 % menos (se recalcula solo si cambia el precio). Monto menos: se descuenta de cada unidad. Precio fijo: lo que se paga por unidad desde esa cantidad."
+
+msgid "unit"
+msgstr "unidad"
+
+msgid "each"
+msgstr "c/u"
+
+msgid "Add {qty} more and pay {price} each ({discount} off)."
+msgstr "Llevando {qty} más pagas {price} c/u ({discount} menos)."
+
+msgid "You are getting the best price: {price} each."
+msgstr "Estás pagando el mejor precio: {price} c/u."
+
+msgid "(starting prices, depending on the selected option)"
+msgstr "(precios desde, según la opción elegida)"
+
+msgid "Quantity"
+msgstr "Cantidad"
+
+msgid "Price each"
+msgstr "Precio c/u"
+
+msgid "You save"
+msgstr "Ahorro"
+
+msgid "Regular price"
+msgstr "Precio normal"
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Change the quantity to try it. It updates as you edit; changes apply when you save."
+msgstr "Cambia la cantidad para probar. Se actualiza al editar; los cambios se aplican al guardar."
+
+msgid "Sample product"
+msgstr "Producto de ejemplo"
+
+msgid "Tiers are hidden on the product page."
+msgstr "Los escalones están ocultos en la página del producto."
+
+msgid "In the shop"
+msgstr "En la tienda"
+
+msgid "In the cart (with %d)"
+msgstr "En el carrito (con %d)"
+
+msgid "Sample product: no products have tiers yet."
+msgstr "Producto de ejemplo: todavía no hay productos con escalones."
+
+msgid "Buy more, pay less"
+msgstr "Compra más, paga menos"
+
+msgid "units"
+msgstr "unidades"
+
+msgid "Best price"
+msgstr "Mejor precio"
+
+msgid "Add {qty} more {product} and save {discount}."
+msgstr "Suma {qty} más de {product} y ahorras {discount}."
+
+msgid "Up to {discount} off by quantity"
+msgstr "Hasta {discount} menos por cantidad"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Product page"
+msgstr "Página de producto"
+
+msgid "Tiers are set on each product: Product data → Quantity pricing."
+msgstr "Los escalones se cargan en cada producto: Datos del producto → Precios por cantidad."
+
+msgid "Show tiers"
+msgstr "Mostrar escalones"
+
+msgid "Show the tiers on the product page"
+msgstr "Mostrar los escalones en la página del producto"
+
+msgid "Layout"
+msgstr "Formato"
+
+msgid "Cards"
+msgstr "Tarjetas"
+
+msgid "Options"
+msgstr "Opciones"
+
+msgid "Table"
+msgstr "Tabla"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Unit name"
+msgstr "Nombre de la unidad"
+
+msgid "For example: units, items, pairs."
+msgstr "Por ejemplo: unidades, prendas, pares."
+
+msgid "Best tier label"
+msgstr "Etiqueta del mejor escalón"
+
+msgid "Leave empty to hide it."
+msgstr "Vacío para no mostrarla."
+
+msgid "Pick quantity by tapping"
+msgstr "Elegir cantidad tocando"
+
+msgid "Tapping a tier sets that quantity"
+msgstr "Al tocar un escalón se carga esa cantidad"
+
+msgid "Product price"
+msgstr "Precio del producto"
+
+msgid "Strike through the regular price and show the tier price for the chosen quantity"
+msgstr "Tachar el precio normal y mostrar el de la oferta según la cantidad elegida"
+
+msgid "Main color"
+msgstr "Color principal"
+
+msgid "Accent color"
+msgstr "Color de acento"
+
+msgid "Corner radius (px)"
+msgstr "Redondeo de bordes (px)"
+
+msgid "Cart and shop"
+msgstr "Carrito y tienda"
+
+msgid "Variations"
+msgstr "Variaciones"
+
+msgid "Count variations of the same product together (2 S + 1 M = 3)"
+msgstr "Contar juntas las variaciones del mismo producto (2 S + 1 M = 3)"
+
+msgid "Cart nudge"
+msgstr "Aviso en el carrito"
+
+msgid "Tell how many more units are needed for the next tier"
+msgstr "Avisar cuántas unidades faltan para el siguiente escalón"
+
+msgid "Nudge text"
+msgstr "Texto del aviso"
+
+msgid "Variables: {qty}, {product}, {discount}."
+msgstr "Variables: {qty}, {product}, {discount}."
+
+msgid "Struck-through price"
+msgstr "Precio tachado"
+
+msgid "Show the original price struck through in the cart"
+msgstr "Mostrar el precio original tachado en el carrito"
+
+msgid "Shop badge"
+msgstr "Marca en la tienda"
+
+msgid "Show a badge on products with quantity discounts"
+msgstr "Mostrar una marca en los productos con descuento por cantidad"
+
+msgid "Badge text"
+msgstr "Texto de la marca"
+
+msgid "Variable: {discount} (the biggest discount)."
+msgstr "Variable: {discount} (el mayor descuento)."
+
+msgid "You are saving %s by buying in quantity."
+msgstr "Estás ahorrando %s por comprar en cantidad."
+
+msgid "Precios por Cantidad requires WooCommerce to be active."
+msgstr "Precios por Cantidad necesita WooCommerce activo."
+
+msgid "%1$d tier · up to −%2$s"
+msgid_plural "%1$d tiers · up to −%2$s"
+msgstr[0] "%1$d escalón · hasta −%2$s"
+msgstr[1] "%1$d escalones · hasta −%2$s"

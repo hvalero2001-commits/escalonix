@@ -4,6 +4,16 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-13
+### Changed
+- Source strings are now in English (translation ready for translate.wordpress.org). Spanish translations included for es_AR, es_UY and es_ES (`plugin/languages/`), so Spanish stores look the same as before. Saved settings texts are kept as they are. Bundled translations load on demand through the `lang_dir_for_domain` filter (no `load_plugin_textdomain()`); a WordPress.org language pack takes priority. Requires WordPress 6.6+.
+### Added
+- WordPress.org listing assets (`.wordpress-org/`: banner, icon, screenshots) and a GitHub Actions workflow that deploys each published release to WordPress.org (disabled until the plugin is approved).
+- `tools/po2mo.py` to compile translations.
+### Fixed
+- "Quantity tiers" column in the Products list had no width (text stacked letter by letter).
+- Percentages follow the store language: `10%` in English, `10 %` (non-breaking space) in Spanish; the live hint uses the store's decimal separator. Filter `ppc_percent_separator`.
+
 ## [0.3.0] - 2026-12-13
 ### Added
 - Live preview on the settings page: a product with its tiers, quantity selector, struck-through price, shop badge and cart nudge, redrawn with the same storefront code as you edit (nothing is saved until you click Save). Uses the first product with tiers (a simple one if available) or a sample product.
@@ -28,7 +38,8 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 ### Added
 - First version: tiers per product (percentage, amount off, fixed unit price), cards/options/table layouts, current tier highlight, click a tier to set the quantity, "add N more" hints, cart nudges (classic cart and Cart block), struck-through price in the classic cart, savings summary, shop badge, per-store colors and texts. HPOS and Cart/Checkout blocks compatible.
 
-[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/releases/tag/v0.2.0
