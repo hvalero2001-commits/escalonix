@@ -1,0 +1,219 @@
+<?php
+/**
+ * Tienda: bloque de escalones en el producto (tarjetas / opciones / tabla), marca en la grilla,
+ * aviso y precio tachado en el carrito clásico, contenedor para el carrito en bloques.
+ * Presentación propia; ideas de formatos de «Tiered Pricing Table for WooCommerce» (GPLv2+);
+ * aviso/carrito adaptados de TierCart (GPLv2+).
+ *
+ * @package PreciosPorCantidad
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+class PPC_Frontend {
+
+	public static function init() {
+		add_action( 'woocommerce_before_add_to_cart_form', array( __CLASS__, 'product_block' ) );
+		add_shortcode( 'precios_por_cantidad', array( __CLASS__, 'shortcode' ) );
+		add_action( 'woocommerce_after_shop_loop_item_title', array( __CLASS__, 'shop_badge' ), 15 );
+		add_action( 'woocommerce_before_cart_table', array( __CLASS__, 'classic_nudges' ) );
+		add_filter( 'woocommerce_cart_item_price', array( __CLASS__, 'cart_item_price' ), 20, 3 );
+		add_filter( 'render_block', array( __CLASS__, 'render_cart_block' ), 10, 2 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
+	}
+
+	public static function register_assets() {
+		wp_register_style( 'ppc', PPC_URL . 'assets/css/ppc.css', array(), PPC_VERSION );
+		wp_register_script( 'ppc-product', PPC_URL . 'assets/js/ppc-product.js', array( 'jquery' ), PPC_VERSION, true );
+		wp_register_script( 'ppc-blocks', PPC_URL . 'assets/js/ppc-blocks.js', array( 'wp-data' ), PPC_VERSION, true );
+	}
+
+	/** Variables CSS de la tienda (colores y bordes desde Ajustes). */
+	public static function style_vars() {
+		$main   = sanitize_hex_color( PPC_Settings::get( 'color_main' ) );
+		$accent = sanitize_hex_color( PPC_Settings::get( 'color_accent' ) );
+		$radius = max( 0, min( 32, (int) PPC_Settings::get( 'radius' ) ) );
+		return '--ppc-main:' . ( $main ? $main : '#002E5A' ) . ';--ppc-accent:' . ( $accent ? $accent : '#00C3ED' ) . ';--ppc-r:' . $radius . 'px';
+	}
+
+	/** Precio base que ve el cliente (con o sin impuestos, según la tienda). Variable: el menor. */
+	private static function display_base( $product ) {
+		if ( $product->is_type( 'variable' ) ) {
+			return (float) $product->get_variation_price( 'min', true );
+		}
+		return (float) wc_get_price_to_display( $product );
+	}
+
+	/** Relación precio mostrado / precio guardado, para convertir montos fijos. */
+	private static function tax_ratio( $product ) {
+		$raw = $product->is_type( 'variable' ) ? (float) $product->get_variation_price( 'min', false ) : (float) $product->get_price();
+		return $raw > 0 ? self::display_base( $product ) / $raw : 1.0;
+	}
+
+	/** Escalones en precio mostrado (los montos fijos se pasan por la misma relación de impuestos). */
+	private static function display_tiers( $tiers, $ratio ) {
+		$out = array();
+		foreach ( $tiers as $t ) {
+			$out[] = array(
+				'min'   => (int) $t['min'],
+				'type'  => $t['type'],
+				'value' => 'percent' === $t['type'] ? (float) $t['value'] : (float) $t['value'] * $ratio,
+			);
+		}
+		return $out;
+	}
+
+	private static function unit_text( $n ) {
+		return 1 === (int) $n ? __( 'unidad', 'precios-por-cantidad' ) : PPC_Settings::get( 'unit_label' );
+	}
+
+	public static function block_html( $product ) {
+		if ( ! $product instanceof WC_Product ) {
+			return '';
+		}
+		$resolved = PPC_Rules::resolve( $product );
+		$tiers    = $resolved['tiers'];
+		$base     = self::display_base( $product );
+		if ( empty( $tiers ) || $base <= 0 ) {
+			return '';
+		}
+		wp_enqueue_style( 'ppc' );
+		wp_enqueue_script( 'ppc-product' );
+
+		$layout  = in_array( PPC_Settings::get( 'layout' ), array( 'tarjetas', 'opciones', 'tabla' ), true ) ? PPC_Settings::get( 'layout' ) : 'tarjetas';
+		$dtiers  = self::display_tiers( $tiers, self::tax_ratio( $product ) );
+		$best    = PPC_Settings::get( 'best_label' );
+		$is_var  = $product->is_type( 'variable' );
+		$rows    = array( array( 'min' => 1, 'max' => (int) $tiers[0]['min'] - 1, 'tier' => null ) );
+		$count   = count( $dtiers );
+		foreach ( $dtiers as $i => $t ) {
+			$rows[] = array( 'min' => $t['min'], 'max' => ( $i + 1 < $count ) ? $dtiers[ $i + 1 ]['min'] - 1 : 0, 'tier' => $t );
+		}
+
+		$data = array(
+			'base'      => $base,
+			'tiers'     => $dtiers,
+			'clickQty'  => PPC_Settings::enabled( 'click_sets_qty' ),
+			'updatePrice' => PPC_Settings::enabled( 'update_price' ),
+			'isVariable'  => $is_var,
+			'unit'      => PPC_Settings::get( 'unit_label' ),
+			'unitOne'   => __( 'unidad', 'precios-por-cantidad' ),
+			'eachText'  => __( 'c/u', 'precios-por-cantidad' ),
+			'hintNext'  => __( 'Llevando {qty} más pagás {price} c/u ({discount} menos).', 'precios-por-cantidad' ),
+			'hintBest'  => __( 'Estás pagando el mejor precio: {price} c/u.', 'precios-por-cantidad' ),
+			'format'    => array(
+				'decimals' => wc_get_price_decimals(),
+				'dec'      => wc_get_price_decimal_separator(),
+				'thou'     => wc_get_price_thousand_separator(),
+				'symbol'   => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
+				'pos'      => get_option( 'woocommerce_currency_pos', 'left' ),
+			),
+		);
+
+		$title = PPC_Settings::get( 'title' );
+		$h     = '<div class="ppc ppc--' . esc_attr( $layout ) . '" style="' . esc_attr( self::style_vars() ) . '" data-ppc="' . esc_attr( wp_json_encode( $data ) ) . '">';
+		if ( '' !== $title ) {
+			$h .= '<p class="ppc__title">' . esc_html( $title ) . ( $is_var ? ' <span class="ppc__from">' . esc_html__( '(precios desde, según la opción elegida)', 'precios-por-cantidad' ) . '</span>' : '' ) . '</p>';
+		}
+
+		if ( 'tabla' === $layout ) {
+			$h .= '<table class="ppc__table"><thead><tr><th scope="col">' . esc_html__( 'Cantidad', 'precios-por-cantidad' ) . '</th><th scope="col">' . esc_html__( 'Precio c/u', 'precios-por-cantidad' ) . '</th><th scope="col">' . esc_html__( 'Ahorro', 'precios-por-cantidad' ) . '</th></tr></thead><tbody>';
+		} else {
+			$h .= '<ul class="ppc__list" role="list">';
+		}
+
+		foreach ( $rows as $i => $r ) {
+			$unit  = PPC_Calculator::unit_price( $base, $r['tier'] );
+			$save  = $r['tier'] ? PPC_Calculator::savings_percent( $base, $r['tier'] ) : 0;
+			$range = $r['max'] > $r['min'] ? $r['min'] . '–' . $r['max'] : ( 0 === $r['max'] ? $r['min'] . '+' : (string) $r['min'] );
+			$qty   = $range . ' ' . ( 1 === $r['min'] && 1 === $r['max'] ? __( 'unidad', 'precios-por-cantidad' ) : PPC_Settings::get( 'unit_label' ) );
+			$label = $save > 0 ? '−' . number_format_i18n( $save, floor( $save ) === $save ? 0 : 1 ) . "\u{00A0}%" : __( 'Precio normal', 'precios-por-cantidad' );
+			$last  = ( $i === count( $rows ) - 1 ) && $i > 0;
+			$attrs = ' data-min="' . esc_attr( $r['min'] ) . '" data-max="' . esc_attr( $r['max'] ) . '" data-i="' . esc_attr( $i ) . '"';
+			if ( 'tabla' === $layout ) {
+				$h .= '<tr class="ppc__tier"' . $attrs . '><td>' . esc_html( $qty ) . '</td><td class="ppc__price">' . wp_kses_post( wc_price( $unit ) ) . '</td><td class="ppc__save">' . esc_html( $label ) . '</td></tr>';
+			} else {
+				$h .= '<li class="ppc__tier' . ( $last ? ' ppc__tier--best' : '' ) . '"' . $attrs . ( PPC_Settings::enabled( 'click_sets_qty' ) ? ' tabindex="0" role="button" aria-pressed="false"' : '' ) . '>';
+				if ( $last && '' !== $best ) {
+					$h .= '<span class="ppc__flag">' . esc_html( $best ) . '</span>';
+				}
+				$h .= '<span class="ppc__qty">' . esc_html( $qty ) . '</span>';
+				$h .= '<span class="ppc__price">' . wp_kses_post( wc_price( $unit ) ) . ' <small>' . esc_html__( 'c/u', 'precios-por-cantidad' ) . '</small></span>';
+				$h .= '<span class="ppc__save' . ( $save > 0 ? '' : ' ppc__save--none' ) . '">' . esc_html( $label ) . '</span>';
+				$h .= '</li>';
+			}
+		}
+		$h .= 'tabla' === $layout ? '</tbody></table>' : '</ul>';
+		$h .= '<p class="ppc__hint" aria-live="polite"></p></div>';
+		return apply_filters( 'ppc_block_html', $h, $product, $tiers );
+	}
+
+	public static function product_block() {
+		global $product;
+		if ( PPC_Settings::enabled( 'show_on_product' ) && $product instanceof WC_Product ) {
+			echo self::block_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- armado con partes escapadas.
+		}
+	}
+
+	public static function shortcode( $atts ) {
+		$atts   = shortcode_atts( array( 'id' => 0 ), $atts, 'precios_por_cantidad' );
+		$id     = absint( $atts['id'] );
+		$target = $id ? wc_get_product( $id ) : ( isset( $GLOBALS['product'] ) && $GLOBALS['product'] instanceof WC_Product ? $GLOBALS['product'] : null );
+		return $target ? self::block_html( $target ) : '';
+	}
+
+	public static function shop_badge() {
+		global $product;
+		if ( ! PPC_Settings::enabled( 'show_badge' ) || ! $product instanceof WC_Product ) {
+			return;
+		}
+		$tiers = PPC_Rules::resolve( $product )['tiers'];
+		$base  = self::display_base( $product );
+		if ( empty( $tiers ) || $base <= 0 ) {
+			return;
+		}
+		$last = end( $tiers );
+		$pct  = PPC_Calculator::savings_percent( $base, self::display_tiers( array( $last ), self::tax_ratio( $product ) )[0] );
+		if ( $pct <= 0 ) {
+			return;
+		}
+		wp_enqueue_style( 'ppc' );
+		$txt = strtr( PPC_Settings::get( 'badge_text' ), array( '{discount}' => number_format_i18n( $pct, floor( $pct ) === $pct ? 0 : 1 ) . "\u{00A0}%" ) );
+		echo '<span class="ppc-badge" style="' . esc_attr( self::style_vars() ) . '">' . esc_html( $txt ) . '</span>';
+	}
+
+	public static function classic_nudges() {
+		$nudges = PPC_Engine::nudges();
+		if ( ! $nudges ) {
+			return;
+		}
+		wp_enqueue_style( 'ppc' );
+		foreach ( $nudges as $n ) {
+			echo '<div class="woocommerce-info ppc-nudge" role="status" style="' . esc_attr( self::style_vars() ) . '">' . esc_html( $n['message'] ) . '</div>';
+		}
+	}
+
+	public static function cart_item_price( $price_html, $item, $key ) {
+		if ( ! PPC_Settings::enabled( 'show_savings' ) || empty( $item['data'] ) || ! WC()->cart ) {
+			return $price_html;
+		}
+		$analysis = PPC_Engine::analyze( WC()->cart );
+		if ( empty( $analysis['items'][ $key ] ) ) {
+			return $price_html;
+		}
+		$row = $analysis['items'][ $key ];
+		if ( $row['price'] >= $row['base'] ) {
+			return $price_html;
+		}
+		return wc_format_sale_price( wc_get_price_to_display( $item['data'], array( 'price' => $row['base'] ) ), wc_get_price_to_display( $item['data'], array( 'price' => $row['price'] ) ) );
+	}
+
+	public static function render_cart_block( $content, $block ) {
+		if ( empty( $block['blockName'] ) || 'woocommerce/cart' !== $block['blockName'] || ! PPC_Settings::enabled( 'show_nudge' ) ) {
+			return $content;
+		}
+		wp_enqueue_style( 'ppc' );
+		wp_enqueue_script( 'ppc-blocks' );
+		return '<div class="ppc-blocks-nudge" aria-live="polite" style="' . esc_attr( self::style_vars() ) . '"></div>' . $content;
+	}
+}

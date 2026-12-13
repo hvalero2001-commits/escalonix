@@ -1,0 +1,11 @@
+# Código de terceros usado como referencia (se descarga de WordPress.org cuando haga falta)
+fuentes-gpl/
+# Paquetes generados (se adjuntan a cada versión, no se versionan)
+dist/
+# Capturas de pruebas
+capturas/
+.DS_Store
+node_modules/
+
+# Notas internas de trabajo (no van al repositorio público)
+docs/
