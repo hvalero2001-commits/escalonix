@@ -20,6 +20,7 @@ Visual tiered quantity discounts for WooCommerce. Set tiers per product — **pe
 ## Repository layout
 
 - `plugin/` — the plugin itself (what goes into the release zip).
+- `CHANGELOG.md` — every change, by version.
 - `banco/` — local test site with [WordPress Playground](https://wordpress.github.io/wordpress-playground/) + WooCommerce and sample products. See `banco/LEEME.md`.
 
 ## Install
