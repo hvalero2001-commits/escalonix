@@ -107,6 +107,7 @@ class PPC_Frontend {
 				'thou'     => wc_get_price_thousand_separator(),
 				'symbol'   => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
 				'pos'      => get_option( 'woocommerce_currency_pos', 'left' ),
+				'trim'     => (bool) apply_filters( 'woocommerce_price_trim_zeros', false ),
 			),
 		);
 

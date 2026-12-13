@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Precios por Cantidad
- * Description: Descuentos por cantidad por producto (porcentaje, monto o precio fijo por unidad) con presentación visual propia: tarjetas, opciones o tabla, aviso «sumá N más» en el carrito y colores configurables por tienda.
- * Version: 0.2.0
+ * Description: Visual tiered quantity discounts for WooCommerce: percentage, amount or fixed price per unit, set on each product, shown as cards, options or a table, with live struck-through pricing and cart nudges.
+ * Version: 0.2.1
  * Author: Hernán Oliva-Valero
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,15 +12,15 @@
  * Requires Plugins: woocommerce
  * WC requires at least: 8.9
  *
- * Basado en código GPL de «TierCart Quantity Discounts» (MD5TO) y en ideas de presentación de
- * «Tiered Pricing Table for WooCommerce» (U2Code). Ver CREDITS.md.
+ * Based on GPL code from "TierCart Quantity Discounts" (MD5TO) and on layout ideas from
+ * "Tiered Pricing Table for WooCommerce" (U2Code). See CREDITS.md.
  *
  * @package PreciosPorCantidad
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PPC_VERSION', '0.2.0' );
+define( 'PPC_VERSION', '0.2.1' );
 define( 'PPC_FILE', __FILE__ );
 define( 'PPC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PPC_URL', plugin_dir_url( __FILE__ ) );

@@ -1,9 +1,39 @@
-# Precios por Cantidad
+# Precios por Cantidad — Quantity Discounts for WooCommerce
 
-Plugin de WordPress/WooCommerce: descuentos por cantidad por producto (porcentaje, monto o precio fijo por unidad) con presentación visual propia (tarjetas, opciones o tabla), precio tachado según la cantidad, aviso «sumá N más» en el carrito y marca en la tienda. GPLv2 o posterior.
+Visual tiered quantity discounts for WooCommerce. Set tiers per product — **percentage off**, **amount off each unit** or a **fixed unit price** — and show them as **tier cards**, **options** or a **table**. The product price updates live (original price struck through) as the shopper changes the quantity, and the cart tells them how many more units they need for the next tier.
 
-- `plugin/` — el código del plugin (lo que va en el zip).
-- `banco/` — WordPress de prueba local (WordPress Playground). Ver `banco/LEEME.md`.
-- `docs/` — plan y checklist.
+## Features
 
-Basado en código GPL de TierCart (MD5TO) e ideas de presentación de Tiered Pricing Table (U2Code). Ver `plugin/CREDITS.md`.
+- Tiers per product (simple and variable products), as many as you need.
+- Three tier types: percentage off, amount off each unit, fixed price per unit. Percentage tiers follow price changes automatically.
+- Three layouts on the product page: cards, options, table — the tier for the chosen quantity is highlighted.
+- Click a tier to set that quantity.
+- Live product price: regular price struck through + tier price and discount badge.
+- "Add N more and save X %" hint on the product page and nudge in the cart (classic cart and Cart block).
+- Struck-through original price in the classic cart and savings summary in the Cart block.
+- Shop badge on products with quantity discounts ("Up to 20 % off by quantity").
+- "Quantity" column in the Products list.
+- Per-store look: main and accent colors, corner radius, unit name and every text are editable.
+- Variations can be counted together (2 S + 1 M = 3) or separately.
+- HPOS and Cart/Checkout blocks compatible. No external requests, no tracking.
+
+## Repository layout
+
+- `plugin/` — the plugin itself (what goes into the release zip).
+- `banco/` — local test site with [WordPress Playground](https://wordpress.github.io/wordpress-playground/) + WooCommerce and sample products. See `banco/LEEME.md`.
+
+## Install
+
+Download the zip from [Releases](https://github.com/hvalero2001-commits/precios-por-cantidad/releases) and upload it in **Plugins → Add New → Upload Plugin**. Requires WooCommerce.
+
+Settings: **WooCommerce → Settings → Products → Precios por cantidad**. Tiers: **Product data → Precios por cantidad** on each product.
+
+The user interface is in Spanish.
+
+## Credits
+
+Based on GPL code from **TierCart Quantity Discounts for WooCommerce** (MD5TO) and on layout ideas from **Tiered Pricing Table for WooCommerce** (U2Code). See `plugin/CREDITS.md`.
+
+## License
+
+GPLv2 or later. See `LICENSE`.

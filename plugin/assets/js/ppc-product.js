@@ -5,7 +5,10 @@
 
 	function fmt( n, f ) {
 		var s = Number( n ).toFixed( f.decimals ), p = s.split( '.' ), i = p[ 0 ].replace( /\B(?=(\d{3})+(?!\d))/g, f.thou );
-		var num = i + ( f.decimals > 0 ? f.dec + p[ 1 ] : '' );
+		var dec = f.decimals > 0 ? p[ 1 ] : '';
+		/* Si la tienda quita los ceros (woocommerce_price_trim_zeros), $ 1.190 en lugar de $ 1.190,00. */
+		if ( f.trim && /^0+$/.test( dec ) ) { dec = ''; }
+		var num = i + ( dec ? f.dec + dec : '' );
 		switch ( f.pos ) {
 			case 'right': return num + f.symbol;
 			case 'right_space': return num + ' ' + f.symbol;
