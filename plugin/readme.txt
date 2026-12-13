@@ -4,7 +4,7 @@ Tags: woocommerce, quantity discount, tiered pricing, bulk discount, volume disc
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,9 @@ Reward bigger orders with quantity tiers set on each product: buy 3 and save 10 
 * "Add N more" hints on the product page and nudges in the classic cart and the Cart block.
 * Struck-through original price in the classic cart and a savings summary in the Cart block.
 * Shop badge on products with quantity discounts, and a "Quantity" column in the Products list.
-* Its own "Quantity pricing" menu: see which products have tiers, filter by category, and apply, copy or remove tiers on many products at once.
+* Campaigns: named discounts for the whole store, some categories (with subcategories) or some products, with exceptions. The same discount from the first unit (for example the whole store at −50 %) or quantity tiers, counted per product or mixing products of the campaign. Start and end dates, pause, duplicate.
+* When a product has several discounts, the customer always pays the lowest price; discounts are never added up.
+* Its own "Quantity pricing" menu with Campaigns, Products with tiers and Settings.
 * Each order line records the tier applied and the amount saved (order screen, emails, My Account).
 * Main and accent colors, corner radius, unit name and all texts can be changed per store, with a live preview on the settings page.
 * Variations can be counted together or separately.
@@ -59,6 +61,12 @@ Settings are removed; tiers saved on products are kept in case you reinstall. De
 7. "Quantity tiers" column in the Products list.
 
 == Changelog ==
+
+= 0.5.1 =
+* Campaigns: discounts for the whole store, categories or products, with exceptions, dates, labels and mix-and-match counting. Percentage, amount or fixed price, all free.
+* Best price wins when a product has several discounts.
+* Store-wide or category discounts from the first unit show the struck-through price in the shop and on the product page.
+* "Products with tiers" lists only products with their own tiers. The bulk form from 0.5.0 is replaced by campaigns.
 
 = 0.5.0 =
 * New "Quantity pricing" menu with an overview of products and their tiers, filters by category and tiers, and bulk actions: apply, copy from another product, or remove tiers.

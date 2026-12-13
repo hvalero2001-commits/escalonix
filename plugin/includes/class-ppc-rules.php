@@ -23,17 +23,90 @@ class PPC_Rules {
 	}
 
 	/**
-	 * Escalones para un producto o variación.
-	 * Filtro «ppc_resolve_tiers»: punto de extensión para futuras reglas (roles, categorías).
+	 * Todos los descuentos que alcanzan a un producto o variación: sus escalones propios y las campañas vigentes.
+	 * Filtro «ppc_candidates» para sumar otras fuentes.
+	 *
+	 * @return array Lista de array( 'key', 'tiers', 'label', 'mix', 'source' ).
+	 */
+	public static function candidates( $product ) {
+		$list = array();
+		$own  = self::product_tiers( self::base_id( $product ) );
+		if ( $own ) {
+			$list[] = array(
+				'key'    => 'product',
+				'tiers'  => $own,
+				'label'  => '',
+				'mix'    => false,
+				'source' => 'product',
+			);
+		}
+		$list = array_merge( $list, PPC_Campaigns::for_product( $product ) );
+		return apply_filters( 'ppc_candidates', $list, $product );
+	}
+
+	/** Precio base sin impuestos para comparar descuentos (variable: la variación más barata). */
+	public static function raw_base( $product ) {
+		return $product->is_type( 'variable' ) ? (float) $product->get_variation_price( 'min', false ) : (float) $product->get_price();
+	}
+
+	/**
+	 * Escalones efectivos para mostrar: en cada cantidad, el descuento que deja el precio más bajo
+	 * (contando por producto). Puede empezar en 1 si hay una campaña desde la primera unidad.
+	 * Filtro «ppc_resolve_tiers».
 	 */
 	public static function resolve( $product ) {
-		$result = array(
-			'tiers' => self::product_tiers( self::base_id( $product ) ),
-			'group' => null,
-			'label' => null,
+		$cands  = self::candidates( $product );
+		$base   = self::raw_base( $product );
+		$labels = array();
+		$mix    = false;
+		$points = array( 1 );
+		foreach ( $cands as $c ) {
+			foreach ( $c['tiers'] as $t ) {
+				$points[] = (int) $t['min'];
+			}
+		}
+		$points = array_values( array_unique( $points ) );
+		sort( $points, SORT_NUMERIC );
+		$tiers = array();
+		$prev  = null;
+		foreach ( $points as $q ) {
+			$best      = null;
+			$best_p    = $base;
+			$best_cand = null;
+			foreach ( $cands as $c ) {
+				$tier = PPC_Calculator::find_tier( $c['tiers'], $q );
+				if ( ! $tier ) {
+					continue;
+				}
+				$p = $base > 0 ? PPC_Calculator::unit_price( $base, $tier ) : 0;
+				if ( null === $best || $p < $best_p - 0.000001 ) {
+					$best      = $tier;
+					$best_p    = $p;
+					$best_cand = $c;
+				}
+			}
+			if ( ! $best ) {
+				continue;
+			}
+			$sig = $best['type'] . '|' . $best['value'];
+			if ( $sig === $prev ) {
+				continue;
+			}
+			$prev    = $sig;
+			$tiers[] = array( 'min' => $q, 'type' => $best['type'], 'value' => $best['value'] );
+			if ( '' !== $best_cand['label'] ) {
+				$labels[ $best_cand['label'] ] = true;
+			}
+			$mix = $mix || ! empty( $best_cand['mix'] );
+		}
+		$result          = array(
+			'tiers'  => $tiers,
+			'group'  => null,
+			'label'  => $labels ? implode( ' · ', array_keys( $labels ) ) : null,
+			'mix'    => $mix,
 		);
 		$result          = apply_filters( 'ppc_resolve_tiers', $result, $product );
-		$result['tiers'] = PPC_Calculator::sanitize_tiers( isset( $result['tiers'] ) ? $result['tiers'] : array() );
+		$result['tiers'] = PPC_Calculator::sanitize_tiers( isset( $result['tiers'] ) ? $result['tiers'] : array(), 1 );
 		return $result;
 	}
 }

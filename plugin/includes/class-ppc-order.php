@@ -39,16 +39,27 @@ class PPC_Order {
 			'base'  => (float) $row['base'],
 			'price' => (float) $row['price'],
 			'saved' => round( ( $row['base'] - $row['price'] ) * $qty, wc_get_price_decimals() ),
+			'label' => isset( $row['label'] ) ? (string) $row['label'] : '',
+			'source' => isset( $row['source'] ) ? $row['source'] : 'product',
 		);
 		$item->add_meta_data( self::META, $data, true );
-		$item->add_meta_data( __( 'Quantity discount', 'precios-por-cantidad' ), self::text( $data ), true );
+		$key = (int) $data['min'] > 1 ? __( 'Quantity discount', 'precios-por-cantidad' ) : __( 'Discount', 'precios-por-cantidad' );
+		$item->add_meta_data( $key, self::text( $data ), true );
 	}
 
-	/** Texto para mostrar: «−10 % desde 5 unidades · ahorro $ 238». */
+	/** Texto para mostrar: «−10 % desde 5 unidades · Semana de remeras · ahorro $ 238». */
 	public static function text( $data ) {
-		$pct = PPC_Calculator::savings_percent( $data['base'], $data );
-		/* translators: 1: discount percentage (e.g. −10 %), 2: minimum quantity, 3: amount saved. */
-		$text = sprintf( __( '−%1$s from %2$d units · saved %3$s', 'precios-por-cantidad' ), PPC_Calculator::percent_text( $pct ), (int) $data['min'], PPC_Calculator::plain_price( $data['saved'] ) );
-		return apply_filters( 'ppc_order_item_text', $text, $data );
+		$pct   = PPC_Calculator::savings_percent( $data['base'], $data );
+		$parts = array( '−' . PPC_Calculator::percent_text( $pct ) );
+		if ( (int) $data['min'] > 1 ) {
+			/* translators: %d: minimum quantity. */
+			$parts[] = sprintf( __( 'from %d units', 'precios-por-cantidad' ), (int) $data['min'] );
+		}
+		if ( ! empty( $data['label'] ) ) {
+			$parts[] = $data['label'];
+		}
+		/* translators: %s: amount saved. */
+		$parts[] = sprintf( __( 'saved %s', 'precios-por-cantidad' ), PPC_Calculator::plain_price( $data['saved'] ) );
+		return apply_filters( 'ppc_order_item_text', implode( ' · ', $parts ), $data );
 	}
 }

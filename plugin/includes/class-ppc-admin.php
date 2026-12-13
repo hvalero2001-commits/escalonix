@@ -86,12 +86,12 @@ class PPC_Admin {
 		);
 	}
 
-	public static function row( $i, $tier ) {
+	public static function row( $i, $tier, $floor = 2 ) {
 		$min   = isset( $tier['min'] ) ? (string) $tier['min'] : '';
 		$type  = isset( $tier['type'] ) ? (string) $tier['type'] : 'percent';
 		$value = isset( $tier['value'] ) ? wc_format_localized_decimal( $tier['value'] ) : '';
 		$base  = 'ppc_tiers[' . $i . ']';
-		echo '<tr class="ppc-row"><td><input type="number" min="2" step="1" name="' . esc_attr( $base . '[min]' ) . '" value="' . esc_attr( $min ) . '" aria-label="' . esc_attr__( 'From (units)', 'precios-por-cantidad' ) . '"></td><td><select name="' . esc_attr( $base . '[type]' ) . '" aria-label="' . esc_attr__( 'Type', 'precios-por-cantidad' ) . '">';
+		echo '<tr class="ppc-row"><td><input type="number" min="' . esc_attr( (int) $floor ) . '" step="1" name="' . esc_attr( $base . '[min]' ) . '" value="' . esc_attr( $min ) . '" aria-label="' . esc_attr__( 'From (units)', 'precios-por-cantidad' ) . '"></td><td><select name="' . esc_attr( $base . '[type]' ) . '" aria-label="' . esc_attr__( 'Type', 'precios-por-cantidad' ) . '">';
 		foreach ( self::type_labels() as $k => $label ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $type, $k, false ) . '>' . esc_html( $label ) . '</option>';
 		}
@@ -136,7 +136,7 @@ class PPC_Admin {
 	 * Escalones enviados en ppc_tiers[] (pestaña del producto o carga masiva), saneados.
 	 * Quien llama ya verificó el nonce y los permisos.
 	 */
-	public static function tiers_from_post() {
+	public static function tiers_from_post( $floor = 2 ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verificado por quien llama.
 		$raw  = isset( $_POST['ppc_tiers'] ) ? wp_unslash( $_POST['ppc_tiers'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se sanea campo por campo abajo.
 		$rows = array();
@@ -152,6 +152,6 @@ class PPC_Admin {
 			}
 		}
 		// phpcs:enable
-		return PPC_Calculator::sanitize_tiers( $rows );
+		return PPC_Calculator::sanitize_tiers( $rows, $floor );
 	}
 }

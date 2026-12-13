@@ -4,6 +4,22 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-13
+### Added
+- Campaigns (private post type `ppc_campaign`, menu "Quantity pricing → Campaigns"): name, public label, on/paused, applies to the whole store / categories (optionally with subcategories) / products, excluded products and categories, discount from the first unit (% / amount / fixed price) or quantity tiers, counted per product or mixing products of the campaign, start and end date/time in the store time zone. List with status (Active, Scheduled, Ended, Paused, Draft), applies to, discount and dates; row actions Pause/Turn on and Duplicate (the copy starts paused). Ideas from ThemeHigh "Dynamic Pricing and Discount Rules" and Tiered Pricing Table global rules (both GPLv2+); own code.
+- Active campaigns are compiled into the autoloaded option `ppc_campaigns_cache` (rebuilt on save, status change, trash, delete), so the storefront runs no extra queries.
+- Discounts from the first unit show the struck-through price in the shop, on the product page and for variations (`woocommerce_get_price_html`); the stored product price is not changed. Shop badge shows "Label · −50 %".
+- Product page shows the campaign label and, for mix-and-match campaigns, that products add up.
+- Order line text includes the campaign label; key is "Discount" when it applies from the first unit. Hidden meta adds `label` and `source`.
+- Filter `ppc_candidates`. `PPC_Rules::candidates()`, `PPC_Rules::raw_base()`. Uninstall with `PPC_REMOVE_ALL_DATA` also deletes campaigns.
+### Changed
+- Engine: each cart line evaluates every discount that reaches it (own tiers and campaigns), each counted in its own group, and keeps the lowest unit price. Discounts are never added up. Nudges only for groups in use.
+- `PPC_Rules::resolve()` returns the effective tiers for display: at each quantity, the discount with the lowest price (may start at 1 unit).
+- `PPC_Calculator::sanitize_tiers( $raw, $floor = 2 )`, `PPC_Admin::row( $i, $tier, $floor = 2 )`, `PPC_Admin::tiers_from_post( $floor = 2 )`: campaigns allow tiers from 1 unit.
+- The admin menu is now the campaigns post type menu. "Products with tiers" lists only products with their own tiers (category filter, search, pagination).
+### Removed
+- The 0.5.0 bulk form (apply/copy/remove tiers on many products) and `assets/js/ppc-overview.js`: campaigns replace it and also reach products added later.
+
 ## [0.5.0] - 2026-12-13
 ### Added
 - Own admin menu "Quantity pricing" (Overview + Settings). The Overview lists simple and variable products with their category, price and tiers, with filters (category incl. subcategories, with/without tiers, search) and pagination.
@@ -51,7 +67,8 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 ### Added
 - First version: tiers per product (percentage, amount off, fixed unit price), cards/options/table layouts, current tier highlight, click a tier to set the quantity, "add N more" hints, cart nudges (classic cart and Cart block), struck-through price in the classic cart, savings summary, shop badge, per-store colors and texts. HPOS and Cart/Checkout blocks compatible.
 
-[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.3.0...v0.4.0

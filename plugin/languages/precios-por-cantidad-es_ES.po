@@ -1,7 +1,7 @@
 # Precios por Cantidad. GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Precios por Cantidad 0.5.0\n"
+"Project-Id-Version: Precios por Cantidad 0.5.1\n"
 "Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
 "POT-Creation-Date: 2026-12-13 12:00+0000\n"
 "MIME-Version: 1.0\n"
@@ -232,19 +232,8 @@ msgid_plural "%1$d tiers · up to −%2$s"
 msgstr[0] "%1$d escalón · hasta −%2$s"
 msgstr[1] "%1$d escalones · hasta −%2$s"
 
-# 0.5.0 — Resumen y carga masiva
-
 msgid "All categories"
 msgstr "Todas las categorías"
-
-msgid "All products in this list (%d)"
-msgstr "Todos los productos de esta lista (%d)"
-
-msgid "Apply tiers"
-msgstr "Aplicar escalones"
-
-msgid "Apply to several products"
-msgstr "Aplicar a varios productos"
 
 msgid "Categories"
 msgstr "Categorías"
@@ -255,18 +244,6 @@ msgstr "Categoría"
 msgid "Filter"
 msgstr "Filtrar"
 
-msgid "No products match these filters."
-msgstr "Ningún producto coincide con estos filtros."
-
-msgid "Nothing was changed: check the tiers and the selected products."
-msgstr "No se ha cambiado nada: revisa los escalones y los productos elegidos."
-
-msgid "Or copy the tiers of:"
-msgstr "O copiar los escalones de:"
-
-msgid "Overview"
-msgstr "Resumen"
-
 msgid "Price"
 msgstr "Precio"
 
@@ -276,62 +253,17 @@ msgstr "Producto"
 msgid "Products"
 msgstr "Productos"
 
-msgid "Remove the tiers from these products? This cannot be undone."
-msgstr "¿Quitar los escalones de estos productos? No se puede deshacer."
-
-msgid "Remove tiers"
-msgstr "Quitar escalones"
-
 msgid "Search products"
 msgstr "Buscar productos"
 
-msgid "Select all"
-msgstr "Seleccionar todo"
-
-msgid "Select at least one product, or choose «All products in this list»."
-msgstr "Elige al menos un producto, o marca «Todos los productos de esta lista»."
-
-msgid "Selected products"
-msgstr "Productos elegidos"
-
 msgid "Tiers"
 msgstr "Escalones"
-
-msgid "Tiers to apply (they replace the tiers these products already have):"
-msgstr "Escalones a aplicar (reemplazan los que ya tengan estos productos):"
-
-msgid "With and without tiers"
-msgstr "Con y sin escalones"
-
-msgid "With tiers"
-msgstr "Con escalones"
-
-msgid "Without tiers"
-msgstr "Sin escalones"
 
 msgid "You are not allowed to do this."
 msgstr "No tienes permiso para hacer esto."
 
 msgid "variable"
 msgstr "variable"
-
-msgid "— use the tiers above —"
-msgstr "— usar los escalones de arriba —"
-
-msgid "Tiers removed from %d product."
-msgid_plural "Tiers removed from %d products."
-msgstr[0] "Escalones quitados de %d producto."
-msgstr[1] "Escalones quitados de %d productos."
-
-msgid "Tiers applied to %d product."
-msgid_plural "Tiers applied to %d products."
-msgstr[0] "Escalones aplicados a %d producto."
-msgstr[1] "Escalones aplicados a %d productos."
-
-msgid "%d product has quantity tiers."
-msgid_plural "%d products have quantity tiers."
-msgstr[0] "%d producto tiene escalones por cantidad."
-msgstr[1] "%d productos tienen escalones por cantidad."
 
 msgid "%d product in this list."
 msgid_plural "%d products in this list."
@@ -341,5 +273,211 @@ msgstr[1] "%d productos en esta lista."
 msgid "Quantity discount"
 msgstr "Descuento por cantidad"
 
-msgid "−%1$s from %2$d units · saved %3$s"
-msgstr "−%1$s desde %2$d unidades · ahorro %3$s"
+# 0.5.1 — Campañas
+
+msgid "%s (copy)"
+msgstr "%s (copia)"
+
+msgid "(with subcategories)"
+msgstr "(con subcategorías)"
+
+msgid "+%d more"
+msgstr "y %d más"
+
+msgid "Active"
+msgstr "Activa"
+
+msgid "Always"
+msgstr "Siempre"
+
+msgid "Applies to"
+msgstr "Se aplica a"
+
+msgid "By quantity (tiers)"
+msgstr "Por cantidad (escalones)"
+
+msgid "Campaign"
+msgstr "Campaña"
+
+msgid "Campaign duplicated. The copy is paused until you turn it on."
+msgstr "Campaña duplicada. La copia queda en pausa hasta que la actives."
+
+msgid "Campaign name (only you see it)"
+msgstr "Nombre de la campaña (solo lo ves tú)"
+
+msgid "Campaign on"
+msgstr "Campaña activada"
+
+msgid "Campaign paused."
+msgstr "Campaña pausada."
+
+msgid "Campaign saved."
+msgstr "Campaña guardada."
+
+msgid "Campaign turned on."
+msgstr "Campaña activada."
+
+msgid "Campaigns"
+msgstr "Campañas"
+
+msgid "Categories:"
+msgstr "Categorías:"
+
+msgid "Choose categories…"
+msgstr "Elegir categorías…"
+
+msgid "Dates"
+msgstr "Fechas"
+
+msgid "Different products of the campaign add up: 2 T-shirts + 1 shirt = 3 units."
+msgstr "Los productos distintos de la campaña se suman: 2 remeras + 1 camisa = 3 unidades."
+
+msgid "Different products of this promotion add up to reach the quantity."
+msgstr "Los productos de esta promoción se suman para llegar a la cantidad."
+
+msgid "Discount"
+msgstr "Descuento"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "Duplicate"
+msgstr "Duplicar"
+
+msgid "Each product reaches its tier on its own."
+msgstr "Cada producto llega a su escalón por su cuenta."
+
+msgid "Edit campaign"
+msgstr "Editar campaña"
+
+msgid "Ended"
+msgstr "Terminada"
+
+msgid "Ends"
+msgstr "Termina"
+
+msgid "Except these categories (and their subcategories)"
+msgstr "Excepto estas categorías (y sus subcategorías)"
+
+msgid "Except these products"
+msgstr "Excepto estos productos"
+
+msgid "Exceptions"
+msgstr "Excepciones"
+
+msgid "For example, 3+ units −10 %, 10+ units −15 %."
+msgstr "Por ejemplo, 3+ unidades −10 %, 10+ unidades −15 %."
+
+msgid "For example, the whole store at −50 %."
+msgstr "Por ejemplo, toda la tienda a −50 %."
+
+msgid "From %s"
+msgstr "Desde %s"
+
+msgid "How quantities are counted"
+msgstr "Cómo se cuentan las cantidades"
+
+msgid "If a product gets several discounts (its own tiers and one or more campaigns), the customer always pays the lowest price. Discounts are never added up."
+msgstr "Si un producto tiene varios descuentos (sus propios escalones y una o más campañas), el cliente siempre paga el precio más bajo. Los descuentos nunca se suman."
+
+msgid "Include subcategories"
+msgstr "Incluir subcategorías"
+
+msgid "Label for customers"
+msgstr "Etiqueta para los clientes"
+
+msgid "Mixing products of this campaign"
+msgstr "Mezclando productos de esta campaña"
+
+msgid "New campaign"
+msgstr "Nueva campaña"
+
+msgid "No campaigns in the trash."
+msgstr "No hay campañas en la papelera."
+
+msgid "No campaigns yet. Create one to discount the whole store, some categories or some products."
+msgstr "Todavía no hay campañas. Crea una para descontar toda la tienda, algunas categorías o algunos productos."
+
+msgid "No product has its own tiers yet."
+msgstr "Ningún producto tiene escalones propios todavía."
+
+msgid "Optional. Shown on the product page, in the shop and on the order line."
+msgstr "Opcional. Se muestra en la ficha del producto, en la tienda y en la línea del pedido."
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Paused"
+msgstr "Pausada"
+
+msgid "Per product"
+msgstr "Por producto"
+
+msgid "Products whose tiers were set in the product itself (Product data → Quantity pricing). Discounts for whole categories or the whole store are set in Campaigns."
+msgstr "Productos con escalones cargados en el propio producto (Datos del producto → Precios por cantidad). Los descuentos para categorías enteras o toda la tienda se configuran en Campañas."
+
+msgid "Products with their own tiers"
+msgstr "Productos con escalones propios"
+
+msgid "Products with tiers"
+msgstr "Productos con escalones"
+
+msgid "Products:"
+msgstr "Productos:"
+
+msgid "Same discount from the first unit"
+msgstr "Mismo descuento desde la primera unidad"
+
+msgid "Scheduled"
+msgstr "Programada"
+
+msgid "Search campaigns"
+msgstr "Buscar campañas"
+
+msgid "Search for a product…"
+msgstr "Buscar un producto…"
+
+msgid "Some categories"
+msgstr "Algunas categorías"
+
+msgid "Some products"
+msgstr "Algunos productos"
+
+msgid "Starts"
+msgstr "Empieza"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Status and label"
+msgstr "Estado y etiqueta"
+
+msgid "Store time (%s). Leave empty to start now or never end."
+msgstr "Hora de la tienda (%s). Déjalo vacío para que empiece ya o no termine nunca."
+
+msgid "The whole store"
+msgstr "Toda la tienda"
+
+msgid "Turn on"
+msgstr "Activar"
+
+msgid "Untick to pause it without deleting it."
+msgstr "Desmárcala para pausarla sin borrarla."
+
+msgid "Until %s"
+msgstr "Hasta %s"
+
+msgid "e.g. T-shirt week"
+msgstr "p. ej. Semana de remeras"
+
+msgid "except %s"
+msgstr "excepto %s"
+
+msgid "from %d units"
+msgstr "desde %d unidades"
+
+msgid "mixing products"
+msgstr "mezclando productos"
+
+msgid "saved %s"
+msgstr "ahorro %s"

@@ -24,6 +24,11 @@ class PPC_Engine {
 		return self::$base[ $id ];
 	}
 
+	/**
+	 * Analiza el carrito. Cada línea puede tener varios descuentos (sus escalones y campañas); cada uno cuenta
+	 * su cantidad en su propio grupo (por producto, por línea o mezclando productos de la campaña) y la línea
+	 * se queda con el que deja el precio unitario más bajo. Los descuentos nunca se suman.
+	 */
 	public static function analyze( $cart ) {
 		$items  = array();
 		$groups = array();
@@ -31,6 +36,7 @@ class PPC_Engine {
 			return compact( 'items', 'groups' );
 		}
 		$together = PPC_Settings::enabled( 'count_variations' );
+		$lines    = array();
 		foreach ( $cart->get_cart() as $key => $item ) {
 			if ( empty( $item['data'] ) || ! $item['data'] instanceof WC_Product ) {
 				continue;
@@ -38,35 +44,70 @@ class PPC_Engine {
 			if ( apply_filters( 'ppc_skip_item', false, $item ) ) {
 				continue;
 			}
-			$product  = $item['data'];
-			$resolved = PPC_Rules::resolve( $product );
-			if ( empty( $resolved['tiers'] ) ) {
+			$product = $item['data'];
+			$cands   = PPC_Rules::candidates( $product );
+			if ( ! $cands ) {
 				continue;
 			}
-			$group = $resolved['group'];
-			if ( null === $group || '' === $group ) {
-				$group = $together ? 'p_' . (int) $item['product_id'] : 'i_' . $key;
+			$base  = self::base_price( $product );
+			$own   = $together ? 'p_' . (int) $item['product_id'] : 'i_' . $key;
+			$gkeys = array();
+			foreach ( $cands as $c ) {
+				$g = $c['key'] . '|' . ( empty( $c['mix'] ) ? $own : 'all' );
+				if ( ! isset( $groups[ $g ] ) ) {
+					if ( empty( $c['mix'] ) || '' === $c['label'] ) {
+						$parent = wc_get_product( (int) $item['product_id'] );
+						$label  = $parent ? $parent->get_name() : $product->get_name();
+						$label  = empty( $c['mix'] ) ? $label : get_the_title( (int) $c['source'] );
+					} else {
+						$label = $c['label'];
+					}
+					$groups[ $g ] = array(
+						'qty'   => 0,
+						'tiers' => $c['tiers'],
+						'label' => $label,
+						'base'  => $base,
+						'cand'  => $c,
+						'used'  => false,
+					);
+				}
+				$groups[ $g ]['qty'] += (int) $item['quantity'];
+				$gkeys[]              = $g;
 			}
-			if ( ! isset( $groups[ $group ] ) ) {
-				$parent           = wc_get_product( (int) $item['product_id'] );
-				$groups[ $group ] = array(
-					'qty'   => 0,
-					'tiers' => $resolved['tiers'],
-					'label' => $resolved['label'] ? $resolved['label'] : ( $parent ? $parent->get_name() : $product->get_name() ),
-					'base'  => self::base_price( $product ),
-				);
-			}
-			$groups[ $group ]['qty'] += (int) $item['quantity'];
-			$items[ $key ]            = array( 'group' => $group, 'base' => self::base_price( $product ) );
+			$lines[ $key ] = array(
+				'base'  => $base,
+				'gkeys' => $gkeys,
+			);
 		}
 		foreach ( $groups as $g => $group ) {
 			$groups[ $g ]['tier'] = PPC_Calculator::find_tier( $group['tiers'], $group['qty'] );
 			$groups[ $g ]['next'] = PPC_Calculator::next_tier( $group['tiers'], $group['qty'] );
 		}
-		foreach ( $items as $key => $row ) {
-			$tier                   = $groups[ $row['group'] ]['tier'];
-			$items[ $key ]['tier']  = $tier;
-			$items[ $key ]['price'] = PPC_Calculator::unit_price( $row['base'], $tier );
+		foreach ( $lines as $key => $line ) {
+			$chosen = $line['gkeys'][0];
+			$tier   = null;
+			$price  = $line['base'];
+			foreach ( $line['gkeys'] as $g ) {
+				$t = $groups[ $g ]['tier'];
+				if ( ! $t ) {
+					continue;
+				}
+				$p = PPC_Calculator::unit_price( $line['base'], $t );
+				if ( null === $tier || $p < $price - 0.000001 ) {
+					$tier   = $t;
+					$price  = $p;
+					$chosen = $g;
+				}
+			}
+			$groups[ $chosen ]['used'] = true;
+			$items[ $key ]             = array(
+				'group'  => $chosen,
+				'base'   => $line['base'],
+				'tier'   => $tier,
+				'price'  => $tier ? $price : $line['base'],
+				'label'  => $tier ? (string) $groups[ $chosen ]['cand']['label'] : '',
+				'source' => $groups[ $chosen ]['cand']['source'],
+			);
 		}
 		return compact( 'items', 'groups' );
 	}
@@ -101,7 +142,7 @@ class PPC_Engine {
 		$analysis = self::analyze( $cart );
 		$template = PPC_Settings::get( 'nudge_text' );
 		foreach ( $analysis['groups'] as $group ) {
-			if ( empty( $group['next'] ) ) {
+			if ( empty( $group['next'] ) || empty( $group['used'] ) ) {
 				continue;
 			}
 			$missing  = (int) $group['next']['min'] - (int) $group['qty'];

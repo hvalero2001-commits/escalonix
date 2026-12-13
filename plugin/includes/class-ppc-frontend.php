@@ -20,6 +20,40 @@ class PPC_Frontend {
 		add_filter( 'woocommerce_cart_item_price', array( __CLASS__, 'cart_item_price' ), 20, 3 );
 		add_filter( 'render_block', array( __CLASS__, 'render_cart_block' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
+		add_filter( 'woocommerce_get_price_html', array( __CLASS__, 'price_html' ), 20, 2 );
+	}
+
+	/**
+	 * Descuento desde la primera unidad (campaña «toda la tienda −50 %», por ejemplo): precio tachado en la
+	 * grilla, la ficha y las variaciones. Solo en la tienda; el precio guardado del producto no cambia.
+	 */
+	public static function price_html( $html, $product ) {
+		if ( ( is_admin() && ! wp_doing_ajax() ) || ! $product instanceof WC_Product || '' === $product->get_price() ) {
+			return $html;
+		}
+		$r = PPC_Rules::resolve( $product );
+		if ( empty( $r['tiers'] ) || 1 !== (int) $r['tiers'][0]['min'] ) {
+			return $html;
+		}
+		$dt = self::display_tiers( array( $r['tiers'][0] ), self::tax_ratio( $product ) )[0];
+		if ( $product->is_type( 'variable' ) ) {
+			$min  = (float) $product->get_variation_price( 'min', true );
+			$max  = (float) $product->get_variation_price( 'max', true );
+			$dmin = PPC_Calculator::unit_price( $min, $dt );
+			$dmax = PPC_Calculator::unit_price( $max, $dt );
+			if ( $dmin >= $min && $dmax >= $max ) {
+				return $html;
+			}
+			$out = $min === $max ? wc_format_sale_price( $min, $dmin ) : '<del aria-hidden="true">' . wc_format_price_range( $min, $max ) . '</del> <ins>' . wc_format_price_range( $dmin, $dmax ) . '</ins>';
+			return $out . $product->get_price_suffix();
+		}
+		$base    = (float) wc_get_price_to_display( $product );
+		$final   = PPC_Calculator::unit_price( $base, $dt );
+		$regular = (float) $product->get_regular_price() > 0 ? (float) wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price() ) ) : $base;
+		if ( $final >= $base ) {
+			return $html;
+		}
+		return wc_format_sale_price( max( $regular, $base ), $final ) . $product->get_price_suffix();
 	}
 
 	public static function register_assets() {
@@ -84,7 +118,11 @@ class PPC_Frontend {
 		$dtiers  = self::display_tiers( $tiers, self::tax_ratio( $product ) );
 		$best    = PPC_Settings::get( 'best_label' );
 		$is_var  = $product->is_type( 'variable' );
-		$rows    = array( array( 'min' => 1, 'max' => (int) $tiers[0]['min'] - 1, 'tier' => null ) );
+		$starts1 = 1 === (int) $tiers[0]['min'];
+		if ( $starts1 && 1 === count( $tiers ) ) {
+			return ''; // Mismo descuento para cualquier cantidad: alcanza con el precio tachado.
+		}
+		$rows    = $starts1 ? array() : array( array( 'min' => 1, 'max' => (int) $tiers[0]['min'] - 1, 'tier' => null ) );
 		$count   = count( $dtiers );
 		foreach ( $dtiers as $i => $t ) {
 			$rows[] = array( 'min' => $t['min'], 'max' => ( $i + 1 < $count ) ? $dtiers[ $i + 1 ]['min'] - 1 : 0, 'tier' => $t );
@@ -96,6 +134,7 @@ class PPC_Frontend {
 			'clickQty'  => PPC_Settings::enabled( 'click_sets_qty' ),
 			'updatePrice' => PPC_Settings::enabled( 'update_price' ),
 			'isVariable'  => $is_var,
+			'regularRow'  => ! $starts1,
 			'unit'      => PPC_Settings::get( 'unit_label' ),
 			'unitOne'   => __( 'unit', 'precios-por-cantidad' ),
 			'eachText'  => __( 'each', 'precios-por-cantidad' ),
@@ -114,6 +153,9 @@ class PPC_Frontend {
 
 		$title = PPC_Settings::get( 'title' );
 		$h     = '<div class="ppc ppc--' . esc_attr( $layout ) . '" style="' . esc_attr( self::style_vars() ) . '" data-ppc="' . esc_attr( wp_json_encode( $data ) ) . '">';
+		if ( ! empty( $resolved['label'] ) ) {
+			$h .= '<p class="ppc__campaign">' . esc_html( $resolved['label'] ) . '</p>';
+		}
 		if ( '' !== $title ) {
 			$h .= '<p class="ppc__title">' . esc_html( $title ) . ( $is_var ? ' <span class="ppc__from">' . esc_html__( '(starting prices, depending on the selected option)', 'precios-por-cantidad' ) . '</span>' : '' ) . '</p>';
 		}
@@ -146,6 +188,9 @@ class PPC_Frontend {
 			}
 		}
 		$h .= 'tabla' === $layout ? '</tbody></table>' : '</ul>';
+		if ( ! empty( $resolved['mix'] ) ) {
+			$h .= '<p class="ppc__mix">' . esc_html__( 'Different products of this promotion add up to reach the quantity.', 'precios-por-cantidad' ) . '</p>';
+		}
 		$h .= '<p class="ppc__hint" aria-live="polite"></p></div>';
 		return apply_filters( 'ppc_block_html', $h, $product, $tiers );
 	}
@@ -169,8 +214,9 @@ class PPC_Frontend {
 		if ( ! PPC_Settings::enabled( 'show_badge' ) || ! $product instanceof WC_Product ) {
 			return;
 		}
-		$tiers = PPC_Rules::resolve( $product )['tiers'];
-		$base  = self::display_base( $product );
+		$resolved = PPC_Rules::resolve( $product );
+		$tiers    = $resolved['tiers'];
+		$base     = self::display_base( $product );
 		if ( empty( $tiers ) || $base <= 0 ) {
 			return;
 		}
@@ -180,7 +226,12 @@ class PPC_Frontend {
 			return;
 		}
 		wp_enqueue_style( 'ppc' );
-		$txt = strtr( PPC_Settings::get( 'badge_text' ), array( '{discount}' => PPC_Calculator::percent_text( $pct ) ) );
+		if ( 1 === count( $tiers ) && 1 === (int) $tiers[0]['min'] ) {
+			// Descuento desde la primera unidad: «−50 %» (con la etiqueta de la campaña si tiene).
+			$txt = trim( ( $resolved['label'] ? $resolved['label'] . ' · ' : '' ) . '−' . PPC_Calculator::percent_text( $pct ) );
+		} else {
+			$txt = strtr( PPC_Settings::get( 'badge_text' ), array( '{discount}' => PPC_Calculator::percent_text( $pct ) ) );
+		}
 		echo '<span class="ppc-badge" style="' . esc_attr( self::style_vars() ) . '">' . esc_html( $txt ) . '</span>';
 	}
 

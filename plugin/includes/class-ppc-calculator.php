@@ -14,8 +14,11 @@ class PPC_Calculator {
 
 	const TYPES = array( 'percent', 'fixed_price', 'amount_off' );
 
-	/** Limpia escalones: mínimo ≥ 2, valor > 0, tipo válido; ordena por mínimo; el último repetido gana. */
-	public static function sanitize_tiers( $raw ) {
+	/**
+	 * Limpia escalones: mínimo ≥ $floor (2 en el producto; 1 en campañas, para «desde la primera unidad»),
+	 * valor > 0, tipo válido; ordena por mínimo; el último repetido gana.
+	 */
+	public static function sanitize_tiers( $raw, $floor = 2 ) {
 		if ( ! is_array( $raw ) ) {
 			return array();
 		}
@@ -27,7 +30,7 @@ class PPC_Calculator {
 			$min   = isset( $row['min'] ) ? (int) $row['min'] : 0;
 			$type  = isset( $row['type'] ) ? (string) $row['type'] : 'percent';
 			$value = isset( $row['value'] ) ? self::to_float( $row['value'] ) : 0.0;
-			if ( $min < 2 || ! in_array( $type, self::TYPES, true ) || $value <= 0 ) {
+			if ( $min < max( 1, (int) $floor ) || ! in_array( $type, self::TYPES, true ) || $value <= 0 ) {
 				continue;
 			}
 			if ( 'percent' === $type && $value > 100 ) {

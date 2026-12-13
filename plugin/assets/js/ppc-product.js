@@ -39,7 +39,7 @@
 
 		function reprice() {
 			tiers.forEach( function ( el, i ) {
-				var t = i > 0 ? d.tiers[ i - 1 ] : null, pr = el.querySelector( '.ppc__price' ), sv = el.querySelector( '.ppc__save' );
+				var off = false === d.regularRow ? 0 : 1, t = i - off >= 0 ? d.tiers[ i - off ] : null, pr = el.querySelector( '.ppc__price' ), sv = el.querySelector( '.ppc__save' );
 				if ( pr ) { pr.innerHTML = '<span class="woocommerce-Price-amount amount">' + fmt( unit( base, t ), d.format ) + '</span>' + ( el.tagName === 'TR' ? '' : ' <small>' + d.eachText + '</small>' ); }
 				if ( sv && t ) { sv.textContent = '−' + pctText( pct( base, t ), d.format ); }
 			} );

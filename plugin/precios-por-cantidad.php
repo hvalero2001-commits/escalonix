@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Precios por Cantidad – Quantity Discounts for WooCommerce
  * Description: Visual tiered quantity discounts for WooCommerce: percentage, amount or fixed price per unit, set on each product, shown as cards, options or a table, with live struck-through pricing and cart nudges.
- * Version: 0.5.0
+ * Version: 0.5.1
  * Author: Hernán Oliva-Valero
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PPC_VERSION', '0.5.0' );
+define( 'PPC_VERSION', '0.5.1' );
 define( 'PPC_FILE', __FILE__ );
 define( 'PPC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PPC_URL', plugin_dir_url( __FILE__ ) );
@@ -67,7 +67,7 @@ add_action(
 			);
 			return;
 		}
-		foreach ( array( 'settings', 'rules', 'engine', 'admin', 'frontend', 'store-api', 'preview', 'overview', 'order' ) as $f ) {
+		foreach ( array( 'settings', 'rules', 'engine', 'admin', 'frontend', 'store-api', 'preview', 'campaigns', 'overview', 'order' ) as $f ) {
 			require_once PPC_DIR . 'includes/class-ppc-' . $f . '.php';
 		}
 		PPC_Settings::init();
@@ -76,6 +76,7 @@ add_action(
 		PPC_Frontend::init();
 		PPC_Store_Api::init();
 		PPC_Preview::init();
+		PPC_Campaigns::init();
 		PPC_Overview::init();
 		PPC_Order::init();
 	}

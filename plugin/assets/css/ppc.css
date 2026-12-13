@@ -59,3 +59,7 @@
 .ppc-price--tier del{opacity:.55;font-weight:400}
 .ppc-price--tier ins{text-decoration:none;font-weight:700}
 .ppc-price-off{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--ppc-accent,#00C3ED);color:var(--ppc-main,#002E5A);font-size:.6em;font-weight:700;vertical-align:middle}
+
+/* Campañas */
+.ppc__campaign { display: inline-block; margin: 0 0 6px; padding: 2px 10px; border-radius: 999px; background: var(--ppc-accent, #00C3ED); color: var(--ppc-main, #002E5A); font-size: .8em; font-weight: 700; letter-spacing: .02em; }
+.ppc__mix { margin: 6px 0 0; font-size: .85em; opacity: .8; }

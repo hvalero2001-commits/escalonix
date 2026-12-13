@@ -1,7 +1,7 @@
 # Precios por Cantidad. GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Precios por Cantidad 0.5.0\n"
+"Project-Id-Version: Precios por Cantidad 0.5.1\n"
 "Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
 "POT-Creation-Date: 2026-12-13 12:00+0000\n"
 "MIME-Version: 1.0\n"
@@ -228,18 +228,7 @@ msgid_plural "%1$d tiers · up to −%2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-# 0.5.0 — Resumen y carga masiva
-
 msgid "All categories"
-msgstr ""
-
-msgid "All products in this list (%d)"
-msgstr ""
-
-msgid "Apply tiers"
-msgstr ""
-
-msgid "Apply to several products"
 msgstr ""
 
 msgid "Categories"
@@ -251,18 +240,6 @@ msgstr ""
 msgid "Filter"
 msgstr ""
 
-msgid "No products match these filters."
-msgstr ""
-
-msgid "Nothing was changed: check the tiers and the selected products."
-msgstr ""
-
-msgid "Or copy the tiers of:"
-msgstr ""
-
-msgid "Overview"
-msgstr ""
-
 msgid "Price"
 msgstr ""
 
@@ -272,37 +249,10 @@ msgstr ""
 msgid "Products"
 msgstr ""
 
-msgid "Remove the tiers from these products? This cannot be undone."
-msgstr ""
-
-msgid "Remove tiers"
-msgstr ""
-
 msgid "Search products"
 msgstr ""
 
-msgid "Select all"
-msgstr ""
-
-msgid "Select at least one product, or choose «All products in this list»."
-msgstr ""
-
-msgid "Selected products"
-msgstr ""
-
 msgid "Tiers"
-msgstr ""
-
-msgid "Tiers to apply (they replace the tiers these products already have):"
-msgstr ""
-
-msgid "With and without tiers"
-msgstr ""
-
-msgid "With tiers"
-msgstr ""
-
-msgid "Without tiers"
 msgstr ""
 
 msgid "You are not allowed to do this."
@@ -310,24 +260,6 @@ msgstr ""
 
 msgid "variable"
 msgstr ""
-
-msgid "— use the tiers above —"
-msgstr ""
-
-msgid "Tiers removed from %d product."
-msgid_plural "Tiers removed from %d products."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Tiers applied to %d product."
-msgid_plural "Tiers applied to %d products."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "%d product has quantity tiers."
-msgid_plural "%d products have quantity tiers."
-msgstr[0] ""
-msgstr[1] ""
 
 msgid "%d product in this list."
 msgid_plural "%d products in this list."
@@ -337,5 +269,211 @@ msgstr[1] ""
 msgid "Quantity discount"
 msgstr ""
 
-msgid "−%1$s from %2$d units · saved %3$s"
+# 0.5.1 — Campañas
+
+msgid "%s (copy)"
+msgstr ""
+
+msgid "(with subcategories)"
+msgstr ""
+
+msgid "+%d more"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Applies to"
+msgstr ""
+
+msgid "By quantity (tiers)"
+msgstr ""
+
+msgid "Campaign"
+msgstr ""
+
+msgid "Campaign duplicated. The copy is paused until you turn it on."
+msgstr ""
+
+msgid "Campaign name (only you see it)"
+msgstr ""
+
+msgid "Campaign on"
+msgstr ""
+
+msgid "Campaign paused."
+msgstr ""
+
+msgid "Campaign saved."
+msgstr ""
+
+msgid "Campaign turned on."
+msgstr ""
+
+msgid "Campaigns"
+msgstr ""
+
+msgid "Categories:"
+msgstr ""
+
+msgid "Choose categories…"
+msgstr ""
+
+msgid "Dates"
+msgstr ""
+
+msgid "Different products of the campaign add up: 2 T-shirts + 1 shirt = 3 units."
+msgstr ""
+
+msgid "Different products of this promotion add up to reach the quantity."
+msgstr ""
+
+msgid "Discount"
+msgstr ""
+
+msgid "Draft"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Each product reaches its tier on its own."
+msgstr ""
+
+msgid "Edit campaign"
+msgstr ""
+
+msgid "Ended"
+msgstr ""
+
+msgid "Ends"
+msgstr ""
+
+msgid "Except these categories (and their subcategories)"
+msgstr ""
+
+msgid "Except these products"
+msgstr ""
+
+msgid "Exceptions"
+msgstr ""
+
+msgid "For example, 3+ units −10 %, 10+ units −15 %."
+msgstr ""
+
+msgid "For example, the whole store at −50 %."
+msgstr ""
+
+msgid "From %s"
+msgstr ""
+
+msgid "How quantities are counted"
+msgstr ""
+
+msgid "If a product gets several discounts (its own tiers and one or more campaigns), the customer always pays the lowest price. Discounts are never added up."
+msgstr ""
+
+msgid "Include subcategories"
+msgstr ""
+
+msgid "Label for customers"
+msgstr ""
+
+msgid "Mixing products of this campaign"
+msgstr ""
+
+msgid "New campaign"
+msgstr ""
+
+msgid "No campaigns in the trash."
+msgstr ""
+
+msgid "No campaigns yet. Create one to discount the whole store, some categories or some products."
+msgstr ""
+
+msgid "No product has its own tiers yet."
+msgstr ""
+
+msgid "Optional. Shown on the product page, in the shop and on the order line."
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Per product"
+msgstr ""
+
+msgid "Products whose tiers were set in the product itself (Product data → Quantity pricing). Discounts for whole categories or the whole store are set in Campaigns."
+msgstr ""
+
+msgid "Products with their own tiers"
+msgstr ""
+
+msgid "Products with tiers"
+msgstr ""
+
+msgid "Products:"
+msgstr ""
+
+msgid "Same discount from the first unit"
+msgstr ""
+
+msgid "Scheduled"
+msgstr ""
+
+msgid "Search campaigns"
+msgstr ""
+
+msgid "Search for a product…"
+msgstr ""
+
+msgid "Some categories"
+msgstr ""
+
+msgid "Some products"
+msgstr ""
+
+msgid "Starts"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Status and label"
+msgstr ""
+
+msgid "Store time (%s). Leave empty to start now or never end."
+msgstr ""
+
+msgid "The whole store"
+msgstr ""
+
+msgid "Turn on"
+msgstr ""
+
+msgid "Untick to pause it without deleting it."
+msgstr ""
+
+msgid "Until %s"
+msgstr ""
+
+msgid "e.g. T-shirt week"
+msgstr ""
+
+msgid "except %s"
+msgstr ""
+
+msgid "from %d units"
+msgstr ""
+
+msgid "mixing products"
+msgstr ""
+
+msgid "saved %s"
 msgstr ""
