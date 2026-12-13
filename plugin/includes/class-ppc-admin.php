@@ -58,7 +58,7 @@ class PPC_Admin {
 			// Listado de productos: ancho de la columna «Por cantidad» (sin esto el tema de admin la deja en 0 y el texto se apila).
 			wp_register_style( 'ppc-admin-list', false, array(), PPC_VERSION );
 			wp_enqueue_style( 'ppc-admin-list' );
-			wp_add_inline_style( 'ppc-admin-list', '.wp-list-table .column-ppc{width:11em}@media screen and (max-width:782px){.wp-list-table .column-ppc{width:auto}}' );
+			wp_add_inline_style( 'ppc-admin-list', '.wp-list-table .column-ppc{width:7em}@media screen and (max-width:782px){.wp-list-table .column-ppc{width:auto}}' );
 			return;
 		}
 		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {

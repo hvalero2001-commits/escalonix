@@ -4,7 +4,7 @@ Tags: woocommerce, quantity discount, tiered pricing, bulk discount, volume disc
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,6 +57,9 @@ Settings are removed; tiers saved on products are kept in case you reinstall. De
 7. "Quantity tiers" column in the Products list.
 
 == Changelog ==
+
+= 0.4.1 =
+* Narrower "Quantity tiers" column in the Products list, so it does not squeeze other columns on stores with many plugin columns.
 
 = 0.4.0 =
 * Interface text is now in English and translation ready, with Spanish translations included (es_AR, es_UY, es_ES).

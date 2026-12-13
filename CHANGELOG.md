@@ -4,6 +4,10 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-13
+### Fixed
+- "Quantity tiers" column in the Products list narrowed from 11em to 7em: on stores with many plugin columns the fixed width squeezed the other columns (seen on a live store with ~17 columns).
+
 ## [0.4.0] - 2026-12-13
 ### Changed
 - Source strings are now in English (translation ready for translate.wordpress.org). Spanish translations included for es_AR, es_UY and es_ES (`plugin/languages/`), so Spanish stores look the same as before. Saved settings texts are kept as they are. Bundled translations load on demand through the `lang_dir_for_domain` filter (no `load_plugin_textdomain()`); a WordPress.org language pack takes priority. Requires WordPress 6.6+.
@@ -38,7 +42,8 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 ### Added
 - First version: tiers per product (percentage, amount off, fixed unit price), cards/options/table layouts, current tier highlight, click a tier to set the quantity, "add N more" hints, cart nudges (classic cart and Cart block), struck-through price in the classic cart, savings summary, shop badge, per-store colors and texts. HPOS and Cart/Checkout blocks compatible.
 
-[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.2.0...v0.2.1
