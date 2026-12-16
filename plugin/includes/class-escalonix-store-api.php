@@ -2,12 +2,12 @@
 /**
  * Datos para el carrito en bloques (Store API) — adaptado de TierCart_Store_Api (GPLv2+).
  *
- * @package PreciosPorCantidad
+ * @package Escalonix
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class PPC_Store_Api {
+class Escalonix_Store_Api {
 
 	public static function init() {
 		if ( did_action( 'woocommerce_blocks_loaded' ) ) {
@@ -24,7 +24,7 @@ class PPC_Store_Api {
 		woocommerce_store_api_register_endpoint_data(
 			array(
 				'endpoint'        => \Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema::IDENTIFIER,
-				'namespace'       => 'precios_por_cantidad',
+				'namespace'       => 'escalonix',
 				'data_callback'   => array( __CLASS__, 'data' ),
 				'schema_callback' => array( __CLASS__, 'schema' ),
 				'schema_type'     => ARRAY_A,
@@ -37,13 +37,13 @@ class PPC_Store_Api {
 		$nudges  = array();
 		$savings = '';
 		if ( $cart ) {
-			foreach ( PPC_Engine::nudges( $cart ) as $n ) {
+			foreach ( Escalonix_Engine::nudges( $cart ) as $n ) {
 				$nudges[] = array( 'message' => (string) $n['message'], 'missing' => (int) $n['missing'] );
 			}
-			$saved = PPC_Engine::savings( $cart );
+			$saved = Escalonix_Engine::savings( $cart );
 			if ( $saved > 0 ) {
 				/* translators: %s: monto ahorrado. */
-				$savings = sprintf( __( 'You are saving %s by buying in quantity.', 'precios-por-cantidad' ), PPC_Calculator::plain_price( $saved ) );
+				$savings = sprintf( __( 'You are saving %s by buying in quantity.', 'escalonix' ), Escalonix_Calculator::plain_price( $saved ) );
 			}
 		}
 		return array( 'nudges' => $nudges, 'savings' => $savings );

@@ -1,17 +1,17 @@
 <?php
 /**
  * Deja constancia del escalón aplicado en cada línea del pedido (admin, correos, «Mi cuenta», página de gracias).
- * Guarda los datos en una meta oculta (_ppc_tier) y un texto visible como meta normal del ítem, en el idioma
+ * Guarda los datos en una meta oculta (_escalonix_tier) y un texto visible como meta normal del ítem, en el idioma
  * de la compra: así WooCommerce lo muestra y lo deja editar como cualquier otro dato del ítem.
  *
- * @package PreciosPorCantidad
+ * @package Escalonix
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class PPC_Order {
+class Escalonix_Order {
 
-	const META = '_ppc_tier';
+	const META = '_escalonix_tier';
 
 	public static function init() {
 		// Lo dispara tanto el checkout clásico como el de bloques (Store API).
@@ -22,7 +22,7 @@ class PPC_Order {
 		if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
 			return;
 		}
-		$analysis = PPC_Engine::analyze( WC()->cart );
+		$analysis = Escalonix_Engine::analyze( WC()->cart );
 		if ( empty( $analysis['items'][ $cart_item_key ]['tier'] ) ) {
 			return;
 		}
@@ -47,9 +47,9 @@ class PPC_Order {
 		);
 		$item->add_meta_data( self::META, $data, true );
 		if ( 'bogo' === $data['type'] ) {
-			$key = __( 'Offer', 'precios-por-cantidad' );
+			$key = __( 'Offer', 'escalonix' );
 		} else {
-			$key = (int) $data['min'] > 1 ? __( 'Quantity discount', 'precios-por-cantidad' ) : __( 'Discount', 'precios-por-cantidad' );
+			$key = (int) $data['min'] > 1 ? __( 'Quantity discount', 'escalonix' ) : __( 'Discount', 'escalonix' );
 		}
 		$item->add_meta_data( $key, self::text( $data ), true );
 	}
@@ -58,22 +58,22 @@ class PPC_Order {
 	public static function text( $data ) {
 		if ( 'bogo' === $data['type'] ) {
 			/* translators: 1: units taken, 2: units paid. */
-			$parts = array( sprintf( __( 'Buy %1$d, pay %2$d', 'precios-por-cantidad' ), (int) $data['buy'], (int) $data['pay'] ) );
+			$parts = array( sprintf( __( 'Buy %1$d, pay %2$d', 'escalonix' ), (int) $data['buy'], (int) $data['pay'] ) );
 			/* translators: %d: free units. */
-			$parts[] = sprintf( _n( '%d free unit', '%d free units', (int) $data['free'], 'precios-por-cantidad' ), (int) $data['free'] );
+			$parts[] = sprintf( _n( '%d free unit', '%d free units', (int) $data['free'], 'escalonix' ), (int) $data['free'] );
 		} else {
-			$pct   = PPC_Calculator::savings_percent( $data['base'], $data );
-			$parts = array( '−' . PPC_Calculator::percent_text( $pct ) );
+			$pct   = Escalonix_Calculator::savings_percent( $data['base'], $data );
+			$parts = array( '−' . Escalonix_Calculator::percent_text( $pct ) );
 		}
 		if ( 'bogo' !== $data['type'] && (int) $data['min'] > 1 ) {
 			/* translators: %d: minimum quantity. */
-			$parts[] = sprintf( __( 'from %d units', 'precios-por-cantidad' ), (int) $data['min'] );
+			$parts[] = sprintf( __( 'from %d units', 'escalonix' ), (int) $data['min'] );
 		}
 		if ( ! empty( $data['label'] ) ) {
 			$parts[] = $data['label'];
 		}
 		/* translators: %s: amount saved. */
-		$parts[] = sprintf( __( 'saved %s', 'precios-por-cantidad' ), PPC_Calculator::plain_price( $data['saved'] ) );
-		return apply_filters( 'ppc_order_item_text', implode( ' · ', $parts ), $data );
+		$parts[] = sprintf( __( 'saved %s', 'escalonix' ), Escalonix_Calculator::plain_price( $data['saved'] ) );
+		return apply_filters( 'escalonix_order_item_text', implode( ' · ', $parts ), $data );
 	}
 }

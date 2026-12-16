@@ -1,6 +1,6 @@
 # Credits and license
 
-Precios por Cantidad is distributed under the GPLv2 or later.
+Escalonix is distributed under the GPLv2 or later.
 
 It includes code adapted from:
 - **TierCart Quantity Discounts for WooCommerce** 1.0.0 — © MD5TO (https://md5to.com), GPLv2 or later: tier math, cart pricing, nudges and Cart block (Store API) data.

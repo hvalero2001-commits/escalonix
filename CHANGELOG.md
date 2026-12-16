@@ -4,6 +4,17 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+Changes requested by the WordPress.org review.
+### Changed
+- New name "Escalonix – Quantity Discounts for WooCommerce", slug and text domain `escalonix`, main file `escalonix.php`.
+- The 3-letter `ppc` prefix is now `escalonix` everywhere: classes (`Escalonix_*`), constants (`ESCALONIX_*`), options, metas, post type (`escalonix_campaign`), hooks and filters, AJAX and admin-post actions, script and style handles, CSS classes and variables, JS globals. Store API namespace and shortcode: `escalonix`.
+- The "requires WooCommerce" notice only shows on the Plugins screen, to users who can activate plugins.
+### Removed
+- Bundled `.po`/`.mo` files and the `lang_dir_for_domain` filter. Sources moved to `traducciones/`, to be imported into translate.wordpress.org.
+### Added
+- `tools/migracion/`: one-time helper plugin (not part of the release zip) that moves a store from 0.5.x: tiers, campaigns, settings, order line data and shortcodes, and installs the Spanish translations in `wp-content/languages/plugins`.
+
 ## [0.5.3] - 2026-12-13
 ### Added
 - Campaign "Who gets it": everyone, logged-in customers, or chosen user roles (WordPress roles plus "Guests (not logged in)"). Stored as `who` (`all` / `logged` / `roles`) and `roles`; compiled into the cache and checked per visitor on the product page, shop, cart (classic and Store API) and order. The campaigns list shows the audience in "Applies to".

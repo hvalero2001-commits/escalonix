@@ -3,12 +3,12 @@
  * Aplica los precios por escalón en el carrito (adaptado de TierCart_Engine, GPLv2+).
  * woocommerce_before_calculate_totals sirve para el carrito clásico, el de bloques (Store API) y el mini carrito.
  *
- * @package PreciosPorCantidad
+ * @package Escalonix
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class PPC_Engine {
+class Escalonix_Engine {
 
 	private static $base = array();
 
@@ -35,17 +35,17 @@ class PPC_Engine {
 		if ( ! $cart || ! is_callable( array( $cart, 'get_cart' ) ) ) {
 			return compact( 'items', 'groups' );
 		}
-		$together = PPC_Settings::enabled( 'count_variations' );
+		$together = Escalonix_Settings::enabled( 'count_variations' );
 		$lines    = array();
 		foreach ( $cart->get_cart() as $key => $item ) {
 			if ( empty( $item['data'] ) || ! $item['data'] instanceof WC_Product ) {
 				continue;
 			}
-			if ( apply_filters( 'ppc_skip_item', false, $item ) ) {
+			if ( apply_filters( 'escalonix_skip_item', false, $item ) ) {
 				continue;
 			}
 			$product = $item['data'];
-			$cands   = PPC_Rules::candidates( $product );
+			$cands   = Escalonix_Rules::candidates( $product );
 			if ( ! $cands ) {
 				continue;
 			}
@@ -85,8 +85,8 @@ class PPC_Engine {
 			);
 		}
 		foreach ( $groups as $g => $group ) {
-			$groups[ $g ]['tier'] = PPC_Calculator::find_tier( $group['tiers'], $group['qty'] );
-			$groups[ $g ]['next'] = PPC_Calculator::next_tier( $group['tiers'], $group['qty'] );
+			$groups[ $g ]['tier'] = Escalonix_Calculator::find_tier( $group['tiers'], $group['qty'] );
+			$groups[ $g ]['next'] = Escalonix_Calculator::next_tier( $group['tiers'], $group['qty'] );
 			if ( $group['bogo'] ) {
 				// «Llevá N, pagá M»: cada N unidades, N−M gratis; salen gratis las más baratas del grupo.
 				$free  = intdiv( $group['qty'], $group['bogo']['buy'] ) * ( $group['bogo']['buy'] - $group['bogo']['pay'] );
@@ -123,7 +123,7 @@ class PPC_Engine {
 					if ( ! $t ) {
 						continue;
 					}
-					$p = PPC_Calculator::unit_price( $line['base'], $t );
+					$p = Escalonix_Calculator::unit_price( $line['base'], $t );
 				}
 				if ( null === $tier || $p < $price - 0.000001 ) {
 					$tier   = $t;
@@ -159,8 +159,8 @@ class PPC_Engine {
 
 	/** Ahorro de un escalón siempre expresado en % del precio base. */
 	public static function discount_label( $base, $tier ) {
-		$pct      = PPC_Calculator::savings_percent( $base, $tier );
-		return PPC_Calculator::percent_text( $pct );
+		$pct      = Escalonix_Calculator::savings_percent( $base, $tier );
+		return Escalonix_Calculator::percent_text( $pct );
 	}
 
 	public static function nudges( $cart = null ) {
@@ -168,11 +168,11 @@ class PPC_Engine {
 			$cart = WC()->cart;
 		}
 		$nudges = array();
-		if ( ! $cart || ! PPC_Settings::enabled( 'show_nudge' ) ) {
+		if ( ! $cart || ! Escalonix_Settings::enabled( 'show_nudge' ) ) {
 			return $nudges;
 		}
 		$analysis = self::analyze( $cart );
-		$template = PPC_Settings::get( 'nudge_text' );
+		$template = Escalonix_Settings::get( 'nudge_text' );
 		foreach ( $analysis['groups'] as $group ) {
 			if ( ! empty( $group['bogo'] ) && ! empty( $group['used'] ) ) {
 				$rest = $group['qty'] % $group['bogo']['buy'];
@@ -181,7 +181,7 @@ class PPC_Engine {
 					$gift     = $group['bogo']['buy'] - $group['bogo']['pay'];
 					$nudges[] = array(
 						/* translators: 1: units missing, 2: product or promotion name, 3: free units. */
-						'message' => sprintf( _n( 'Add %1$d more of %2$s and get %3$d free.', 'Add %1$d more of %2$s and get %3$d free.', $missing, 'precios-por-cantidad' ), $missing, wp_strip_all_tags( $group['label'] ), $gift ),
+						'message' => sprintf( _n( 'Add %1$d more of %2$s and get %3$d free.', 'Add %1$d more of %2$s and get %3$d free.', $missing, 'escalonix' ), $missing, wp_strip_all_tags( $group['label'] ), $gift ),
 						'missing' => $missing,
 					);
 				}
@@ -203,7 +203,7 @@ class PPC_Engine {
 				'missing' => $missing,
 			);
 		}
-		return apply_filters( 'ppc_nudges', $nudges, $cart );
+		return apply_filters( 'escalonix_nudges', $nudges, $cart );
 	}
 
 	public static function savings( $cart = null ) {

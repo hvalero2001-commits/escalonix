@@ -33,11 +33,11 @@
     },
     {
       "step": "activatePlugin",
-      "pluginPath": "precios-por-cantidad/precios-por-cantidad.php"
+      "pluginPath": "escalonix/escalonix.php"
     },
     {
       "step": "runPHP",
-      "code": "<?php require '/wordpress/wp-load.php'; $t=[['min'=>5,'type'=>'percent','value'=>10],['min'=>10,'type'=>'percent','value'=>15],['min'=>20,'type'=>'percent','value'=>20]]; foreach(wc_get_products(['limit'=>-1,'type'=>['simple','variable']]) as $p){ if(false!==stripos($p->get_name(),'Earbuds')||false!==stripos($p->get_name(),'T-shirt')){ $p->update_meta_data('_ppc_tiers',$t); $p->save(); } }"
+      "code": "<?php require '/wordpress/wp-load.php'; $t=[['min'=>5,'type'=>'percent','value'=>10],['min'=>10,'type'=>'percent','value'=>15],['min'=>20,'type'=>'percent','value'=>20]]; foreach(wc_get_products(['limit'=>-1,'type'=>['simple','variable']]) as $p){ if(false!==stripos($p->get_name(),'Earbuds')||false!==stripos($p->get_name(),'T-shirt')){ $p->update_meta_data('_escalonix_tiers',$t); $p->save(); } }"
     }
   ]
 }

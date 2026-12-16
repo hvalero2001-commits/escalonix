@@ -1,10 +1,10 @@
-/* Precios por Cantidad — vista previa en Ajustes: al editar, pide al servidor el bloque con los valores
+/* Escalonix — vista previa en Ajustes: al editar, pide al servidor el bloque con los valores
    del formulario (sin guardarlos) y lo vuelve a dibujar con el mismo código de la tienda. */
 ( function ( $ ) {
 	'use strict';
-	var cfg = window.ppcPreview, box = document.getElementById( 'ppc-preview' );
+	var cfg = window.escalonixPreview, box = document.getElementById( 'escalonix-preview' );
 	if ( ! cfg || ! box ) { return; }
-	var body = box.querySelector( '.ppc-preview__body' ), timer = null, req = null;
+	var body = box.querySelector( '.escalonix-preview__body' ), timer = null, req = null;
 
 	function values() {
 		var out = {};
@@ -24,7 +24,7 @@
 			body.innerHTML = r.data.html;
 			var nq = body.querySelector( 'input.qty' );
 			if ( nq ) { nq.value = qty; }
-			if ( window.ppcInit ) { window.ppcInit( body ); }
+			if ( window.escalonixInit ) { window.escalonixInit( body ); }
 			if ( nq ) { nq.dispatchEvent( new Event( 'change', { bubbles: true } ) ); }
 		} ).always( function () { box.classList.remove( 'is-loading' ); } );
 	}

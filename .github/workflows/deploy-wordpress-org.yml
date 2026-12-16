@@ -23,7 +23,7 @@ jobs:
         id: version
         run: |
           TAG="${GITHUB_REF_NAME#v}"
-          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' plugin/precios-por-cantidad.php | sed -E 's/.*Version:\s*//')
+          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' plugin/escalonix.php | sed -E 's/.*Version:\s*//')
           STABLE=$(grep -m1 -E '^Stable tag:' plugin/readme.txt | sed -E 's/Stable tag:\s*//')
           echo "tag=$TAG header=$HEADER stable=$STABLE"
           test "$TAG" = "$HEADER" && test "$TAG" = "$STABLE"
@@ -34,7 +34,7 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: precios-por-cantidad
+          SLUG: escalonix
           BUILD_DIR: plugin
           ASSETS_DIR: .wordpress-org
           VERSION: ${{ steps.version.outputs.version }}

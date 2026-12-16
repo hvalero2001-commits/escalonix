@@ -1,10 +1,10 @@
-=== Precios por Cantidad – Quantity Discounts for WooCommerce ===
+=== Escalonix – Quantity Discounts for WooCommerce ===
 Contributors: hvalero2001
 Tags: woocommerce, quantity discount, tiered pricing, bulk discount, volume discount
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.3
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,14 +31,14 @@ Reward bigger orders with quantity tiers set on each product: buy 3 and save 10 
 * Variations can be counted together or separately.
 * Compatible with HPOS and the Cart and Checkout blocks. No external requests and no tracking.
 
-Translation ready. Includes Spanish translations (Argentina, Uruguay and Spain).
+Translation ready: translations are managed on translate.wordpress.org.
 
 == Installation ==
 
 1. Upload the plugin zip in Plugins > Add New > Upload Plugin, or the folder to /wp-content/plugins/. WooCommerce must be active.
 2. Activate it.
-3. Settings: WooCommerce > Settings > Products > Precios por cantidad.
-4. Edit a product, open Product data > Precios por cantidad and add tiers.
+3. Settings: WooCommerce > Settings > Products > Quantity pricing.
+4. Edit a product, open Product data > Quantity pricing and add tiers.
 
 Use only one quantity-pricing plugin at a time.
 
@@ -50,7 +50,7 @@ Yes. Prices are set before totals are calculated, which the Store API also uses.
 
 = What happens to my tiers if I delete the plugin? =
 
-Settings are removed; tiers saved on products are kept in case you reinstall. Define PPC_REMOVE_ALL_DATA as true in wp-config.php to remove them too.
+Settings are removed; tiers saved on products are kept in case you reinstall. Define ESCALONIX_REMOVE_ALL_DATA as true in wp-config.php to remove them too.
 
 == Screenshots ==
 
@@ -63,6 +63,11 @@ Settings are removed; tiers saved on products are kept in case you reinstall. De
 7. "Quantity tiers" column in the Products list.
 
 == Changelog ==
+
+= 0.6.0 =
+* New name: Escalonix. All internal names now use the "escalonix" prefix.
+* Translations are no longer bundled; they come from translate.wordpress.org.
+* The "WooCommerce is required" notice only appears on the Plugins screen.
 
 = 0.5.3 =
 * Campaigns can target everyone, logged-in customers or chosen user roles (including guests), for wholesale or members-only prices.

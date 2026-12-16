@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compila plugin/languages/*.po a .mo (sin depender de gettext). Uso: python3 tools/po2mo.py"""
+"""Compila traducciones/*.po a .mo (sin depender de gettext). Uso: python3 tools/po2mo.py"""
 import ast, glob, struct, sys
 
 def parse(path):
@@ -37,5 +37,5 @@ def write(cat, path):
     data += b''.join(struct.pack('ii', l2, so + o2) for _, _, o2, l2 in offs)
     open(path, 'wb').write(data + ids + strs)
 
-for po in sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else 'plugin/languages/*.po')):
+for po in sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else 'traducciones/*.po')):
     cat = parse(po); write(cat, po[:-3] + '.mo'); print(po[:-3] + '.mo', len(cat) - 1, 'strings')

@@ -5,12 +5,12 @@
  *
  * Un escalón: array( 'min' => int, 'type' => 'percent'|'fixed_price'|'amount_off', 'value' => float ).
  *
- * @package PreciosPorCantidad
+ * @package Escalonix
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class PPC_Calculator {
+class Escalonix_Calculator {
 
 	const TYPES = array( 'percent', 'fixed_price', 'amount_off' );
 
@@ -96,12 +96,12 @@ class PPC_Calculator {
 	/** Ahorro en % (0–100) de un escalón respecto del precio base. */
 	/**
 	 * Porcentaje como texto según el idioma: «10%» en inglés, «10 %» (espacio duro) en español y la mayoría de idiomas.
-	 * Filtro «ppc_percent_separator» para cambiar el separador.
+	 * Filtro «escalonix_percent_separator» para cambiar el separador.
 	 */
 	public static function percent_sep() {
 		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
 		$sep    = ( 0 === strpos( $locale, 'en' ) || 0 === strpos( $locale, 'ja' ) || 0 === strpos( $locale, 'zh' ) || 0 === strpos( $locale, 'ko' ) ) ? '' : "\u{00A0}";
-		return (string) apply_filters( 'ppc_percent_separator', $sep, $locale );
+		return (string) apply_filters( 'escalonix_percent_separator', $sep, $locale );
 	}
 
 	public static function percent_text( $pct ) {

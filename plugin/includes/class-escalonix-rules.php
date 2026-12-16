@@ -2,19 +2,19 @@
 /**
  * Qué escalones corresponden a un producto (adaptado de TierCart_Rules, GPLv2+).
  *
- * @package PreciosPorCantidad
+ * @package Escalonix
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class PPC_Rules {
+class Escalonix_Rules {
 
-	const META = '_ppc_tiers';
+	const META = '_escalonix_tiers';
 
 	/** Escalones guardados en el producto (en el producto padre si es una variación). */
 	public static function product_tiers( $product_id ) {
 		$product = wc_get_product( $product_id );
-		return $product ? PPC_Calculator::sanitize_tiers( $product->get_meta( self::META, true ) ) : array();
+		return $product ? Escalonix_Calculator::sanitize_tiers( $product->get_meta( self::META, true ) ) : array();
 	}
 
 	public static function base_id( $product ) {
@@ -24,7 +24,7 @@ class PPC_Rules {
 
 	/**
 	 * Todos los descuentos que alcanzan a un producto o variación: sus escalones propios y las campañas vigentes.
-	 * Filtro «ppc_candidates» para sumar otras fuentes.
+	 * Filtro «escalonix_candidates» para sumar otras fuentes.
 	 *
 	 * @return array Lista de array( 'key', 'tiers', 'label', 'mix', 'source' ).
 	 */
@@ -41,8 +41,8 @@ class PPC_Rules {
 				'source' => 'product',
 			);
 		}
-		$list = array_merge( $list, PPC_Campaigns::for_product( $product ) );
-		return apply_filters( 'ppc_candidates', $list, $product );
+		$list = array_merge( $list, Escalonix_Campaigns::for_product( $product ) );
+		return apply_filters( 'escalonix_candidates', $list, $product );
 	}
 
 	/** Precio base sin impuestos para comparar descuentos (variable: la variación más barata). */
@@ -53,7 +53,7 @@ class PPC_Rules {
 	/**
 	 * Escalones efectivos para mostrar: en cada cantidad, el descuento que deja el precio más bajo
 	 * (contando por producto). Puede empezar en 1 si hay una campaña desde la primera unidad.
-	 * Filtro «ppc_resolve_tiers».
+	 * Filtro «escalonix_resolve_tiers».
 	 */
 	public static function resolve( $product ) {
 		$cands  = self::candidates( $product );
@@ -86,11 +86,11 @@ class PPC_Rules {
 			$best_p    = $base;
 			$best_cand = null;
 			foreach ( $cands as $c ) {
-				$tier = PPC_Calculator::find_tier( $c['tiers'], $q );
+				$tier = Escalonix_Calculator::find_tier( $c['tiers'], $q );
 				if ( ! $tier ) {
 					continue;
 				}
-				$p = $base > 0 ? PPC_Calculator::unit_price( $base, $tier ) : 0;
+				$p = $base > 0 ? Escalonix_Calculator::unit_price( $base, $tier ) : 0;
 				if ( null === $best || $p < $best_p - 0.000001 ) {
 					$best      = $tier;
 					$best_p    = $p;
@@ -118,8 +118,8 @@ class PPC_Rules {
 			'mix'    => $mix,
 			'offers' => $offers,
 		);
-		$result          = apply_filters( 'ppc_resolve_tiers', $result, $product );
-		$result['tiers']  = PPC_Calculator::sanitize_tiers( isset( $result['tiers'] ) ? $result['tiers'] : array(), 1 );
+		$result          = apply_filters( 'escalonix_resolve_tiers', $result, $product );
+		$result['tiers']  = Escalonix_Calculator::sanitize_tiers( isset( $result['tiers'] ) ? $result['tiers'] : array(), 1 );
 		$result['offers'] = isset( $result['offers'] ) && is_array( $result['offers'] ) ? $result['offers'] : array();
 		return $result;
 	}

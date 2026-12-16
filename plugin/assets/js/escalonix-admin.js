@@ -1,12 +1,12 @@
-/* Precios por Cantidad — agregar/quitar escalones en el producto (adaptado de TierCart, GPLv2+). */
+/* Escalonix — agregar/quitar escalones en el producto (adaptado de TierCart, GPLv2+). */
 ( function () {
 	'use strict';
 	document.addEventListener( 'click', function ( e ) {
-		var add = e.target.closest( '.ppc-add' ), rm = e.target.closest( '.ppc-remove' ), tb, rows, c, max = -1;
+		var add = e.target.closest( '.escalonix-add' ), rm = e.target.closest( '.escalonix-remove' ), tb, rows, c, max = -1;
 		if ( add ) {
 			e.preventDefault();
-			tb = add.closest( '.ppc-panel' ).querySelector( '.ppc-table tbody' );
-			rows = tb.querySelectorAll( '.ppc-row' );
+			tb = add.closest( '.escalonix-panel' ).querySelector( '.escalonix-table tbody' );
+			rows = tb.querySelectorAll( '.escalonix-row' );
 			tb.querySelectorAll( '[name]' ).forEach( function ( el ) { var m = el.name.match( /\[(\d+)\]\[[a-z]+\]$/ ); if ( m ) { max = Math.max( max, +m[ 1 ] ); } } );
 			c = rows[ rows.length - 1 ].cloneNode( true );
 			c.querySelectorAll( '[name]' ).forEach( function ( el ) {
@@ -18,7 +18,7 @@
 		if ( rm ) {
 			e.preventDefault();
 			tb = rm.closest( 'tbody' );
-			if ( tb.querySelectorAll( '.ppc-row' ).length > 1 ) { rm.closest( 'tr' ).remove(); } else { rm.closest( 'tr' ).querySelectorAll( 'input' ).forEach( function ( el ) { el.value = ''; } ); }
+			if ( tb.querySelectorAll( '.escalonix-row' ).length > 1 ) { rm.closest( 'tr' ).remove(); } else { rm.closest( 'tr' ).querySelectorAll( 'input' ).forEach( function ( el ) { el.value = ''; } ); }
 		}
 	} );
 }() );

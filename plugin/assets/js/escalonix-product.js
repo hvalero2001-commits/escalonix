@@ -1,4 +1,4 @@
-/* Precios por Cantidad — página de producto: resalta el escalón según la cantidad, recalcula precios
+/* Escalonix — página de producto: resalta el escalón según la cantidad, recalcula precios
    al cambiar de variación, permite elegir cantidad tocando un escalón y muestra cuánto falta. Sin dependencias salvo jQuery para los eventos de variaciones de WooCommerce. */
 ( function ( $ ) {
 	'use strict';
@@ -28,18 +28,18 @@
 	function pctText( x, f ) { f = f || { dec: ',', pctSep: '\u00a0' }; return ( Math.round( x * 10 ) / 10 ).toString().replace( '.', f.dec ) + ( 'string' === typeof f.pctSep ? f.pctSep : '\u00a0' ) + '%'; }
 
 	function setup( box ) {
-		var d = JSON.parse( box.getAttribute( 'data-ppc' ) ), base = d.base;
-		/* [data-ppc-cart]: la vista previa de Ajustes, que no puede usar un <form> dentro del formulario. */
-		var form = box.parentNode.querySelector( 'form.cart, [data-ppc-cart]' ) || document.querySelector( 'form.cart' );
+		var d = JSON.parse( box.getAttribute( 'data-escalonix' ) ), base = d.base;
+		/* [data-escalonix-cart]: la vista previa de Ajustes, que no puede usar un <form> dentro del formulario. */
+		var form = box.parentNode.querySelector( 'form.cart, [data-escalonix-cart]' ) || document.querySelector( 'form.cart' );
 		var input = form ? form.querySelector( 'input.qty' ) : null;
-		var tiers = box.querySelectorAll( '.ppc__tier' ), hint = box.querySelector( '.ppc__hint' );
+		var tiers = box.querySelectorAll( '.escalonix__tier' ), hint = box.querySelector( '.escalonix__hint' );
 
 		function tierFor( q ) { var f = null; d.tiers.forEach( function ( t ) { if ( q >= t.min ) { f = t; } } ); return f; }
 		function next( q ) { for ( var i = 0; i < d.tiers.length; i++ ) { if ( d.tiers[ i ].min > q ) { return d.tiers[ i ]; } } return null; }
 
 		function reprice() {
 			tiers.forEach( function ( el, i ) {
-				var off = false === d.regularRow ? 0 : 1, t = i - off >= 0 ? d.tiers[ i - off ] : null, pr = el.querySelector( '.ppc__price' ), sv = el.querySelector( '.ppc__save' );
+				var off = false === d.regularRow ? 0 : 1, t = i - off >= 0 ? d.tiers[ i - off ] : null, pr = el.querySelector( '.escalonix__price' ), sv = el.querySelector( '.escalonix__save' );
 				if ( pr ) { pr.innerHTML = '<span class="woocommerce-Price-amount amount">' + fmt( unit( base, t ), d.format ) + '</span>' + ( el.tagName === 'TR' ? '' : ' <small>' + d.eachText + '</small>' ); }
 				if ( sv && t ) { sv.textContent = '−' + pctText( pct( base, t ), d.format ); }
 			} );
@@ -59,10 +59,10 @@
 			var t = tierFor( q );
 			priceEls().forEach( function ( el ) {
 				if ( ! saved.has( el ) ) { saved.set( el, el.innerHTML ); }
-				if ( ! t ) { el.innerHTML = saved.get( el ); el.classList.remove( 'ppc-price--tier' ); return; }
-				el.innerHTML = '<del aria-hidden="true"><span class="woocommerce-Price-amount amount">' + fmt( base, d.format ) + '</span></del> <ins><span class="woocommerce-Price-amount amount">' + fmt( unit( base, t ), d.format ) + '</span></ins> <span class="ppc-price-off">\u2212' + pctText( pct( base, t ), d.format ) + '</span><span class="screen-reader-text"> ' + d.eachText + '</span>';
-				el.classList.add( 'ppc-price--tier' );
-				[ '--ppc-main', '--ppc-accent' ].forEach( function ( v ) { el.style.setProperty( v, getComputedStyle( box ).getPropertyValue( v ) ); } );
+				if ( ! t ) { el.innerHTML = saved.get( el ); el.classList.remove( 'escalonix-price--tier' ); return; }
+				el.innerHTML = '<del aria-hidden="true"><span class="woocommerce-Price-amount amount">' + fmt( base, d.format ) + '</span></del> <ins><span class="woocommerce-Price-amount amount">' + fmt( unit( base, t ), d.format ) + '</span></ins> <span class="escalonix-price-off">\u2212' + pctText( pct( base, t ), d.format ) + '</span><span class="screen-reader-text"> ' + d.eachText + '</span>';
+				el.classList.add( 'escalonix-price--tier' );
+				[ '--escalonix-main', '--escalonix-accent' ].forEach( function ( v ) { el.style.setProperty( v, getComputedStyle( box ).getPropertyValue( v ) ); } );
 			} );
 		}
 		function update() {
@@ -102,13 +102,13 @@
 	}
 
 	function init( root ) {
-		( root || document ).querySelectorAll( '.ppc[data-ppc]' ).forEach( function ( box ) {
-			if ( box.getAttribute( 'data-ppc-ready' ) ) { return; }
-			box.setAttribute( 'data-ppc-ready', '1' );
+		( root || document ).querySelectorAll( '.escalonix[data-escalonix]' ).forEach( function ( box ) {
+			if ( box.getAttribute( 'data-escalonix-ready' ) ) { return; }
+			box.setAttribute( 'data-escalonix-ready', '1' );
 			setup( box );
 		} );
 	}
 	/* Para la vista previa de Ajustes, que vuelve a dibujar el bloque. */
-	window.ppcInit = init;
+	window.escalonixInit = init;
 	$( function () { init(); } );
 }( jQuery ) );

@@ -1,4 +1,4 @@
-# Precios por Cantidad — Quantity Discounts for WooCommerce
+# Escalonix — Quantity Discounts for WooCommerce
 
 Visual tiered quantity discounts for WooCommerce. Set tiers per product — **percentage off**, **amount off each unit** or a **fixed unit price** — and show them as **tier cards**, **options** or a **table**. The product price updates live (original price struck through) as the shopper changes the quantity, and the cart tells them how many more units they need for the next tier.
 
@@ -29,9 +29,11 @@ Visual tiered quantity discounts for WooCommerce. Set tiers per product — **pe
 
 Download the zip from [Releases](https://github.com/hvalero2001-commits/precios-por-cantidad/releases) and upload it in **Plugins → Add New → Upload Plugin**. Requires WooCommerce.
 
-Settings: **WooCommerce → Settings → Products → Precios por cantidad**. Tiers: **Product data → Precios por cantidad** on each product.
+Settings: **WooCommerce → Settings → Products → Quantity pricing**. Tiers: **Product data → Quantity pricing** on each product.
 
-Translation ready; Spanish translations included (es_AR, es_UY, es_ES). To update them, edit `plugin/languages/*.po` and run `python3 tools/po2mo.py`.
+Translation ready. The Spanish translations (es_AR, es_UY, es_ES) are in `traducciones/`, outside the plugin zip, to be imported into translate.wordpress.org. To update them, edit the `.po` files and run `python3 tools/po2mo.py`.
+
+Formerly "Precios por Cantidad" (up to 0.5.3). To move a store from 0.5.x, see `tools/migracion/`.
 
 ## Credits
 

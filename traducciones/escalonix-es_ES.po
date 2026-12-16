@@ -1,18 +1,18 @@
-# Precios por Cantidad. GPLv2 or later.
+# Escalonix. GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Precios por Cantidad 0.5.3\n"
+"Project-Id-Version: Escalonix 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
 "POT-Creation-Date: 2026-12-13 12:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: precios-por-cantidad\n"
+"X-Domain: escalonix\n"
 "PO-Revision-Date: 2026-12-13 12:00+0000\n"
-"Language: es_UY\n"
+"Language: es_ES\n"
 "Last-Translator: Hernán Oliva-Valero\n"
-"Language-Team: Spanish\n"
+"Language-Team: Spanish (Spain)\n"
 
 msgid "Quantity tiers"
 msgstr "Por cantidad"
@@ -45,7 +45,7 @@ msgid "Remove"
 msgstr "Quitar"
 
 msgid "Set the quantity at which each discount starts. It applies to every unit of this product in the cart."
-msgstr "Indicá desde qué cantidad empieza cada descuento. Se aplica a todas las unidades de este producto en el carrito."
+msgstr "Indica desde qué cantidad empieza cada descuento. Se aplica a todas las unidades de este producto en el carrito."
 
 msgid "Actions"
 msgstr "Acciones"
@@ -63,7 +63,7 @@ msgid "each"
 msgstr "c/u"
 
 msgid "Add {qty} more and pay {price} each ({discount} off)."
-msgstr "Llevando {qty} más pagás {price} c/u ({discount} menos)."
+msgstr "Llevando {qty} más pagas {price} c/u ({discount} menos)."
 
 msgid "You are getting the best price: {price} each."
 msgstr "Estás pagando el mejor precio: {price} c/u."
@@ -87,7 +87,7 @@ msgid "Preview"
 msgstr "Vista previa"
 
 msgid "Change the quantity to try it. It updates as you edit; changes apply when you save."
-msgstr "Cambiá la cantidad para probar. Se actualiza al editar; los cambios se aplican al guardar."
+msgstr "Cambia la cantidad para probar. Se actualiza al editar; los cambios se aplican al guardar."
 
 msgid "Sample product"
 msgstr "Producto de ejemplo"
@@ -105,7 +105,7 @@ msgid "Sample product: no products have tiers yet."
 msgstr "Producto de ejemplo: todavía no hay productos con escalones."
 
 msgid "Buy more, pay less"
-msgstr "Comprá más, pagá menos"
+msgstr "Compra más, paga menos"
 
 msgid "units"
 msgstr "unidades"
@@ -114,7 +114,7 @@ msgid "Best price"
 msgstr "Mejor precio"
 
 msgid "Add {qty} more {product} and save {discount}."
-msgstr "Sumá {qty} más de {product} y ahorrás {discount}."
+msgstr "Suma {qty} más de {product} y ahorras {discount}."
 
 msgid "Up to {discount} off by quantity"
 msgstr "Hasta {discount} menos por cantidad"
@@ -224,8 +224,8 @@ msgstr "Variable: {discount} (el mayor descuento)."
 msgid "You are saving %s by buying in quantity."
 msgstr "Estás ahorrando %s por comprar en cantidad."
 
-msgid "Precios por Cantidad requires WooCommerce to be active."
-msgstr "Precios por Cantidad necesita WooCommerce activo."
+msgid "Escalonix requires WooCommerce to be active."
+msgstr "Escalonix necesita WooCommerce activo."
 
 msgid "%1$d tier · up to −%2$s"
 msgid_plural "%1$d tiers · up to −%2$s"
@@ -260,7 +260,7 @@ msgid "Tiers"
 msgstr "Escalones"
 
 msgid "You are not allowed to do this."
-msgstr "No tenés permiso para hacer esto."
+msgstr "No tienes permiso para hacer esto."
 
 msgid "variable"
 msgstr "variable"
@@ -300,10 +300,10 @@ msgid "Campaign"
 msgstr "Campaña"
 
 msgid "Campaign duplicated. The copy is paused until you turn it on."
-msgstr "Campaña duplicada. La copia queda pausada hasta que la actives."
+msgstr "Campaña duplicada. La copia queda en pausa hasta que la actives."
 
 msgid "Campaign name (only you see it)"
-msgstr "Nombre de la campaña (solo lo ves vos)"
+msgstr "Nombre de la campaña (solo lo ves tú)"
 
 msgid "Campaign on"
 msgstr "Campaña activada"
@@ -396,7 +396,7 @@ msgid "No campaigns in the trash."
 msgstr "No hay campañas en la papelera."
 
 msgid "No campaigns yet. Create one to discount the whole store, some categories or some products."
-msgstr "Todavía no hay campañas. Creá una para descontar toda la tienda, algunas categorías o algunos productos."
+msgstr "Todavía no hay campañas. Crea una para descontar toda la tienda, algunas categorías o algunos productos."
 
 msgid "No product has its own tiers yet."
 msgstr "Ningún producto tiene escalones propios todavía."
@@ -453,7 +453,7 @@ msgid "Status and label"
 msgstr "Estado y etiqueta"
 
 msgid "Store time (%s). Leave empty to start now or never end."
-msgstr "Hora de la tienda (%s). Dejalo vacío para que empiece ya o no termine nunca."
+msgstr "Hora de la tienda (%s). Déjalo vacío para que empiece ya o no termine nunca."
 
 msgid "The whole store"
 msgstr "Toda la tienda"
@@ -462,7 +462,7 @@ msgid "Turn on"
 msgstr "Activar"
 
 msgid "Untick to pause it without deleting it."
-msgstr "Desmarcala para pausarla sin borrarla."
+msgstr "Desmárcala para pausarla sin borrarla."
 
 msgid "Until %s"
 msgstr "Hasta %s"
@@ -488,25 +488,25 @@ msgid "%1$d for %2$d"
 msgstr "%1$d×%2$d"
 
 msgid "Buy N, pay M"
-msgstr "Llevá N, pagá M"
+msgstr "Lleva N, paga M"
 
 msgid "For example, 3 for 2 or 2 for 1. The cheapest units are free."
 msgstr "Por ejemplo, 3×2 o 2×1. Salen gratis las unidades más baratas."
 
 msgid "Buy"
-msgstr "Llevá"
+msgstr "Lleva"
 
 msgid "pay"
-msgstr "pagá"
+msgstr "paga"
 
 msgid "It repeats: with 6 units in a 3 for 2, the customer pays 4."
 msgstr "Se repite: con 6 unidades en un 3×2, el cliente paga 4."
 
 msgid "Buy %1$d, pay %2$d."
-msgstr "Llevá %1$d, pagá %2$d."
+msgstr "Lleva %1$d, paga %2$d."
 
 msgid "Buy %1$d, pay %2$d"
-msgstr "Llevá %1$d, pagá %2$d"
+msgstr "Lleva %1$d, paga %2$d"
 
 msgid "The cheapest unit is free."
 msgstr "La unidad más barata sale gratis."
@@ -519,8 +519,8 @@ msgstr "Oferta"
 
 msgid "Add %1$d more of %2$s and get %3$d free."
 msgid_plural "Add %1$d more of %2$s and get %3$d free."
-msgstr[0] "Sumá %1$d más de %2$s y llevate %3$d gratis."
-msgstr[1] "Sumá %1$d más de %2$s y llevate %3$d gratis."
+msgstr[0] "Añade %1$d más de %2$s y llévate %3$d gratis."
+msgstr[1] "Añade %1$d más de %2$s y llévate %3$d gratis."
 
 msgid "%d free unit"
 msgid_plural "%d free units"

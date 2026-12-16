@@ -1,0 +1,43 @@
+.escalonix-panel{padding:0 12px 12px}.escalonix-panel .escalonix-table{margin:8px 0}.escalonix-panel .escalonix-table input,.escalonix-panel .escalonix-table select{width:100%;max-width:220px;float:none}.escalonix-panel .description{margin:8px 0 0!important}
+
+/* Resumen (menú «Precios por cantidad») */
+.escalonix-overview__filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0; }
+.escalonix-overview__stats { font-size: 14px; margin: 8px 0 0; }
+.escalonix-overview__count { color: #50575e; margin: 0 0 6px; }
+.escalonix-overview__table .escalonix-col-price { width: 9em; }
+.escalonix-overview__table th.column-primary, .escalonix-overview__table td.column-primary { width: 32%; }
+.escalonix-overview__type { color: #50575e; font-size: 12px; }
+.escalonix-overview__tiers { font-variant-numeric: tabular-nums; }
+.escalonix-overview__none { color: #8c8f94; }
+.escalonix-overview__panel { background: #fff; border: 1px solid #c3c4c7; padding: 12px 16px; margin-top: 16px; max-width: 760px; }
+.escalonix-overview__panel h2 { margin-top: 4px; }
+.escalonix-overview__scope { margin-bottom: 8px; }
+.escalonix-overview__scope label { margin-right: 16px; }
+.escalonix-overview__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+@media screen and (max-width: 782px) {
+	.escalonix-overview__table th.column-primary, .escalonix-overview__table td.column-primary, .escalonix-overview__table .escalonix-col-price { width: auto; }
+}
+
+/* Campañas: formulario */
+.escalonix-c__section { padding: 4px 0 14px; border-bottom: 1px solid #f0f0f1; }
+.escalonix-c__section:last-of-type { border-bottom: 0; }
+.escalonix-c__section h3 { margin: 12px 0 8px; font-size: 14px; }
+.escalonix-c__choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.escalonix-c__choices legend { margin-bottom: 6px; }
+.escalonix-c__radio { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid #c3c4c7; border-radius: 6px; background: #fff; cursor: pointer; min-width: 180px; flex: 1 1 200px; }
+.escalonix-c__radio:has( input:checked ) { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.escalonix-c__radio input { margin-top: 3px; }
+.escalonix-c__when[hidden] { display: none; }
+.escalonix-c__fixed { display: flex; gap: 8px; align-items: center; }
+.escalonix-c__fixed input { width: 8em; }
+.escalonix-c__except summary { cursor: pointer; font-weight: 600; margin: 6px 0; }
+.escalonix-c__dates { display: flex; gap: 16px; flex-wrap: wrap; }
+.escalonix-c__note { margin-top: 12px; }
+/* Campañas: listado */
+.escalonix-chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.6; background: #f0f0f1; color: #50575e; }
+.escalonix-chip--active { background: #edfaef; color: #00701a; }
+.escalonix-chip--scheduled { background: #f0f6fc; color: #0a4b78; }
+.escalonix-chip--expired, .escalonix-chip--draft { background: #f6f7f7; color: #646970; }
+.escalonix-chip--paused { background: #fcf9e8; color: #8a6100; }
+.post-type-escalonix_campaign .column-escalonix_status { width: 10em; }
+.post-type-escalonix_campaign .column-escalonix_dates { width: 13em; }

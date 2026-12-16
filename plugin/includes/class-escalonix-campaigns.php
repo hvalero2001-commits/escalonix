@@ -1,20 +1,20 @@
 <?php
 /**
  * Campañas: descuentos con nombre para toda la tienda, categorías o productos, con excepciones, fechas y
- * conteo por producto o mezclando productos. Tipo de contenido privado «ppc_campaign».
+ * conteo por producto o mezclando productos. Tipo de contenido privado «escalonix_campaign».
  * Ideas de «Dynamic Pricing and Discount Rules» (ThemeHigh) y de las reglas globales de «Tiered Pricing Table»
  * (ambos GPLv2+); código propio.
  *
- * @package PreciosPorCantidad
+ * @package Escalonix
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class PPC_Campaigns {
+class Escalonix_Campaigns {
 
-	const CPT   = 'ppc_campaign';
-	const META  = '_ppc_campaign';
-	const CACHE = 'ppc_campaigns_cache';
+	const CPT   = 'escalonix_campaign';
+	const META  = '_escalonix_campaign';
+	const CACHE = 'escalonix_campaigns_cache';
 	const CAP   = 'manage_woocommerce';
 
 	/** Campañas compiladas (por pedido de página). */
@@ -44,7 +44,7 @@ class PPC_Campaigns {
 
 	/** Roles elegibles: los de WordPress más «Invitados (sin sesión)». */
 	public static function role_names() {
-		$names = array( 'guest' => __( 'Guests (not logged in)', 'precios-por-cantidad' ) );
+		$names = array( 'guest' => __( 'Guests (not logged in)', 'escalonix' ) );
 		foreach ( wp_roles()->get_names() as $slug => $name ) {
 			$names[ $slug ] = translate_user_role( $name );
 		}
@@ -62,8 +62,8 @@ class PPC_Campaigns {
 		add_filter( 'manage_' . self::CPT . '_posts_columns', array( __CLASS__, 'columns' ) );
 		add_action( 'manage_' . self::CPT . '_posts_custom_column', array( __CLASS__, 'column' ), 10, 2 );
 		add_filter( 'post_row_actions', array( __CLASS__, 'row_actions' ), 10, 2 );
-		add_action( 'admin_post_ppc_campaign_toggle', array( __CLASS__, 'toggle' ) );
-		add_action( 'admin_post_ppc_campaign_duplicate', array( __CLASS__, 'duplicate' ) );
+		add_action( 'admin_post_escalonix_campaign_toggle', array( __CLASS__, 'toggle' ) );
+		add_action( 'admin_post_escalonix_campaign_duplicate', array( __CLASS__, 'duplicate' ) );
 		add_filter( 'woocommerce_screen_ids', array( __CLASS__, 'screen_ids' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_filter( 'post_updated_messages', array( __CLASS__, 'messages' ) );
@@ -82,17 +82,17 @@ class PPC_Campaigns {
 			self::CPT,
 			array(
 				'labels'          => array(
-					'name'               => __( 'Campaigns', 'precios-por-cantidad' ),
-					'singular_name'      => __( 'Campaign', 'precios-por-cantidad' ),
-					'menu_name'          => __( 'Quantity pricing', 'precios-por-cantidad' ),
-					'all_items'          => __( 'Campaigns', 'precios-por-cantidad' ),
-					'add_new'            => __( 'New campaign', 'precios-por-cantidad' ),
-					'add_new_item'       => __( 'New campaign', 'precios-por-cantidad' ),
-					'edit_item'          => __( 'Edit campaign', 'precios-por-cantidad' ),
-					'new_item'           => __( 'New campaign', 'precios-por-cantidad' ),
-					'search_items'       => __( 'Search campaigns', 'precios-por-cantidad' ),
-					'not_found'          => __( 'No campaigns yet. Create one to discount the whole store, some categories or some products.', 'precios-por-cantidad' ),
-					'not_found_in_trash' => __( 'No campaigns in the trash.', 'precios-por-cantidad' ),
+					'name'               => __( 'Campaigns', 'escalonix' ),
+					'singular_name'      => __( 'Campaign', 'escalonix' ),
+					'menu_name'          => __( 'Quantity pricing', 'escalonix' ),
+					'all_items'          => __( 'Campaigns', 'escalonix' ),
+					'add_new'            => __( 'New campaign', 'escalonix' ),
+					'add_new_item'       => __( 'New campaign', 'escalonix' ),
+					'edit_item'          => __( 'Edit campaign', 'escalonix' ),
+					'new_item'           => __( 'New campaign', 'escalonix' ),
+					'search_items'       => __( 'Search campaigns', 'escalonix' ),
+					'not_found'          => __( 'No campaigns yet. Create one to discount the whole store, some categories or some products.', 'escalonix' ),
+					'not_found_in_trash' => __( 'No campaigns in the trash.', 'escalonix' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,
@@ -114,7 +114,7 @@ class PPC_Campaigns {
 	public static function screen_ids( $ids ) {
 		$ids[] = self::CPT;
 		$ids[] = 'edit-' . self::CPT;
-		$ids[] = self::CPT . '_page_ppc-products';
+		$ids[] = self::CPT . '_page_escalonix-products';
 		return $ids;
 	}
 
@@ -123,19 +123,19 @@ class PPC_Campaigns {
 		if ( ! $screen || self::CPT !== $screen->post_type ) {
 			return;
 		}
-		wp_enqueue_style( 'ppc-admin', PPC_URL . 'assets/css/ppc-admin.css', array(), PPC_VERSION );
+		wp_enqueue_style( 'escalonix-admin', ESCALONIX_URL . 'assets/css/escalonix-admin.css', array(), ESCALONIX_VERSION );
 		if ( in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
-			wp_enqueue_script( 'ppc-admin', PPC_URL . 'assets/js/ppc-admin.js', array(), PPC_VERSION, true );
-			wp_enqueue_script( 'ppc-campaign', PPC_URL . 'assets/js/ppc-campaign.js', array(), PPC_VERSION, true );
+			wp_enqueue_script( 'escalonix-admin', ESCALONIX_URL . 'assets/js/escalonix-admin.js', array(), ESCALONIX_VERSION, true );
+			wp_enqueue_script( 'escalonix-campaign', ESCALONIX_URL . 'assets/js/escalonix-campaign.js', array(), ESCALONIX_VERSION, true );
 		}
 	}
 
 	public static function title_placeholder( $text, $post ) {
-		return self::CPT === $post->post_type ? __( 'Campaign name (only you see it)', 'precios-por-cantidad' ) : $text;
+		return self::CPT === $post->post_type ? __( 'Campaign name (only you see it)', 'escalonix' ) : $text;
 	}
 
 	public static function messages( $messages ) {
-		$saved                   = __( 'Campaign saved.', 'precios-por-cantidad' );
+		$saved                   = __( 'Campaign saved.', 'escalonix' );
 		$messages[ self::CPT ] = array_fill( 0, 11, $saved );
 		$messages[ self::CPT ][0] = '';
 		return $messages;
@@ -176,9 +176,9 @@ class PPC_Campaigns {
 			return array();
 		}
 		if ( 'fixed' === $c['mode'] ) {
-			return PPC_Calculator::sanitize_tiers( array( array( 'min' => 1, 'type' => $c['fixed']['type'], 'value' => $c['fixed']['value'] ) ), 1 );
+			return Escalonix_Calculator::sanitize_tiers( array( array( 'min' => 1, 'type' => $c['fixed']['type'], 'value' => $c['fixed']['value'] ) ), 1 );
 		}
-		return PPC_Calculator::sanitize_tiers( $c['tiers'], 1 );
+		return Escalonix_Calculator::sanitize_tiers( $c['tiers'], 1 );
 	}
 
 	/** Oferta «Llevá N, pagá M» válida (N > M ≥ 1) o null. */
@@ -310,7 +310,7 @@ class PPC_Campaigns {
 		if ( ! $list ) {
 			return array();
 		}
-		$pid   = PPC_Rules::base_id( $product );
+		$pid   = Escalonix_Rules::base_id( $product );
 		$vid   = (int) $product->get_id();
 		$cats  = null;
 		$now   = time();
@@ -359,7 +359,7 @@ class PPC_Campaigns {
 	/* ---------- Pantalla de edición ---------- */
 
 	public static function meta_boxes() {
-		add_meta_box( 'ppc-campaign', __( 'Campaign', 'precios-por-cantidad' ), array( __CLASS__, 'box' ), self::CPT, 'normal', 'high' );
+		add_meta_box( 'escalonix-campaign', __( 'Campaign', 'escalonix' ), array( __CLASS__, 'box' ), self::CPT, 'normal', 'high' );
 	}
 
 	private static function cat_options( $selected ) {
@@ -403,80 +403,80 @@ class PPC_Campaigns {
 	}
 
 	private static function radio( $name, $value, $current, $label, $desc = '' ) {
-		return '<label class="ppc-c__radio"><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"' . checked( $current, $value, false ) . '> <span><strong>' . esc_html( $label ) . '</strong>' . ( $desc ? '<br><span class="description">' . esc_html( $desc ) . '</span>' : '' ) . '</span></label>';
+		return '<label class="escalonix-c__radio"><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"' . checked( $current, $value, false ) . '> <span><strong>' . esc_html( $label ) . '</strong>' . ( $desc ? '<br><span class="description">' . esc_html( $desc ) . '</span>' : '' ) . '</span></label>';
 	}
 
 	public static function box( $post ) {
 		$c = self::get( $post->ID );
-		wp_nonce_field( 'ppc_campaign_save', 'ppc_campaign_nonce' );
-		$search = esc_attr__( 'Search for a product…', 'precios-por-cantidad' );
-		$cats   = esc_attr__( 'Choose categories…', 'precios-por-cantidad' );
+		wp_nonce_field( 'escalonix_campaign_save', 'escalonix_campaign_nonce' );
+		$search = esc_attr__( 'Search for a product…', 'escalonix' );
+		$cats   = esc_attr__( 'Choose categories…', 'escalonix' );
 
-		echo '<div class="ppc-c">';
+		echo '<div class="escalonix-c">';
 
 		// 1. Estado y etiqueta.
-		echo '<div class="ppc-c__section"><h3>' . esc_html__( 'Status and label', 'precios-por-cantidad' ) . '</h3>';
-		echo '<p><label><input type="checkbox" name="ppc_c[enabled]" value="1"' . checked( ! empty( $c['enabled'] ), true, false ) . '> ' . esc_html__( 'Campaign on', 'precios-por-cantidad' ) . '</label> <span class="description">' . esc_html__( 'Untick to pause it without deleting it.', 'precios-por-cantidad' ) . '</span></p>';
-		echo '<p><label for="ppc_c_label"><strong>' . esc_html__( 'Label for customers', 'precios-por-cantidad' ) . '</strong></label><br><input type="text" class="regular-text" id="ppc_c_label" name="ppc_c[label]" value="' . esc_attr( $c['label'] ) . '" placeholder="' . esc_attr__( 'e.g. T-shirt week', 'precios-por-cantidad' ) . '"><br><span class="description">' . esc_html__( 'Optional. Shown on the product page, in the shop and on the order line.', 'precios-por-cantidad' ) . '</span></p></div>';
+		echo '<div class="escalonix-c__section"><h3>' . esc_html__( 'Status and label', 'escalonix' ) . '</h3>';
+		echo '<p><label><input type="checkbox" name="escalonix_c[enabled]" value="1"' . checked( ! empty( $c['enabled'] ), true, false ) . '> ' . esc_html__( 'Campaign on', 'escalonix' ) . '</label> <span class="description">' . esc_html__( 'Untick to pause it without deleting it.', 'escalonix' ) . '</span></p>';
+		echo '<p><label for="escalonix_c_label"><strong>' . esc_html__( 'Label for customers', 'escalonix' ) . '</strong></label><br><input type="text" class="regular-text" id="escalonix_c_label" name="escalonix_c[label]" value="' . esc_attr( $c['label'] ) . '" placeholder="' . esc_attr__( 'e.g. T-shirt week', 'escalonix' ) . '"><br><span class="description">' . esc_html__( 'Optional. Shown on the product page, in the shop and on the order line.', 'escalonix' ) . '</span></p></div>';
 
 		// 2. A qué se aplica.
-		echo '<div class="ppc-c__section"><h3>' . esc_html__( 'Applies to', 'precios-por-cantidad' ) . '</h3><fieldset class="ppc-c__choices" data-ppc-toggle="scope">';
-		echo self::radio( 'ppc_c[scope]', 'all', $c['scope'], __( 'The whole store', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
-		echo self::radio( 'ppc_c[scope]', 'categories', $c['scope'], __( 'Some categories', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
-		echo self::radio( 'ppc_c[scope]', 'products', $c['scope'], __( 'Some products', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo '<div class="escalonix-c__section"><h3>' . esc_html__( 'Applies to', 'escalonix' ) . '</h3><fieldset class="escalonix-c__choices" data-escalonix-toggle="scope">';
+		echo self::radio( 'escalonix_c[scope]', 'all', $c['scope'], __( 'The whole store', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'escalonix_c[scope]', 'categories', $c['scope'], __( 'Some categories', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'escalonix_c[scope]', 'products', $c['scope'], __( 'Some products', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
 		echo '</fieldset>';
-		echo '<div class="ppc-c__when" data-when-scope="categories"><p><label for="ppc_c_cats">' . esc_html__( 'Categories', 'precios-por-cantidad' ) . '</label><br><select id="ppc_c_cats" class="wc-enhanced-select" multiple name="ppc_c[cats][]" data-placeholder="' . $cats . '" style="width:100%">' . self::cat_options( array_map( 'absint', (array) $c['cats'] ) ) . '</select></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado arriba y en cat_options().
-		echo '<p><label><input type="checkbox" name="ppc_c[subcats]" value="1"' . checked( ! empty( $c['subcats'] ), true, false ) . '> ' . esc_html__( 'Include subcategories', 'precios-por-cantidad' ) . '</label></p></div>';
-		echo '<div class="ppc-c__when" data-when-scope="products"><p><label for="ppc_c_products">' . esc_html__( 'Products', 'precios-por-cantidad' ) . '</label><br><select id="ppc_c_products" class="wc-product-search" multiple name="ppc_c[products][]" data-placeholder="' . $search . '" data-action="woocommerce_json_search_products" style="width:100%">' . self::product_options( $c['products'] ) . '</select></p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado arriba y en product_options().
-		echo '<details class="ppc-c__except"' . ( $c['ex_cats'] || $c['ex_products'] ? ' open' : '' ) . '><summary>' . esc_html__( 'Exceptions', 'precios-por-cantidad' ) . '</summary>';
-		echo '<p><label for="ppc_c_ex_products">' . esc_html__( 'Except these products', 'precios-por-cantidad' ) . '</label><br><select id="ppc_c_ex_products" class="wc-product-search" multiple name="ppc_c[ex_products][]" data-placeholder="' . $search . '" data-action="woocommerce_json_search_products" style="width:100%">' . self::product_options( $c['ex_products'] ) . '</select></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado.
-		echo '<p><label for="ppc_c_ex_cats">' . esc_html__( 'Except these categories (and their subcategories)', 'precios-por-cantidad' ) . '</label><br><select id="ppc_c_ex_cats" class="wc-enhanced-select" multiple name="ppc_c[ex_cats][]" data-placeholder="' . $cats . '" style="width:100%">' . self::cat_options( array_map( 'absint', (array) $c['ex_cats'] ) ) . '</select></p></details></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado.
+		echo '<div class="escalonix-c__when" data-when-scope="categories"><p><label for="escalonix_c_cats">' . esc_html__( 'Categories', 'escalonix' ) . '</label><br><select id="escalonix_c_cats" class="wc-enhanced-select" multiple name="escalonix_c[cats][]" data-placeholder="' . $cats . '" style="width:100%">' . self::cat_options( array_map( 'absint', (array) $c['cats'] ) ) . '</select></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado arriba y en cat_options().
+		echo '<p><label><input type="checkbox" name="escalonix_c[subcats]" value="1"' . checked( ! empty( $c['subcats'] ), true, false ) . '> ' . esc_html__( 'Include subcategories', 'escalonix' ) . '</label></p></div>';
+		echo '<div class="escalonix-c__when" data-when-scope="products"><p><label for="escalonix_c_products">' . esc_html__( 'Products', 'escalonix' ) . '</label><br><select id="escalonix_c_products" class="wc-product-search" multiple name="escalonix_c[products][]" data-placeholder="' . $search . '" data-action="woocommerce_json_search_products" style="width:100%">' . self::product_options( $c['products'] ) . '</select></p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado arriba y en product_options().
+		echo '<details class="escalonix-c__except"' . ( $c['ex_cats'] || $c['ex_products'] ? ' open' : '' ) . '><summary>' . esc_html__( 'Exceptions', 'escalonix' ) . '</summary>';
+		echo '<p><label for="escalonix_c_ex_products">' . esc_html__( 'Except these products', 'escalonix' ) . '</label><br><select id="escalonix_c_ex_products" class="wc-product-search" multiple name="escalonix_c[ex_products][]" data-placeholder="' . $search . '" data-action="woocommerce_json_search_products" style="width:100%">' . self::product_options( $c['ex_products'] ) . '</select></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado.
+		echo '<p><label for="escalonix_c_ex_cats">' . esc_html__( 'Except these categories (and their subcategories)', 'escalonix' ) . '</label><br><select id="escalonix_c_ex_cats" class="wc-enhanced-select" multiple name="escalonix_c[ex_cats][]" data-placeholder="' . $cats . '" style="width:100%">' . self::cat_options( array_map( 'absint', (array) $c['ex_cats'] ) ) . '</select></p></details></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado.
 
 		// 2b. Para quién.
-		echo '<div class="ppc-c__section"><h3>' . esc_html__( 'Who gets it', 'precios-por-cantidad' ) . '</h3><fieldset class="ppc-c__choices" data-ppc-toggle="who">';
-		echo self::radio( 'ppc_c[who]', 'all', $c['who'], __( 'Everyone', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
-		echo self::radio( 'ppc_c[who]', 'logged', $c['who'], __( 'Logged-in customers', 'precios-por-cantidad' ), __( 'Any customer with an account who is logged in.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
-		echo self::radio( 'ppc_c[who]', 'roles', $c['who'], __( 'Some user roles', 'precios-por-cantidad' ), __( 'For example, wholesale customers.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
-		echo '</fieldset><div class="ppc-c__when" data-when-who="roles"><p><label for="ppc_c_roles">' . esc_html__( 'Roles', 'precios-por-cantidad' ) . '</label><br><select id="ppc_c_roles" class="wc-enhanced-select" multiple name="ppc_c[roles][]" data-placeholder="' . esc_attr__( 'Choose roles…', 'precios-por-cantidad' ) . '" style="width:100%">';
+		echo '<div class="escalonix-c__section"><h3>' . esc_html__( 'Who gets it', 'escalonix' ) . '</h3><fieldset class="escalonix-c__choices" data-escalonix-toggle="who">';
+		echo self::radio( 'escalonix_c[who]', 'all', $c['who'], __( 'Everyone', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'escalonix_c[who]', 'logged', $c['who'], __( 'Logged-in customers', 'escalonix' ), __( 'Any customer with an account who is logged in.', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'escalonix_c[who]', 'roles', $c['who'], __( 'Some user roles', 'escalonix' ), __( 'For example, wholesale customers.', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo '</fieldset><div class="escalonix-c__when" data-when-who="roles"><p><label for="escalonix_c_roles">' . esc_html__( 'Roles', 'escalonix' ) . '</label><br><select id="escalonix_c_roles" class="wc-enhanced-select" multiple name="escalonix_c[roles][]" data-placeholder="' . esc_attr__( 'Choose roles…', 'escalonix' ) . '" style="width:100%">';
 		foreach ( self::role_names() as $slug => $name ) {
 			echo '<option value="' . esc_attr( $slug ) . '"' . ( in_array( $slug, (array) $c['roles'], true ) ? ' selected' : '' ) . '>' . esc_html( $name ) . '</option>';
 		}
-		echo '</select></p></div><p class="description">' . esc_html__( 'Customers see these prices when they are logged in. If the store uses a page cache, it must not cache pages for logged-in users (most caches already skip them).', 'precios-por-cantidad' ) . '</p></div>';
+		echo '</select></p></div><p class="description">' . esc_html__( 'Customers see these prices when they are logged in. If the store uses a page cache, it must not cache pages for logged-in users (most caches already skip them).', 'escalonix' ) . '</p></div>';
 
 		// 3. Descuento.
-		echo '<div class="ppc-c__section"><h3>' . esc_html__( 'Discount', 'precios-por-cantidad' ) . '</h3><fieldset class="ppc-c__choices" data-ppc-toggle="mode">';
-		echo self::radio( 'ppc_c[mode]', 'fixed', $c['mode'], __( 'Same discount from the first unit', 'precios-por-cantidad' ), __( 'For example, the whole store at −50 %.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
-		echo self::radio( 'ppc_c[mode]', 'tiers', $c['mode'], __( 'By quantity (tiers)', 'precios-por-cantidad' ), __( 'For example, 3+ units −10 %, 10+ units −15 %.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
-		echo self::radio( 'ppc_c[mode]', 'bogo', $c['mode'], __( 'Buy N, pay M', 'precios-por-cantidad' ), __( 'For example, 3 for 2 or 2 for 1. The cheapest units are free.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo '<div class="escalonix-c__section"><h3>' . esc_html__( 'Discount', 'escalonix' ) . '</h3><fieldset class="escalonix-c__choices" data-escalonix-toggle="mode">';
+		echo self::radio( 'escalonix_c[mode]', 'fixed', $c['mode'], __( 'Same discount from the first unit', 'escalonix' ), __( 'For example, the whole store at −50 %.', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'escalonix_c[mode]', 'tiers', $c['mode'], __( 'By quantity (tiers)', 'escalonix' ), __( 'For example, 3+ units −10 %, 10+ units −15 %.', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'escalonix_c[mode]', 'bogo', $c['mode'], __( 'Buy N, pay M', 'escalonix' ), __( 'For example, 3 for 2 or 2 for 1. The cheapest units are free.', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
 		echo '</fieldset>';
-		echo '<div class="ppc-c__when ppc-c__fixed" data-when-mode="bogo"><label for="ppc_c_buy">' . esc_html__( 'Buy', 'precios-por-cantidad' ) . '</label> <input type="number" min="2" max="100" step="1" class="small-text" id="ppc_c_buy" name="ppc_c[bogo][buy]" value="' . esc_attr( (int) $c['bogo']['buy'] ) . '"> <label for="ppc_c_pay">' . esc_html__( 'pay', 'precios-por-cantidad' ) . '</label> <input type="number" min="1" max="99" step="1" class="small-text" id="ppc_c_pay" name="ppc_c[bogo][pay]" value="' . esc_attr( (int) $c['bogo']['pay'] ) . '"> <span class="description">' . esc_html__( 'It repeats: with 6 units in a 3 for 2, the customer pays 4.', 'precios-por-cantidad' ) . '</span></div>';
-		echo '<div class="ppc-c__when ppc-c__fixed" data-when-mode="fixed"><label for="ppc_c_fixed_type" class="screen-reader-text">' . esc_html__( 'Type', 'precios-por-cantidad' ) . '</label><select id="ppc_c_fixed_type" name="ppc_c[fixed][type]">';
-		foreach ( PPC_Admin::type_labels() as $k => $label ) {
+		echo '<div class="escalonix-c__when escalonix-c__fixed" data-when-mode="bogo"><label for="escalonix_c_buy">' . esc_html__( 'Buy', 'escalonix' ) . '</label> <input type="number" min="2" max="100" step="1" class="small-text" id="escalonix_c_buy" name="escalonix_c[bogo][buy]" value="' . esc_attr( (int) $c['bogo']['buy'] ) . '"> <label for="escalonix_c_pay">' . esc_html__( 'pay', 'escalonix' ) . '</label> <input type="number" min="1" max="99" step="1" class="small-text" id="escalonix_c_pay" name="escalonix_c[bogo][pay]" value="' . esc_attr( (int) $c['bogo']['pay'] ) . '"> <span class="description">' . esc_html__( 'It repeats: with 6 units in a 3 for 2, the customer pays 4.', 'escalonix' ) . '</span></div>';
+		echo '<div class="escalonix-c__when escalonix-c__fixed" data-when-mode="fixed"><label for="escalonix_c_fixed_type" class="screen-reader-text">' . esc_html__( 'Type', 'escalonix' ) . '</label><select id="escalonix_c_fixed_type" name="escalonix_c[fixed][type]">';
+		foreach ( Escalonix_Admin::type_labels() as $k => $label ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $c['fixed']['type'], $k, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select> <label for="ppc_c_fixed_value" class="screen-reader-text">' . esc_html__( 'Value', 'precios-por-cantidad' ) . '</label><input type="text" class="wc_input_decimal short" id="ppc_c_fixed_value" name="ppc_c[fixed][value]" value="' . esc_attr( '' === $c['fixed']['value'] ? '' : wc_format_localized_decimal( $c['fixed']['value'] ) ) . '" placeholder="50"></div>';
-		echo '<div class="ppc-c__when ppc-panel" data-when-mode="tiers"><table class="widefat striped ppc-table"><thead><tr><th>' . esc_html__( 'From (units)', 'precios-por-cantidad' ) . '</th><th>' . esc_html__( 'Type', 'precios-por-cantidad' ) . '</th><th>' . esc_html__( 'Value', 'precios-por-cantidad' ) . '</th><th><span class="screen-reader-text">' . esc_html__( 'Actions', 'precios-por-cantidad' ) . '</span></th></tr></thead><tbody>';
-		$tiers = PPC_Calculator::sanitize_tiers( $c['tiers'], 1 );
+		echo '</select> <label for="escalonix_c_fixed_value" class="screen-reader-text">' . esc_html__( 'Value', 'escalonix' ) . '</label><input type="text" class="wc_input_decimal short" id="escalonix_c_fixed_value" name="escalonix_c[fixed][value]" value="' . esc_attr( '' === $c['fixed']['value'] ? '' : wc_format_localized_decimal( $c['fixed']['value'] ) ) . '" placeholder="50"></div>';
+		echo '<div class="escalonix-c__when escalonix-panel" data-when-mode="tiers"><table class="widefat striped escalonix-table"><thead><tr><th>' . esc_html__( 'From (units)', 'escalonix' ) . '</th><th>' . esc_html__( 'Type', 'escalonix' ) . '</th><th>' . esc_html__( 'Value', 'escalonix' ) . '</th><th><span class="screen-reader-text">' . esc_html__( 'Actions', 'escalonix' ) . '</span></th></tr></thead><tbody>';
+		$tiers = Escalonix_Calculator::sanitize_tiers( $c['tiers'], 1 );
 		if ( $tiers ) {
 			foreach ( $tiers as $i => $tier ) {
-				PPC_Admin::row( $i, $tier, 1 );
+				Escalonix_Admin::row( $i, $tier, 1 );
 			}
 		} else {
-			PPC_Admin::row( 0, array(), 1 );
+			Escalonix_Admin::row( 0, array(), 1 );
 		}
-		echo '</tbody></table><p><button type="button" class="button ppc-add">' . esc_html__( 'Add tier', 'precios-por-cantidad' ) . '</button></p>';
-		echo '<p class="description">' . esc_html__( '% off: 10 = 10% less (recalculated automatically if the price changes). Amount off: subtracted from each unit. Fixed price: what each unit costs from that quantity on.', 'precios-por-cantidad' ) . '</p></div>';
-		echo '<fieldset class="ppc-c__choices ppc-c__when" data-when-mode="tiers bogo"><legend><strong>' . esc_html__( 'How quantities are counted', 'precios-por-cantidad' ) . '</strong></legend>';
-		echo self::radio( 'ppc_c[count]', 'product', $c['count'], __( 'Per product', 'precios-por-cantidad' ), __( 'Each product reaches its tier on its own.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
-		echo self::radio( 'ppc_c[count]', 'campaign', $c['count'], __( 'Mixing products of this campaign', 'precios-por-cantidad' ), __( 'Different products of the campaign add up: 2 T-shirts + 1 shirt = 3 units.', 'precios-por-cantidad' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo '</tbody></table><p><button type="button" class="button escalonix-add">' . esc_html__( 'Add tier', 'escalonix' ) . '</button></p>';
+		echo '<p class="description">' . esc_html__( '% off: 10 = 10% less (recalculated automatically if the price changes). Amount off: subtracted from each unit. Fixed price: what each unit costs from that quantity on.', 'escalonix' ) . '</p></div>';
+		echo '<fieldset class="escalonix-c__choices escalonix-c__when" data-when-mode="tiers bogo"><legend><strong>' . esc_html__( 'How quantities are counted', 'escalonix' ) . '</strong></legend>';
+		echo self::radio( 'escalonix_c[count]', 'product', $c['count'], __( 'Per product', 'escalonix' ), __( 'Each product reaches its tier on its own.', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
+		echo self::radio( 'escalonix_c[count]', 'campaign', $c['count'], __( 'Mixing products of this campaign', 'escalonix' ), __( 'Different products of the campaign add up: 2 T-shirts + 1 shirt = 3 units.', 'escalonix' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en radio().
 		echo '</fieldset></div>';
 
 		// 4. Fechas.
 		/* translators: %s: store time zone, e.g. America/Montevideo. */
-		$tz = sprintf( __( 'Store time (%s). Leave empty to start now or never end.', 'precios-por-cantidad' ), wp_timezone_string() );
-		echo '<div class="ppc-c__section"><h3>' . esc_html__( 'Dates', 'precios-por-cantidad' ) . '</h3><p class="ppc-c__dates"><label>' . esc_html__( 'Starts', 'precios-por-cantidad' ) . '<br><input type="datetime-local" name="ppc_c[start]" value="' . esc_attr( $c['start'] ) . '"></label> <label>' . esc_html__( 'Ends', 'precios-por-cantidad' ) . '<br><input type="datetime-local" name="ppc_c[end]" value="' . esc_attr( $c['end'] ) . '"></label></p><p class="description">' . esc_html( $tz ) . '</p></div>';
+		$tz = sprintf( __( 'Store time (%s). Leave empty to start now or never end.', 'escalonix' ), wp_timezone_string() );
+		echo '<div class="escalonix-c__section"><h3>' . esc_html__( 'Dates', 'escalonix' ) . '</h3><p class="escalonix-c__dates"><label>' . esc_html__( 'Starts', 'escalonix' ) . '<br><input type="datetime-local" name="escalonix_c[start]" value="' . esc_attr( $c['start'] ) . '"></label> <label>' . esc_html__( 'Ends', 'escalonix' ) . '<br><input type="datetime-local" name="escalonix_c[end]" value="' . esc_attr( $c['end'] ) . '"></label></p><p class="description">' . esc_html( $tz ) . '</p></div>';
 
-		echo '<p class="ppc-c__note description">' . esc_html__( 'If a product gets several discounts (its own tiers and one or more campaigns), the customer always pays the lowest price. Discounts are never added up.', 'precios-por-cantidad' ) . '</p>';
+		echo '<p class="escalonix-c__note description">' . esc_html__( 'If a product gets several discounts (its own tiers and one or more campaigns), the customer always pays the lowest price. Discounts are never added up.', 'escalonix' ) . '</p>';
 		echo '</div>';
 	}
 
@@ -490,13 +490,13 @@ class PPC_Campaigns {
 	}
 
 	public static function save( $post_id, $post ) {
-		if ( ! isset( $_POST['ppc_campaign_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ppc_campaign_nonce'] ) ), 'ppc_campaign_save' ) ) {
+		if ( ! isset( $_POST['escalonix_campaign_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['escalonix_campaign_nonce'] ) ), 'escalonix_campaign_save' ) ) {
 			return;
 		}
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || ! current_user_can( self::CAP ) ) {
 			return;
 		}
-		$in = isset( $_POST['ppc_c'] ) && is_array( $_POST['ppc_c'] ) ? wp_unslash( $_POST['ppc_c'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se sanea campo por campo abajo.
+		$in = isset( $_POST['escalonix_c'] ) && is_array( $_POST['escalonix_c'] ) ? wp_unslash( $_POST['escalonix_c'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se sanea campo por campo abajo.
 		$scope = isset( $in['scope'] ) ? sanitize_key( $in['scope'] ) : 'all';
 		$mode  = isset( $in['mode'] ) ? sanitize_key( $in['mode'] ) : 'tiers';
 		$count = isset( $in['count'] ) ? sanitize_key( $in['count'] ) : 'product';
@@ -516,10 +516,10 @@ class PPC_Campaigns {
 				'pay' => isset( $in['bogo']['pay'] ) ? max( 1, min( 99, absint( $in['bogo']['pay'] ) ) ) : 2,
 			),
 			'fixed'       => array(
-				'type'  => in_array( $ftype, PPC_Calculator::TYPES, true ) ? $ftype : 'percent',
+				'type'  => in_array( $ftype, Escalonix_Calculator::TYPES, true ) ? $ftype : 'percent',
 				'value' => isset( $in['fixed']['value'] ) ? wc_format_decimal( sanitize_text_field( $in['fixed']['value'] ) ) : '',
 			),
-			'tiers'       => PPC_Admin::tiers_from_post( 1 ),
+			'tiers'       => Escalonix_Admin::tiers_from_post( 1 ),
 			'count'       => in_array( $count, array( 'product', 'campaign' ), true ) ? $count : 'product',
 			'who'         => isset( $in['who'] ) && in_array( sanitize_key( $in['who'] ), array( 'all', 'logged', 'roles' ), true ) ? sanitize_key( $in['who'] ) : 'all',
 			'roles'       => array_values( array_intersect( array_map( 'sanitize_key', isset( $in['roles'] ) && is_array( $in['roles'] ) ? $in['roles'] : array() ), array_keys( self::role_names() ) ) ),
@@ -535,21 +535,21 @@ class PPC_Campaigns {
 	public static function columns( $cols ) {
 		return array(
 			'cb'           => isset( $cols['cb'] ) ? $cols['cb'] : '<input type="checkbox">',
-			'title'        => __( 'Campaign', 'precios-por-cantidad' ),
-			'ppc_status'   => __( 'Status', 'precios-por-cantidad' ),
-			'ppc_applies'  => __( 'Applies to', 'precios-por-cantidad' ),
-			'ppc_discount' => __( 'Discount', 'precios-por-cantidad' ),
-			'ppc_dates'    => __( 'Dates', 'precios-por-cantidad' ),
+			'title'        => __( 'Campaign', 'escalonix' ),
+			'escalonix_status'   => __( 'Status', 'escalonix' ),
+			'escalonix_applies'  => __( 'Applies to', 'escalonix' ),
+			'escalonix_discount' => __( 'Discount', 'escalonix' ),
+			'escalonix_dates'    => __( 'Dates', 'escalonix' ),
 		);
 	}
 
 	public static function status_labels() {
 		return array(
-			'active'    => __( 'Active', 'precios-por-cantidad' ),
-			'scheduled' => __( 'Scheduled', 'precios-por-cantidad' ),
-			'expired'   => __( 'Ended', 'precios-por-cantidad' ),
-			'paused'    => __( 'Paused', 'precios-por-cantidad' ),
-			'draft'     => __( 'Draft', 'precios-por-cantidad' ),
+			'active'    => __( 'Active', 'escalonix' ),
+			'scheduled' => __( 'Scheduled', 'escalonix' ),
+			'expired'   => __( 'Ended', 'escalonix' ),
+			'paused'    => __( 'Paused', 'escalonix' ),
+			'draft'     => __( 'Draft', 'escalonix' ),
 		);
 	}
 
@@ -570,28 +570,28 @@ class PPC_Campaigns {
 		}
 		$more = count( (array) $ids ) - count( $out );
 		/* translators: %d: number of other items not listed. */
-		return implode( ', ', $out ) . ( $more > 0 ? ' ' . sprintf( __( '+%d more', 'precios-por-cantidad' ), $more ) : '' );
+		return implode( ', ', $out ) . ( $more > 0 ? ' ' . sprintf( __( '+%d more', 'escalonix' ), $more ) : '' );
 	}
 
 	public static function applies_text( $c ) {
 		if ( 'categories' === $c['scope'] ) {
-			$t = __( 'Categories:', 'precios-por-cantidad' ) . ' ' . self::names( $c['cats'], 'cat' ) . ( ! empty( $c['subcats'] ) ? ' ' . __( '(with subcategories)', 'precios-por-cantidad' ) : '' );
+			$t = __( 'Categories:', 'escalonix' ) . ' ' . self::names( $c['cats'], 'cat' ) . ( ! empty( $c['subcats'] ) ? ' ' . __( '(with subcategories)', 'escalonix' ) : '' );
 		} elseif ( 'products' === $c['scope'] ) {
-			$t = __( 'Products:', 'precios-por-cantidad' ) . ' ' . self::names( $c['products'], 'product' );
+			$t = __( 'Products:', 'escalonix' ) . ' ' . self::names( $c['products'], 'product' );
 		} else {
-			$t = __( 'The whole store', 'precios-por-cantidad' );
+			$t = __( 'The whole store', 'escalonix' );
 		}
 		if ( 'logged' === $c['who'] ) {
-			$t .= ' · ' . __( 'logged-in customers', 'precios-por-cantidad' );
+			$t .= ' · ' . __( 'logged-in customers', 'escalonix' );
 		} elseif ( 'roles' === $c['who'] ) {
 			$names = array_intersect_key( self::role_names(), array_flip( (array) $c['roles'] ) );
 			/* translators: %s: user roles. */
-			$t .= ' · ' . sprintf( __( 'only %s', 'precios-por-cantidad' ), $names ? implode( ', ', $names ) : '–' );
+			$t .= ' · ' . sprintf( __( 'only %s', 'escalonix' ), $names ? implode( ', ', $names ) : '–' );
 		}
 		$ex = array_filter( array( self::names( $c['ex_cats'], 'cat' ), self::names( $c['ex_products'], 'product' ) ) );
 		if ( $ex ) {
 			/* translators: %s: excluded categories and products. */
-			$t .= ' · ' . sprintf( __( 'except %s', 'precios-por-cantidad' ), implode( ', ', $ex ) );
+			$t .= ' · ' . sprintf( __( 'except %s', 'escalonix' ), implode( ', ', $ex ) );
 		}
 		return $t;
 	}
@@ -599,13 +599,13 @@ class PPC_Campaigns {
 	/** «3×2» (o «Buy 3, pay 2» en inglés). */
 	public static function bogo_short( $buy, $pay ) {
 		/* translators: 1: units taken, 2: units paid. Short form, e.g. 3×2 or 3 for 2. */
-		return sprintf( __( '%1$d for %2$d', 'precios-por-cantidad' ), (int) $buy, (int) $pay );
+		return sprintf( __( '%1$d for %2$d', 'escalonix' ), (int) $buy, (int) $pay );
 	}
 
 	public static function discount_text( $c ) {
 		$bogo = self::bogo_of( $c );
 		if ( $bogo ) {
-			return self::bogo_short( $bogo['buy'], $bogo['pay'] ) . ( 'campaign' === $c['count'] ? ' · ' . __( 'mixing products', 'precios-por-cantidad' ) : '' );
+			return self::bogo_short( $bogo['buy'], $bogo['pay'] ) . ( 'campaign' === $c['count'] ? ' · ' . __( 'mixing products', 'escalonix' ) : '' );
 		}
 		$tiers = self::tiers_of( $c );
 		if ( ! $tiers ) {
@@ -613,12 +613,12 @@ class PPC_Campaigns {
 		}
 		$parts = array();
 		foreach ( $tiers as $t ) {
-			$off     = 'percent' === $t['type'] ? '−' . PPC_Calculator::percent_text( $t['value'] ) : ( 'amount_off' === $t['type'] ? '−' . PPC_Calculator::plain_price( $t['value'] ) : PPC_Calculator::plain_price( $t['value'] ) );
+			$off     = 'percent' === $t['type'] ? '−' . Escalonix_Calculator::percent_text( $t['value'] ) : ( 'amount_off' === $t['type'] ? '−' . Escalonix_Calculator::plain_price( $t['value'] ) : Escalonix_Calculator::plain_price( $t['value'] ) );
 			$parts[] = ( 1 === (int) $t['min'] ? '' : $t['min'] . '+ ' ) . $off;
 		}
 		$txt = implode( ' · ', $parts );
 		if ( 'tiers' === $c['mode'] && 'campaign' === $c['count'] ) { // Mezcla en escalones.
-			$txt .= ' · ' . __( 'mixing products', 'precios-por-cantidad' );
+			$txt .= ' · ' . __( 'mixing products', 'escalonix' );
 		}
 		return $txt;
 	}
@@ -632,30 +632,30 @@ class PPC_Campaigns {
 		$post = get_post( $post_id );
 		$c    = self::get( $post_id );
 		switch ( $col ) {
-			case 'ppc_status':
+			case 'escalonix_status':
 				$s = self::status( $post, $c );
-				echo '<span class="ppc-chip ppc-chip--' . esc_attr( $s ) . '">' . esc_html( self::status_labels()[ $s ] ) . '</span>';
+				echo '<span class="escalonix-chip escalonix-chip--' . esc_attr( $s ) . '">' . esc_html( self::status_labels()[ $s ] ) . '</span>';
 				if ( '' !== $c['label'] ) {
 					echo '<br><span class="description">' . esc_html( $c['label'] ) . '</span>';
 				}
 				break;
-			case 'ppc_applies':
+			case 'escalonix_applies':
 				echo esc_html( self::applies_text( $c ) );
 				break;
-			case 'ppc_discount':
+			case 'escalonix_discount':
 				echo esc_html( self::discount_text( $c ) );
 				break;
-			case 'ppc_dates':
+			case 'escalonix_dates':
 				$s = self::date_text( $c['start'] );
 				$e = self::date_text( $c['end'] );
 				if ( ! $s && ! $e ) {
-					echo esc_html__( 'Always', 'precios-por-cantidad' );
+					echo esc_html__( 'Always', 'escalonix' );
 				} else {
 					/* translators: %s: date and time. */
-					echo esc_html( $s ? sprintf( __( 'From %s', 'precios-por-cantidad' ), $s ) : '' );
+					echo esc_html( $s ? sprintf( __( 'From %s', 'escalonix' ), $s ) : '' );
 					echo $s && $e ? '<br>' : '';
 					/* translators: %s: date and time. */
-					echo esc_html( $e ? sprintf( __( 'Until %s', 'precios-por-cantidad' ), $e ) : '' );
+					echo esc_html( $e ? sprintf( __( 'Until %s', 'escalonix' ), $e ) : '' );
 				}
 				break;
 		}
@@ -675,27 +675,27 @@ class PPC_Campaigns {
 		if ( isset( $actions['edit'] ) ) {
 			$new['edit'] = $actions['edit'];
 		}
-		$new['ppc_toggle']    = '<a href="' . esc_url( self::action_url( 'ppc_campaign_toggle', $post->ID ) ) . '">' . esc_html( empty( $c['enabled'] ) ? __( 'Turn on', 'precios-por-cantidad' ) : __( 'Pause', 'precios-por-cantidad' ) ) . '</a>';
-		$new['ppc_duplicate'] = '<a href="' . esc_url( self::action_url( 'ppc_campaign_duplicate', $post->ID ) ) . '">' . esc_html__( 'Duplicate', 'precios-por-cantidad' ) . '</a>';
+		$new['escalonix_toggle']    = '<a href="' . esc_url( self::action_url( 'escalonix_campaign_toggle', $post->ID ) ) . '">' . esc_html( empty( $c['enabled'] ) ? __( 'Turn on', 'escalonix' ) : __( 'Pause', 'escalonix' ) ) . '</a>';
+		$new['escalonix_duplicate'] = '<a href="' . esc_url( self::action_url( 'escalonix_campaign_duplicate', $post->ID ) ) . '">' . esc_html__( 'Duplicate', 'escalonix' ) . '</a>';
 		return array_merge( $new, array_diff_key( $actions, $new ) );
 	}
 
 	private static function check_action( $action ) {
 		$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
 		if ( ! $id || ! current_user_can( self::CAP ) || self::CPT !== get_post_type( $id ) ) {
-			wp_die( esc_html__( 'You are not allowed to do this.', 'precios-por-cantidad' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'escalonix' ), 403 );
 		}
 		check_admin_referer( $action . '_' . $id );
 		return $id;
 	}
 
 	private static function back( $msg ) {
-		wp_safe_redirect( add_query_arg( 'ppc_msg', $msg, admin_url( 'edit.php?post_type=' . self::CPT ) ) );
+		wp_safe_redirect( add_query_arg( 'escalonix_msg', $msg, admin_url( 'edit.php?post_type=' . self::CPT ) ) );
 		exit;
 	}
 
 	public static function toggle() {
-		$id            = self::check_action( 'ppc_campaign_toggle' );
+		$id            = self::check_action( 'escalonix_campaign_toggle' );
 		$c             = self::get( $id );
 		$c['enabled']  = empty( $c['enabled'] );
 		update_post_meta( $id, self::META, $c );
@@ -704,7 +704,7 @@ class PPC_Campaigns {
 	}
 
 	public static function duplicate() {
-		$id   = self::check_action( 'ppc_campaign_duplicate' );
+		$id   = self::check_action( 'escalonix_campaign_duplicate' );
 		$c    = self::get( $id );
 		$c['enabled'] = false;
 		$new  = wp_insert_post(
@@ -712,7 +712,7 @@ class PPC_Campaigns {
 				'post_type'   => self::CPT,
 				'post_status' => 'publish',
 				/* translators: %s: campaign name. */
-				'post_title'  => sprintf( __( '%s (copy)', 'precios-por-cantidad' ), get_the_title( $id ) ),
+				'post_title'  => sprintf( __( '%s (copy)', 'escalonix' ), get_the_title( $id ) ),
 			)
 		);
 		if ( $new && ! is_wp_error( $new ) ) {
@@ -724,15 +724,15 @@ class PPC_Campaigns {
 
 	public static function list_notice() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || 'edit-' . self::CPT !== $screen->id || ! isset( $_GET['ppc_msg'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo muestra un aviso.
+		if ( ! $screen || 'edit-' . self::CPT !== $screen->id || ! isset( $_GET['escalonix_msg'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo muestra un aviso.
 			return;
 		}
 		$msgs = array(
-			'on'     => __( 'Campaign turned on.', 'precios-por-cantidad' ),
-			'paused' => __( 'Campaign paused.', 'precios-por-cantidad' ),
-			'copied' => __( 'Campaign duplicated. The copy is paused until you turn it on.', 'precios-por-cantidad' ),
+			'on'     => __( 'Campaign turned on.', 'escalonix' ),
+			'paused' => __( 'Campaign paused.', 'escalonix' ),
+			'copied' => __( 'Campaign duplicated. The copy is paused until you turn it on.', 'escalonix' ),
 		);
-		$key = sanitize_key( wp_unslash( $_GET['ppc_msg'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo muestra un aviso.
+		$key = sanitize_key( wp_unslash( $_GET['escalonix_msg'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo muestra un aviso.
 		if ( isset( $msgs[ $key ] ) ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $msgs[ $key ] ) . '</p></div>';
 		}
