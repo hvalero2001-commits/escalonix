@@ -94,13 +94,13 @@ Changes requested by the WordPress.org review.
 ### Added
 - First version: tiers per product (percentage, amount off, fixed unit price), cards/options/table layouts, current tier highlight, click a tier to set the quantity, "add N more" hints, cart nudges (classic cart and Cart block), struck-through price in the classic cart, savings summary, shop badge, per-store colors and texts. HPOS and Cart/Checkout blocks compatible.
 
-[Unreleased]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.3...HEAD
-[0.5.3]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.2...v0.5.3
-[0.5.2]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.1...v0.5.2
-[0.5.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.5.0...v0.5.1
-[0.5.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.1...v0.5.0
-[0.4.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.4.0...v0.4.1
-[0.4.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.2.1...v0.3.0
-[0.2.1]: https://github.com/hvalero2001-commits/precios-por-cantidad/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/hvalero2001-commits/precios-por-cantidad/releases/tag/v0.2.0
+[Unreleased]: https://github.com/hvalero2001-commits/escalonix/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/hvalero2001-commits/escalonix/compare/v0.5.2...v0.5.3
+[0.5.2]: https://github.com/hvalero2001-commits/escalonix/compare/v0.5.1...v0.5.2
+[0.5.1]: https://github.com/hvalero2001-commits/escalonix/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/hvalero2001-commits/escalonix/compare/v0.4.1...v0.5.0
+[0.4.1]: https://github.com/hvalero2001-commits/escalonix/compare/v0.4.0...v0.4.1
+[0.4.0]: https://github.com/hvalero2001-commits/escalonix/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/hvalero2001-commits/escalonix/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/hvalero2001-commits/escalonix/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/hvalero2001-commits/escalonix/releases/tag/v0.2.0

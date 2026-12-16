@@ -27,7 +27,7 @@ Visual tiered quantity discounts for WooCommerce. Set tiers per product — **pe
 
 ## Install
 
-Download the zip from [Releases](https://github.com/hvalero2001-commits/precios-por-cantidad/releases) and upload it in **Plugins → Add New → Upload Plugin**. Requires WooCommerce.
+Download the zip from [Releases](https://github.com/hvalero2001-commits/escalonix/releases) and upload it in **Plugins → Add New → Upload Plugin**. Requires WooCommerce.
 
 Settings: **WooCommerce → Settings → Products → Quantity pricing**. Tiers: **Product data → Quantity pricing** on each product.
 

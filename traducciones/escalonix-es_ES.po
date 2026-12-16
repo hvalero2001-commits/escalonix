@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Escalonix 0.6.0\n"
-"Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/precios-por-cantidad/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/hvalero2001-commits/escalonix/issues\n"
 "POT-Creation-Date: 2026-12-13 12:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
