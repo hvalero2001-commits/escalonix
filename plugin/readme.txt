@@ -4,7 +4,7 @@ Tags: woocommerce, quantity discount, tiered pricing, bulk discount, volume disc
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ Settings are removed; tiers saved on products are kept in case you reinstall. De
 7. "Quantity tiers" column in the Products list.
 
 == Changelog ==
+
+= 0.6.1 =
+* First release on WordPress.org. Directory banner and links use the new name. No changes to how the plugin works.
 
 = 0.6.0 =
 * New name: Escalonix. All internal names now use the "escalonix" prefix.

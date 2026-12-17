@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Escalonix – Quantity Discounts for WooCommerce
  * Description: Visual tiered quantity discounts for WooCommerce: percentage, amount or fixed price per unit, set on each product, shown as cards, options or a table, with live struck-through pricing and cart nudges.
- * Version: 0.6.0
+ * Version: 0.6.1
  * Author: Hernán Oliva-Valero
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ESCALONIX_VERSION', '0.6.0' );
+define( 'ESCALONIX_VERSION', '0.6.1' );
 define( 'ESCALONIX_FILE', __FILE__ );
 define( 'ESCALONIX_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ESCALONIX_URL', plugin_dir_url( __FILE__ ) );

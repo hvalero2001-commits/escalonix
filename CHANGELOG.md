@@ -4,6 +4,11 @@ All notable changes to this plugin are recorded here. Format based on [Keep a Ch
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-17
+First release on WordPress.org (slug `escalonix`, approved 2026-12-17).
+### Changed
+- Directory banner with the Escalonix name; repository links point to `hvalero2001-commits/escalonix`. No functional changes.
+
 ## [0.6.0] - 2026-12-16
 Changes requested by the WordPress.org review.
 ### Changed
